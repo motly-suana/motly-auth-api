@@ -17,6 +17,7 @@ type App struct {
 	Store          *store.Store
 	SC             *soundcloud.Client
 	AuthLimiter    *ratelimit.Limiter // per client IP, protects /auth/login
+	StatusLimiter  *ratelimit.Limiter // per client IP, protects /auth/login/status polling
 	SessionLimiter *ratelimit.Limiter // per session, protects the SoundCloud quota
 	Log            *slog.Logger
 }
@@ -28,6 +29,7 @@ func New(cfg *config.Config, st *store.Store, sc *soundcloud.Client, log *slog.L
 		Store:          st,
 		SC:             sc,
 		AuthLimiter:    ratelimit.New(20, 10),
+		StatusLimiter:  ratelimit.New(240, 60),
 		SessionLimiter: ratelimit.New(240, 60),
 		Log:            log,
 	}
@@ -56,6 +58,8 @@ func (a *App) Routes() http.Handler {
 	mux.HandleFunc("DELETE /me/followings/{urn}", a.session(a.follow))
 	mux.HandleFunc("GET /users/{me}/followings/{urn}", a.session(a.isFollowing))
 
+	mux.HandleFunc("GET /tracks", a.session(a.tracksBatch))
+	mux.HandleFunc("GET /tracks/{urn}", a.session(a.track))
 	mux.HandleFunc("GET /tracks/{urn}/stream", a.session(a.stream))
 
 	return a.chain(mux)

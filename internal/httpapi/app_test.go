@@ -36,6 +36,7 @@ type fakeSC struct {
 	following     map[string]bool
 	liked         map[string]bool
 	apiCalls      []string
+	lastQuery     url.Values
 }
 
 func newFakeSC(t *testing.T) *fakeSC {
@@ -44,14 +45,25 @@ func newFakeSC(t *testing.T) *fakeSC {
 	mux.HandleFunc("POST /oauth/token", f.token)
 	mux.HandleFunc("GET /me", f.api(f.me))
 	mux.HandleFunc("GET /me/likes/tracks", f.api(f.likes))
+	mux.HandleFunc("GET /me/likes/playlists", f.api(f.playlistsArray))
 	mux.HandleFunc("GET /me/playlists", f.api(f.playlistsArray))
 	mux.HandleFunc("POST /likes/tracks/{urn}", f.api(f.like))
 	mux.HandleFunc("DELETE /likes/tracks/{urn}", f.api(f.like))
 	mux.HandleFunc("PUT /me/followings/{urn}", f.api(f.follow))
 	mux.HandleFunc("DELETE /me/followings/{urn}", f.api(f.follow))
 	mux.HandleFunc("GET /me/followings/{urn}", f.api(f.followCheck))
+	mux.HandleFunc("GET /tracks", f.api(f.tracksBatch))
+	mux.HandleFunc("GET /tracks/{urn}", f.api(f.trackDetail))
 	mux.HandleFunc("GET /tracks/{urn}/streams", f.api(f.streams))
+	mux.HandleFunc("GET /tracks/{urn}/stream", f.api(f.streamFallback))
 	mux.HandleFunc("GET /tracks/{urn}/stream/hls", f.api(f.hlsRedirect))
+	mux.HandleFunc("GET /tracks/{urn}/stream/forbidden", f.api(func(w http.ResponseWriter, _ *http.Request) {
+		w.WriteHeader(http.StatusForbidden)
+	}))
+	mux.HandleFunc("GET /tracks/{urn}/stream/preview-redir", f.api(func(w http.ResponseWriter, _ *http.Request) {
+		w.Header().Set("Location", "https://cf-preview-media.example.test/playlist/0/30/snip.m3u8")
+		w.WriteHeader(http.StatusFound)
+	}))
 	f.ts = httptest.NewServer(mux)
 	t.Cleanup(f.ts.Close)
 	return f
@@ -101,6 +113,7 @@ func (f *fakeSC) api(h http.HandlerFunc) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		f.mu.Lock()
 		f.apiCalls = append(f.apiCalls, r.Method+" "+r.URL.EscapedPath())
+		f.lastQuery = r.URL.Query()
 		if f.staleOnce {
 			f.staleOnce = false
 			f.mu.Unlock()
@@ -142,6 +155,26 @@ func (f *fakeSC) playlistsArray(w http.ResponseWriter, _ *http.Request) {
 	writeJSON(w, 200, []map[string]any{{"id": 1, "title": "Mix"}})
 }
 
+func (f *fakeSC) trackDetail(w http.ResponseWriter, r *http.Request) {
+	urn := r.PathValue("urn")
+	writeJSON(w, 200, map[string]any{
+		"id":                 777,
+		"urn":                urn,
+		"full_duration":      242000,
+		"monetization_model": "SUB_HIGH_TIER",
+		"access":             "playable",
+	})
+}
+
+func (f *fakeSC) tracksBatch(w http.ResponseWriter, r *http.Request) {
+	ids := strings.Split(r.URL.Query().Get("ids"), ",")
+	out := make([]map[string]any, 0, len(ids))
+	for _, id := range ids {
+		out = append(out, map[string]any{"id": id, "full_duration": 215000})
+	}
+	writeJSON(w, 200, out)
+}
+
 func (f *fakeSC) like(w http.ResponseWriter, r *http.Request) {
 	f.mu.Lock()
 	f.liked[r.PathValue("urn")] = r.Method == http.MethodPost
@@ -169,14 +202,43 @@ func (f *fakeSC) followCheck(w http.ResponseWriter, r *http.Request) {
 
 func (f *fakeSC) streams(w http.ResponseWriter, r *http.Request) {
 	urn := r.PathValue("urn")
-	if urn == "soundcloud:tracks:404" {
+	switch urn {
+	case "soundcloud:tracks:404":
 		writeJSON(w, 200, map[string]any{"preview_mp3_128_url": f.ts.URL + "/preview"})
-		return
+	case "soundcloud:tracks:405":
+		w.WriteHeader(http.StatusNotFound)
+	case "soundcloud:tracks:406":
+		// Primary 160k is forbidden and 96k redirects to a 30s preview; fallback to opus must succeed.
+		writeJSON(w, 200, map[string]any{
+			"hls_aac_160_url": f.ts.URL + "/tracks/" + urn + "/stream/forbidden",
+			"hls_aac_96_url":  f.ts.URL + "/tracks/" + urn + "/stream/preview-redir",
+			"hls_opus_64_url": "https://cf-hls-opus.example.test/full.m3u8",
+		})
+	case "soundcloud:tracks:407":
+		writeJSON(w, 200, map[string]any{
+			"hls_aac_256_url": "https://cf-hls-media.example.test/signed/hq256.m3u8",
+			"hls_aac_160_url": f.ts.URL + "/tracks/" + urn + "/stream/hls",
+		})
+	case "soundcloud:tracks:429":
+		w.Header().Set("Retry-After", "5")
+		w.WriteHeader(http.StatusTooManyRequests)
+	default:
+		writeJSON(w, 200, map[string]any{
+			"hls_aac_160_url": f.ts.URL + "/tracks/" + urn + "/stream/hls",
+			"hls_aac_96_url":  "https://cdn.example.test/low.m3u8",
+		})
 	}
-	writeJSON(w, 200, map[string]any{
-		"hls_aac_160_url": f.ts.URL + "/tracks/" + urn + "/stream/hls",
-		"hls_aac_96_url":  "https://cdn.example.test/low.m3u8",
-	})
+}
+
+func (f *fakeSC) streamFallback(w http.ResponseWriter, r *http.Request) {
+	switch r.PathValue("urn") {
+	case "soundcloud:tracks:404", "soundcloud:tracks:405":
+		// Real SoundCloud returns 302 to cf-preview-media for preview-only tracks.
+		w.Header().Set("Location", "https://cf-preview-media.sndcdn.com/preview/0/30/demo.mp3")
+		w.WriteHeader(http.StatusFound)
+	default:
+		w.WriteHeader(http.StatusNotFound)
+	}
 }
 
 func (f *fakeSC) hlsRedirect(w http.ResponseWriter, _ *http.Request) {
@@ -573,4 +635,120 @@ func (h *harness) srvClientDo(s *store.Session, rawURL string) (*http.Response, 
 		AuthBase: h.sc.ts.URL, APIBase: h.sc.ts.URL,
 	}, h.st)
 	return c.Do(httptest.NewRequest("GET", "/", nil).Context(), s, soundcloud.Request{Method: "GET", URL: rawURL})
+}
+
+func TestStreamRejects302PreviewTriesFallbacksAndStopsOn429(t *testing.T) {
+	h := newHarness(t)
+	sid := h.signIn()
+
+	// Both /streams returning preview AND /stream 302 redirecting to cf-preview-media must return 404.
+	for _, urn := range []string{"soundcloud%3Atracks%3A404", "soundcloud%3Atracks%3A405"} {
+		code, body, hdr := h.do("GET", "/tracks/"+urn+"/stream?quality=hq", sid)
+		if code != 404 || hdr.Get("Location") != "" || !strings.Contains(string(body), "no_full_stream") {
+			t.Fatalf("urn=%s got %d loc=%q body=%s, want 404 no_full_stream", urn, code, hdr.Get("Location"), body)
+		}
+	}
+
+	// Track 406: skip 403 candidate and skip 302 preview redirect, succeed with opus fallback.
+	code, body, hdr := h.do("GET", "/tracks/soundcloud%3Atracks%3A406/stream?quality=hq", sid)
+	if code != 302 || hdr.Get("Location") != "https://cf-hls-opus.example.test/full.m3u8" {
+		t.Fatalf("track 406 fallback = %d loc=%q body=%s", code, hdr.Get("Location"), body)
+	}
+
+	// Track 407: HQ prioritizes 256kbps AAC over 160kbps.
+	code, body, hdr = h.do("GET", "/tracks/soundcloud%3Atracks%3A407/stream?quality=hq", sid)
+	if code != 302 || hdr.Get("Location") != "https://cf-hls-media.example.test/signed/hq256.m3u8" {
+		t.Fatalf("track 407 hq256 = %d loc=%q body=%s", code, hdr.Get("Location"), body)
+	}
+
+	// Track 429: propagate 429 + Retry-After immediately without wasting a fallback /stream request.
+	before := len(h.sc.apiCalls)
+	code, _, hdr = h.do("GET", "/tracks/soundcloud%3Atracks%3A429/stream?quality=hq", sid)
+	if code != 429 || hdr.Get("Retry-After") != "5" {
+		t.Fatalf("track 429 = %d Retry-After=%q", code, hdr.Get("Retry-After"))
+	}
+	if calls := len(h.sc.apiCalls) - before; calls != 1 {
+		t.Fatalf("429 triggered %d upstream calls, want 1 (%v)", calls, h.sc.apiCalls[before:])
+	}
+}
+
+func TestNearestCursorResumeAvoidsRewalkingFromPage0(t *testing.T) {
+	h := newHarness(t)
+	sid3 := h.signIn()
+	if code, body, _ := h.do("GET", "/me/likes/tracks?limit=2&page=0", sid3); code != 200 {
+		t.Fatalf("page0 = %d %s", code, body)
+	}
+	before := len(h.sc.apiCalls)
+	code, body, _ := h.do("GET", "/me/likes/tracks?limit=2&page=2", sid3)
+	var jumped struct {
+		Collection []map[string]any `json:"collection"`
+	}
+	_ = json.Unmarshal(body, &jumped)
+	if code != 200 || len(jumped.Collection) != 1 || jumped.Collection[0]["id"].(float64) != 104 {
+		t.Fatalf("jumped page = %d %s", code, body)
+	}
+	// Must walk only page 1 -> page 2 (2 calls), not page 0 -> 1 -> 2 (3 calls).
+	if calls := len(h.sc.apiCalls) - before; calls != 2 {
+		t.Fatalf("nearest cursor resume made %d calls, want 2 (%v)", calls, h.sc.apiCalls[before:])
+	}
+}
+
+func TestTrackAndTracksBatchAndAccessParamEndpoints(t *testing.T) {
+	h := newHarness(t)
+	sid := h.signIn()
+
+	for _, path := range []string{"/me/likes/tracks?limit=2&page=0", "/me/playlists?limit=10&page=0", "/me/likes/playlists?limit=10&page=0"} {
+		if code, body, _ := h.do("GET", path, sid); code != 200 {
+			t.Fatalf("%s = %d %s", path, code, body)
+		}
+		h.sc.mu.Lock()
+		gotAccess := h.sc.lastQuery.Get("access")
+		h.sc.mu.Unlock()
+		if gotAccess != "playable,preview,blocked" {
+			t.Fatalf("%s did not send access=playable,preview,blocked, got %q", path, gotAccess)
+		}
+	}
+
+	// Single track endpoint
+	code, body, _ := h.do("GET", "/tracks/soundcloud%3Atracks%3A777", sid)
+	if code != 200 || !strings.Contains(string(body), `"full_duration":242000`) {
+		t.Fatalf("GET /tracks/{urn} = %d %s", code, body)
+	}
+
+	// Batch tracks endpoint
+	code, body, _ = h.do("GET", "/tracks?ids=101,102", sid)
+	if code != 200 || !strings.Contains(string(body), `"101"`) || !strings.Contains(string(body), `"102"`) {
+		t.Fatalf("GET /tracks?ids= = %d %s", code, body)
+	}
+
+	// Invalid inputs rejected before hitting SoundCloud
+	before := len(h.sc.apiCalls)
+	for _, bad := range []string{"/tracks/evil", "/tracks", "/tracks?ids=12,bad", "/tracks?ids=" + strings.Repeat("1,", 51) + "2"} {
+		if code, _, _ := h.do("GET", bad, sid); code != 400 {
+			t.Errorf("%s = %d, want 400", bad, code)
+		}
+	}
+	if len(h.sc.apiCalls) != before {
+		t.Fatalf("invalid track queries must not hit upstream: %v", h.sc.apiCalls[before:])
+	}
+}
+
+func TestSecurityHeadersAndClientIPHardening(t *testing.T) {
+	h := newHarness(t)
+	code, _, hdr := h.do("GET", "/healthz", "")
+	if code != 200 || hdr.Get("X-Frame-Options") != "DENY" || hdr.Get("X-Content-Type-Options") != "nosniff" {
+		t.Fatalf("security headers missing: %d %v", code, hdr)
+	}
+
+	req := httptest.NewRequest("GET", "/auth/login", nil)
+	req.RemoteAddr = "198.51.100.7:12345"
+	req.Header.Set("X-Forwarded-For", "invalid-garbage, 203.0.113.9, not-an-ip")
+	app := &App{Cfg: &config.Config{TrustProxy: true}}
+	if ip := app.clientIP(req); ip != "203.0.113.9" {
+		t.Fatalf("clientIP = %q, want rightmost valid IP 203.0.113.9", ip)
+	}
+	req.Header.Set("Fly-Client-IP", "192.0.2.55")
+	if ip := app.clientIP(req); ip != "192.0.2.55" {
+		t.Fatalf("clientIP with Fly-Client-IP = %q, want 192.0.2.55", ip)
+	}
 }

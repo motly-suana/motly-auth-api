@@ -123,74 +123,185 @@ func (s *Store) Stats() (sessions, logins int) {
 
 // AddLogin registers a new pending sign-in request keyed by its OAuth state value.
 func (s *Store) AddLogin(id, verifier string) error {
+	now := s.now()
+	entry := &login{verifier: verifier, created: now, status: StatusPending}
+
 	s.mu.Lock()
-	defer s.mu.Unlock()
 	if len(s.logins) >= maxPendingLogins {
 		s.purgeLoginsLocked()
 		if len(s.logins) >= maxPendingLogins {
+			s.mu.Unlock()
 			return ErrTooManyLogins
 		}
 	}
-	s.logins[id] = &login{verifier: verifier, created: s.now(), status: StatusPending}
+	s.logins[id] = entry
+	kv, _ := s.remote.(KVBackend)
+	key, ttl := s.key, s.loginTTL
+	s.mu.Unlock()
+
+	if err := saveRemoteLogin(kv, key, id, entry, ttl); err != nil {
+		s.mu.Lock()
+		delete(s.logins, id)
+		s.mu.Unlock()
+		return err
+	}
 	return nil
 }
 
 // ClaimLogin atomically moves a pending request to "exchanging" and returns its PKCE verifier.
-// A request can be claimed only once, so replayed callbacks are rejected.
+// A request can be claimed only once, so replayed callbacks are rejected across instances.
 func (s *Store) ClaimLogin(id string) (verifier string, ok bool) {
-	s.mu.Lock()
-	defer s.mu.Unlock()
-	l := s.logins[id]
-	if l == nil || l.status != StatusPending || s.now().Sub(l.created) > s.loginTTL {
+	kv, key, ttl := s.kvBackend()
+	if kv != nil && !acquireRemoteOnce(kv, remoteClaimPrefix+id, ttl) {
 		return "", false
 	}
-	l.status = StatusExchanging
-	return l.verifier, true
+
+	s.mu.RLock()
+	hasLocal := s.logins[id] != nil
+	s.mu.RUnlock()
+	if !hasLocal && kv != nil {
+		if remoteL, found := loadRemoteLogin(kv, key, id); found {
+			s.mu.Lock()
+			if s.logins[id] == nil {
+				s.logins[id] = remoteL
+			}
+			s.mu.Unlock()
+		}
+	}
+
+	var snapshot *login
+	s.mu.Lock()
+	l := s.logins[id]
+	if l != nil && l.status == StatusPending && s.now().Sub(l.created) <= s.loginTTL {
+		l.status = StatusExchanging
+		cp := *l
+		snapshot = &cp
+		verifier, ok = l.verifier, true
+	}
+	s.mu.Unlock()
+
+	if ok && kv != nil && snapshot != nil {
+		_ = saveRemoteLogin(kv, key, id, snapshot, ttl)
+	}
+	return verifier, ok
 }
 
 // CompleteLogin records the session issued for a sign-in request.
 func (s *Store) CompleteLogin(id, sessionID string) {
+	kv, key, ttl := s.kvBackend()
+	var snapshot *login
+
 	s.mu.Lock()
-	defer s.mu.Unlock()
-	if l := s.logins[id]; l != nil {
+	l := s.logins[id]
+	if l == nil && kv != nil {
+		l = &login{created: s.now()}
+		s.logins[id] = l
+	}
+	if l != nil {
 		l.status = StatusCompleted
 		l.sessionID = sessionID
 		l.verifier = ""
+		cp := *l
+		snapshot = &cp
+	}
+	s.mu.Unlock()
+
+	if kv != nil && snapshot != nil {
+		_ = saveRemoteLogin(kv, key, id, snapshot, ttl)
 	}
 }
 
 // FailLogin records a terminal failure for a sign-in request.
 func (s *Store) FailLogin(id, msg string) {
+	if id == "" {
+		return
+	}
+	kv, key, ttl := s.kvBackend()
+
+	s.mu.RLock()
+	hasLocal := s.logins[id] != nil
+	s.mu.RUnlock()
+	if !hasLocal && kv != nil {
+		if remoteL, found := loadRemoteLogin(kv, key, id); found {
+			s.mu.Lock()
+			if s.logins[id] == nil {
+				s.logins[id] = remoteL
+			}
+			s.mu.Unlock()
+		}
+	}
+
+	var snapshot *login
 	s.mu.Lock()
-	defer s.mu.Unlock()
 	if l := s.logins[id]; l != nil && l.status != StatusCompleted {
 		l.status = StatusFailed
 		l.errMsg = msg
 		l.verifier = ""
+		cp := *l
+		snapshot = &cp
+	}
+	s.mu.Unlock()
+
+	if kv != nil && snapshot != nil {
+		_ = saveRemoteLogin(kv, key, id, snapshot, ttl)
 	}
 }
 
 // PollLogin reports a request's state. Terminal results (completed/failed) are delivered once
-// and then deleted, so a session ID can never be fetched twice.
+// and then deleted, so a session ID can never be fetched twice even across replicas.
 func (s *Store) PollLogin(id string) LoginResult {
-	s.mu.Lock()
-	defer s.mu.Unlock()
+	kv, key, ttl := s.kvBackend()
+
+	s.mu.RLock()
 	l := s.logins[id]
+	needRemote := kv != nil && (l == nil || l.status == StatusPending || l.status == StatusExchanging)
+	s.mu.RUnlock()
+
+	if needRemote {
+		if remoteL, found := loadRemoteLogin(kv, key, id); found {
+			s.mu.Lock()
+			cur := s.logins[id]
+			if cur == nil || ((cur.status == StatusPending || cur.status == StatusExchanging) &&
+				(remoteL.status == StatusCompleted || remoteL.status == StatusFailed)) {
+				s.logins[id] = remoteL
+			}
+			s.mu.Unlock()
+		}
+	}
+
+	s.mu.Lock()
+	l = s.logins[id]
 	if l == nil {
+		s.mu.Unlock()
 		return LoginResult{Status: StatusExpired}
 	}
 	switch l.status {
 	case StatusCompleted:
+		sid := l.sessionID
 		delete(s.logins, id)
-		return LoginResult{Status: StatusCompleted, SessionID: l.sessionID}
+		s.mu.Unlock()
+		if kv != nil && !acquireRemoteOnce(kv, remotePollPrefix+id, ttl) {
+			return LoginResult{Status: StatusExpired}
+		}
+		deleteRemoteLogin(kv, id)
+		return LoginResult{Status: StatusCompleted, SessionID: sid}
 	case StatusFailed:
+		errMsg := l.errMsg
 		delete(s.logins, id)
-		return LoginResult{Status: StatusFailed, Error: l.errMsg}
+		s.mu.Unlock()
+		if kv != nil && !acquireRemoteOnce(kv, remotePollPrefix+id, ttl) {
+			return LoginResult{Status: StatusExpired}
+		}
+		deleteRemoteLogin(kv, id)
+		return LoginResult{Status: StatusFailed, Error: errMsg}
 	default:
 		if s.now().Sub(l.created) > s.loginTTL {
 			delete(s.logins, id)
+			s.mu.Unlock()
+			deleteRemoteLogin(kv, id)
 			return LoginResult{Status: StatusExpired}
 		}
+		s.mu.Unlock()
 		return LoginResult{Status: StatusPending}
 	}
 }
@@ -250,6 +361,38 @@ func (s *Store) GetSession(id string) (*Session, bool) {
 		return nil, false
 	}
 	return sess, true
+}
+
+// ReloadSession checks the remote backend for a newer token pair (rotated by another instance)
+// and updates sess in memory if found, avoiding burning SoundCloud's single-use refresh token.
+func (s *Store) ReloadSession(ctx context.Context, sess *Session, staleAccess string) bool {
+	s.mu.RLock()
+	remote, key := s.remote, s.key
+	s.mu.RUnlock()
+	if remote == nil || sess == nil {
+		return false
+	}
+	rctx, cancel := context.WithTimeout(ctx, 4*time.Second)
+	defer cancel()
+	blob, found, err := remote.Get(rctx, sess.ID)
+	if err != nil || !found {
+		return false
+	}
+	plain, decErr := open(key, blob)
+	if decErr != nil {
+		return false
+	}
+	var p persistedSession
+	if json.Unmarshal(plain, &p) != nil || p.ID != sess.ID || p.AccessToken == "" {
+		return false
+	}
+	_, curRefresh, _ := sess.Tokens()
+	if p.AccessToken != staleAccess && (p.RefreshToken != curRefresh || time.Until(p.ExpiresAt) > 60*time.Second) {
+		sess.SetTokens(p.AccessToken, p.RefreshToken, p.ExpiresAt)
+		s.MarkDirty()
+		return true
+	}
+	return false
 }
 
 // Touch records activity on a session; refreshes TTLs on persistent stores at most about once an hour.

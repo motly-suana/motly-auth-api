@@ -168,7 +168,11 @@ func (c *Client) ExchangeCode(ctx context.Context, code, verifier string) (*Toke
 }
 
 // refreshLocked refreshes tokens; the caller must hold the session's refresh lock.
-func (c *Client) refreshLocked(ctx context.Context, s *store.Session) (string, error) {
+func (c *Client) refreshLocked(ctx context.Context, s *store.Session, stale string) (string, error) {
+	if c.store.ReloadSession(ctx, s, stale) {
+		acc, _, _ := s.Tokens()
+		return acc, nil
+	}
 	_, refresh, _ := s.Tokens()
 	if refresh == "" {
 		c.store.DeleteSession(s.ID)
@@ -203,7 +207,8 @@ func (c *Client) freshToken(ctx context.Context, s *store.Session) (string, erro
 	if acc, _, exp := s.Tokens(); acc != "" && time.Until(exp) > refreshSkew {
 		return acc, nil // another request refreshed while we waited
 	}
-	return c.refreshLocked(ctx, s)
+	acc, _, _ := s.Tokens()
+	return c.refreshLocked(ctx, s, acc)
 }
 
 func (c *Client) forceRefresh(ctx context.Context, s *store.Session, stale string) (string, error) {
@@ -212,7 +217,7 @@ func (c *Client) forceRefresh(ctx context.Context, s *store.Session, stale strin
 	if acc, _, _ := s.Tokens(); acc != "" && acc != stale {
 		return acc, nil
 	}
-	return c.refreshLocked(ctx, s)
+	return c.refreshLocked(ctx, s, stale)
 }
 
 // Request describes one upstream call.

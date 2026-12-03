@@ -46,14 +46,16 @@ func (a *App) callback(w http.ResponseWriter, r *http.Request) {
 	state := q.Get("state")
 
 	if q.Get("error") != "" {
-		a.Store.FailLogin(state, "authorization was denied")
+		if len(state) > 0 && len(state) <= 128 {
+			a.Store.FailLogin(state, "authorization was denied")
+		}
 		writePage(w, http.StatusOK, "Sign-in cancelled",
 			"Authorization was not granted. You can close this tab and try again from the app.", colorBad)
 		return
 	}
 
 	code := q.Get("code")
-	if state == "" || code == "" {
+	if state == "" || len(state) > 128 || code == "" {
 		writePage(w, http.StatusBadRequest, "Invalid sign-in link",
 			"This link is incomplete. Start the sign-in again from the app.", colorBad)
 		return
@@ -86,6 +88,11 @@ func (a *App) callback(w http.ResponseWriter, r *http.Request) {
 
 // loginStatus is polled by the app: GET /auth/login/status?id=... -> {"status","session_id","error"}.
 func (a *App) loginStatus(w http.ResponseWriter, r *http.Request) {
+	if a.StatusLimiter != nil && !a.StatusLimiter.Allow(a.clientIP(r)) {
+		w.Header().Set("Retry-After", "2")
+		writeError(w, http.StatusTooManyRequests, "rate_limited", "polling too fast")
+		return
+	}
 	id := r.URL.Query().Get("id")
 	if id == "" || len(id) > 128 {
 		writeError(w, http.StatusBadRequest, "bad_request", "id is required")

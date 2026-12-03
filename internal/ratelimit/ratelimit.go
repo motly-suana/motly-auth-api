@@ -31,8 +31,13 @@ func New(perMinute, burst int) *Limiter {
 	}
 }
 
+const maxBuckets = 25_000
+
 // Allow reports whether one more request for key is permitted right now.
 func (l *Limiter) Allow(key string) bool {
+	if key == "" {
+		return false
+	}
 	l.mu.Lock()
 	defer l.mu.Unlock()
 
@@ -44,6 +49,12 @@ func (l *Limiter) Allow(key string) bool {
 
 	b := l.buckets[key]
 	if b == nil {
+		if len(l.buckets) >= maxBuckets {
+			l.sweepLocked(now)
+			if len(l.buckets) >= maxBuckets {
+				l.evictBatchLocked(maxBuckets / 10)
+			}
+		}
 		b = &bucket{tokens: l.burst, last: now}
 		l.buckets[key] = b
 	}
@@ -57,6 +68,17 @@ func (l *Limiter) Allow(key string) bool {
 	}
 	b.tokens--
 	return true
+}
+
+func (l *Limiter) evictBatchLocked(limit int) {
+	removed := 0
+	for k := range l.buckets {
+		delete(l.buckets, k)
+		removed++
+		if removed >= limit {
+			break
+		}
+	}
 }
 
 func (l *Limiter) sweepLocked(now time.Time) {

@@ -8,9 +8,9 @@ Lightweight, zero-dependency pure Go (`net/http`) SoundCloud OAuth 2.1 (PKCE) & 
 
 - **Zero External Dependencies:** Pure Go standard library (`cmd/server`, `internal/config`, `internal/pkce`, `internal/store`, `internal/soundcloud`, `internal/ratelimit`, `internal/httpapi`). Compiles to a compact static binary (`CGO_ENABLED=0`) using minimal RAM (`GOMEMLIMIT=48MiB` in Docker).
 - **OAuth 2.1 + PKCE & Secret Protection:** Keeps `SC_CLIENT_SECRET` strictly on the server while desktop clients launch SoundCloud's browser **Allow** consent flow (`GET /auth/login` -> `GET /auth/callback` -> `GET /auth/login/status`).
-- **Single-Use Refresh Token Rotation:** Proactively refreshes expiring tokens and retries once on `401 Unauthorized` under a per-session mutex so SoundCloud's single-use refresh tokens never race.
-- **Zero Audio Bandwidth Cost:** `GET /tracks/{urn}/stream` resolves the track's stream URL (preferring AAC `160k`/`96k` or MP3) and returns an HTTP `302 Found` redirect straight to SoundCloud's signed CDN — audio bytes never pass through this server.
-- **Encrypted Disk Persistence & Security:** Sessions are sealed with AES-256-GCM (`SESSION_SECRET`) via atomic temp-file rename (`sessions.enc`), paired with URN regex validation, SSRF host checks, one-shot login claiming/polling, security response headers, and IP + session rate limiters.
+- **Single-Use Refresh Token Rotation:** Proactively refreshes expiring tokens and retries once on `401 Unauthorized` under a per-session mutex, syncing rotated tokens via disk + Upstash Redis so SoundCloud's single-use refresh tokens stay safe even across cold restarts or multiple instances.
+- **Full-Track Go+ Stream Resolution & Zero Bandwidth Cost:** `GET /tracks/{urn}/stream` walks the entire format priority chain (`hls_aac_256_url` -> `hls_aac_160_url` -> `hls_aac_96_url` -> MP3 -> Opus), blocks 30-second preview clips (`cf-preview-media` / `/0/30/`, returning `404 no_full_stream` instead of leaking a 30s snippet), stops cleanly on `429`/`401`, and returns an HTTP `302 Found` directly to SoundCloud's CDN.
+- **Distributed Login State, Persistence & Security:** Both pending PKCE logins and sessions are AES-256-GCM sealed (`sessions.enc` + optional Upstash Redis with atomic `SET NX` locks for multi-instance login consistency), paired with `access=playable,preview,blocked` pagination, URN regex validation, SSRF host checks, `X-Frame-Options: DENY` / CSP headers, and memory-bounded IP + session rate limiters.
 
 ## API Endpoints
 
@@ -22,13 +22,15 @@ Lightweight, zero-dependency pure Go (`net/http`) SoundCloud OAuth 2.1 (PKCE) & 
 | `/auth/login/status` | `GET` | One-shot ID | Poll `?id=...` -> `{ status, session_id, error }` |
 | `/auth/logout` | `POST` | `x-session-id` | Deletes server-side session |
 | `/me` | `GET` | `x-session-id` | Returns signed-in SoundCloud profile & plan |
-| `/me/likes/tracks` | `GET` | `x-session-id` | Page-number wrapper over SoundCloud cursor pagination |
+| `/me/likes/tracks` | `GET` | `x-session-id` | Page-number wrapper (`access=playable,preview,blocked`) |
 | `/me/likes/playlists` | `GET` | `x-session-id` | Page-number wrapper for liked playlists |
 | `/me/playlists` | `GET` | `x-session-id` | Page-number wrapper for user playlists |
 | `/likes/tracks/{urn}` | `POST` / `DELETE` | `x-session-id` | Like or unlike track (`soundcloud:tracks:<id>`) |
 | `/me/followings/{urn}` | `PUT` / `DELETE` | `x-session-id` | Follow or unfollow user (`soundcloud:users:<id>`) |
 | `/users/{me}/followings/{urn}` | `GET` | `x-session-id` | Returns boolean follow state (`true` / `false`) |
-| `/tracks/{urn}/stream` | `GET` | `x-session-id` | Resolves playable CDN URL (`302 Location`) |
+| `/tracks` | `GET` | `x-session-id` | Batch metadata for up to 50 IDs (`?ids=1,2`) |
+| `/tracks/{urn}` | `GET` | `x-session-id` | Authenticated track metadata (`full_duration`, `access`, etc.) |
+| `/tracks/{urn}/stream` | `GET` | `x-session-id` | Resolves full playable CDN URL (`302 Location`), rejects 30s previews |
 
 ## SoundCloud App Setup
 

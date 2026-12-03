@@ -29,11 +29,27 @@ func writeError(w http.ResponseWriter, status int, code, msg string) {
 type statusRecorder struct {
 	http.ResponseWriter
 	status int
+	wrote  bool
 }
 
 func (r *statusRecorder) WriteHeader(code int) {
-	r.status = code
+	if !r.wrote {
+		r.status = code
+		r.wrote = true
+	}
 	r.ResponseWriter.WriteHeader(code)
+}
+
+func (r *statusRecorder) Write(p []byte) (int, error) {
+	if !r.wrote {
+		r.status = http.StatusOK
+		r.wrote = true
+	}
+	return r.ResponseWriter.Write(p)
+}
+
+func (r *statusRecorder) Unwrap() http.ResponseWriter {
+	return r.ResponseWriter
 }
 
 // chain applies panic recovery, security headers and access logging.
@@ -46,13 +62,16 @@ func (a *App) chain(next http.Handler) http.Handler {
 		h := w.Header()
 		h.Set("Cache-Control", "no-store")
 		h.Set("X-Content-Type-Options", "nosniff")
+		h.Set("X-Frame-Options", "DENY")
 		h.Set("Referrer-Policy", "no-referrer")
 		h.Set("Content-Security-Policy", "default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; frame-ancestors 'none'")
 
 		defer func() {
 			if rv := recover(); rv != nil {
 				a.Log.Error("panic in handler", "panic", rv, "stack", string(debug.Stack()))
-				writeError(rec, http.StatusInternalServerError, "internal_error", "unexpected server error")
+				if !rec.wrote {
+					writeError(rec, http.StatusInternalServerError, "internal_error", "unexpected server error")
+				}
 			}
 			a.Log.Info("request", "method", r.Method, "path", r.URL.Path,
 				"status", rec.status, "ms", time.Since(start).Milliseconds())
@@ -63,13 +82,17 @@ func (a *App) chain(next http.Handler) http.Handler {
 
 func (a *App) clientIP(r *http.Request) string {
 	if a.Cfg.TrustProxy {
-		if v := strings.TrimSpace(r.Header.Get("Fly-Client-IP")); v != "" {
-			return v
+		for _, hdr := range []string{"Fly-Client-IP", "CF-Connecting-IP", "X-Real-IP"} {
+			if v := strings.TrimSpace(r.Header.Get(hdr)); v != "" && net.ParseIP(v) != nil {
+				return v
+			}
 		}
 		if v := r.Header.Get("X-Forwarded-For"); v != "" {
-			first, _, _ := strings.Cut(v, ",")
-			if first = strings.TrimSpace(first); first != "" {
-				return first
+			parts := strings.Split(v, ",")
+			for i := len(parts) - 1; i >= 0; i-- {
+				if ip := strings.TrimSpace(parts[i]); ip != "" && net.ParseIP(ip) != nil {
+					return ip
+				}
 			}
 		}
 	}

@@ -29,3 +29,23 @@ func TestBurstThenRefill(t *testing.T) {
 		t.Fatal("only one token should have refilled")
 	}
 }
+
+func TestMaxBucketsCapsMemoryGrowth(t *testing.T) {
+	l := New(60, 1)
+	now := time.Unix(2_000, 0)
+	l.now = func() time.Time { return now }
+
+	for i := 0; i < maxBuckets+500; i++ {
+		key := string(rune('a'+i%26)) + "_" + time.Duration(i).String()
+		l.Allow(key)
+	}
+	l.mu.Lock()
+	got := len(l.buckets)
+	l.mu.Unlock()
+	if got > maxBuckets {
+		t.Fatalf("buckets grew to %d, max allowed %d", got, maxBuckets)
+	}
+	if l.Allow("") {
+		t.Fatal("empty key must be rejected")
+	}
+}

@@ -19,6 +19,7 @@ const maxPageWalk = 200
 var (
 	trackURN = regexp.MustCompile(`^soundcloud:tracks:\d{1,20}$`)
 	userURN  = regexp.MustCompile(`^soundcloud:users:\d{1,20}$`)
+	trackID  = regexp.MustCompile(`^\d{1,20}$`)
 )
 
 // upstreamError carries a non-2xx SoundCloud status through helpers.
@@ -70,15 +71,19 @@ func (a *App) call(r *http.Request, s *store.Session, req soundcloud.Request) (i
 	return resp.StatusCode, body, nil
 }
 
-// me proxies GET /me unchanged (includes the plan/subscription fields the app inspects).
-func (a *App) me(w http.ResponseWriter, r *http.Request, s *store.Session) {
-	_, body, err := a.call(r, s, soundcloud.Request{Method: http.MethodGet, URL: a.SC.URL("/me", nil)})
+func (a *App) proxyJSONGet(w http.ResponseWriter, r *http.Request, s *store.Session, targetURL string) {
+	_, body, err := a.call(r, s, soundcloud.Request{Method: http.MethodGet, URL: targetURL})
 	if err != nil {
 		a.fail(w, err)
 		return
 	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	_, _ = w.Write(body)
+}
+
+// me proxies GET /me unchanged (includes the plan/subscription fields the app inspects).
+func (a *App) me(w http.ResponseWriter, r *http.Request, s *store.Session) {
+	a.proxyJSONGet(w, r, s, a.SC.URL("/me", nil))
 }
 
 // fetchOne loads a single upstream page and normalises both response shapes
@@ -130,12 +135,14 @@ func (a *App) fetchPage(r *http.Request, s *store.Session, kind, path string, li
 	first := a.SC.URL(path, url.Values{
 		"limit":               {strconv.Itoa(limit)},
 		"linked_partitioning": {"true"},
+		"access":              {"playable,preview,blocked"},
 	})
 
 	start, cur := 0, first
-	if page > 0 {
-		if href, ok := s.Cursor(cursorKey(page)); ok {
-			start, cur = page, href
+	for p := page; p >= 1; p-- {
+		if href, ok := s.Cursor(cursorKey(p)); ok {
+			start, cur = p, href
+			break
 		}
 	}
 	for p := start; ; p++ {
@@ -154,6 +161,48 @@ func (a *App) fetchPage(r *http.Request, s *store.Session, kind, path string, li
 		}
 		cur = next
 	}
+}
+
+// track returns authenticated metadata (full_duration, monetization_model, access) for one track.
+//
+//	GET /tracks/{urn}
+func (a *App) track(w http.ResponseWriter, r *http.Request, s *store.Session) {
+	urn := r.PathValue("urn")
+	if !trackURN.MatchString(urn) {
+		writeError(w, http.StatusBadRequest, "bad_urn", "expected soundcloud:tracks:<id>")
+		return
+	}
+	a.proxyJSONGet(w, r, s, a.SC.URL("/tracks/"+urn, url.Values{"access": {"playable,preview,blocked"}}))
+}
+
+// tracksBatch resolves up to 50 track IDs with user OAuth so clients can hydrate Go+ duration
+// and entitlement metadata via the gateway instead of falling back to anonymous API calls.
+//
+//	GET /tracks?ids=123,456
+func (a *App) tracksBatch(w http.ResponseWriter, r *http.Request, s *store.Session) {
+	raw := strings.TrimSpace(r.URL.Query().Get("ids"))
+	if raw == "" {
+		writeError(w, http.StatusBadRequest, "bad_request", "ids query parameter is required")
+		return
+	}
+	parts := strings.Split(raw, ",")
+	if len(parts) > 50 {
+		writeError(w, http.StatusBadRequest, "bad_request", "at most 50 track ids per request")
+		return
+	}
+	clean := make([]string, 0, len(parts))
+	for _, p := range parts {
+		id := strings.TrimSpace(p)
+		if !trackID.MatchString(id) {
+			writeError(w, http.StatusBadRequest, "bad_request", "ids must be comma-separated numeric track IDs")
+			return
+		}
+		clean = append(clean, id)
+	}
+	a.proxyJSONGet(w, r, s, a.SC.URL("/tracks", url.Values{
+		"ids":    {strings.Join(clean, ",")},
+		"access": {"playable,preview,blocked"},
+	}))
 }
 
 // likeTrack handles POST/DELETE /likes/tracks/{urn}.
