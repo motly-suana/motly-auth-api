@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>MotlySCL — Native Rust SoundCloud Client &amp; Motly Auth Gateway</title>
-  <meta name="description" content="MotlySCL is an ultra-lightweight native Rust SoundCloud client for Windows with SoundCloud Go+ HQ support (5.2 MB tray RAM, 35.2 MB active playback, 8.64 MiB portable .exe). Served alongside the official Motly Auth OAuth 2.1 gateway at motlysuana.org.">
+  <meta name="description" content="MotlySCL is an ultra-lightweight native Rust SoundCloud desktop client for Windows (5.2 MB tray RAM, 35.2 MB active playback, 8.64 MiB portable .exe). Served alongside the official Motly Auth OAuth 2.1 gateway at motlysuana.org.">
   <meta name="author" content="Motlysuana">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#0b090e">
@@ -57,10 +57,10 @@
           <span class="chip-arrow" aria-hidden="true">&rarr;</span>
         </a>
 
-        <h1 id="hero-title" tabindex="-1" data-i18n="hero_title">SoundCloud Go+, without the browser.</h1>
+        <h1 id="hero-title" tabindex="-1" data-i18n="hero_title">SoundCloud, without the browser.</h1>
 
         <p class="hero-lead" data-i18n="hero_lead">
-          MotlySCL is a pure Native Rust SoundCloud desktop app for Windows — delivering Go+ 256kbps playback, AES-128 encrypted HLS, and a 10-band equalizer in an 8.64 MiB portable executable that sips 5.2 MB of RAM in the tray. This domain (motlysuana.org) also hosts the open-source Go OAuth 2.1 + PKCE gateway powering 1-click sign-in.
+          MotlySCL is a pure Native Rust SoundCloud desktop app for Windows — featuring high-bitrate AAC/Opus streaming (supporting standard and Go+ accounts), an interactive 10-band equalizer, and a 5.2 MB tray footprint in an 8.64 MiB portable binary. This domain (motlysuana.org) hosts the open-source Go OAuth 2.1 + PKCE gateway for 1-click sign-in.
         </p>
 
         <div class="hero-actions">
@@ -114,7 +114,7 @@
           </article>
           <article class="stat-card">
             <p class="stat-num">256 <small>kbps</small></p>
-            <p class="stat-label" data-i18n="stat_audio">Go+ AAC &middot; Opus &middot; AES-128 HLS</p>
+            <p class="stat-label" data-i18n="stat_audio">AAC 256k &middot; Opus &middot; HLS Audio</p>
           </article>
         </div>
         <p class="stats-note" data-i18n="stats_note">
@@ -218,7 +218,7 @@
           </div>
           <div role="tabpanel" id="panel-lib" aria-labelledby="tab-lib" hidden>
             <figure class="panel-frame">
-              <img src="/assets/preview-library.webp" width="1180" height="760" loading="lazy" decoding="async" alt="MotlySCL Liked Tracks library with real album artwork and GO+ badges">
+              <img src="/assets/preview-library.webp" width="1180" height="760" loading="lazy" decoding="async" alt="MotlySCL Liked Tracks library with album artwork and track durations">
             </figure>
           </div>
           <div role="tabpanel" id="panel-np" aria-labelledby="tab-np" hidden>
@@ -240,8 +240,8 @@
 
         <div class="bento-grid">
           <article class="bento-card">
-            <h3 data-i18n="feat1_t">Full Go+ HQ &amp; Encrypted HLS</h3>
-            <p data-i18n="feat1_p">Negotiates 256kbps/160kbps AAC, MP3, pure-Rust Opus, AES-128-CBC encrypted HLS, and CENC DRM fallback automatically — filtering out 30s preview traps at both gateway and client.</p>
+            <h3 data-i18n="feat1_t">High-Quality Audio &amp; HLS</h3>
+            <p data-i18n="feat1_p">Supports AAC (up to 256kbps/160kbps), MP3, pure-Rust Opus, and AES-128-CBC HLS streams permitted by your signed-in SoundCloud account (including Go+), while rejecting 30s preview mismatches.</p>
           </article>
           <article class="bento-card">
             <h3 data-i18n="feat2_t">Zero-Deadlock Instant Seek</h3>
@@ -352,9 +352,9 @@
             </div>
           </details>
           <details>
-            <summary data-i18n="q3_t">Do I need SoundCloud Go+ to listen?</summary>
+            <summary data-i18n="q3_t">Do I need a paid SoundCloud subscription to listen?</summary>
             <div class="faq-body">
-              <p data-i18n="q3_b">No. You can search and play public SoundCloud tracks immediately without signing in. Signing in with a SoundCloud Go+ account unlocks full-length 256kbps AAC / encrypted HLS playback and fallback resolution.</p>
+              <p data-i18n="q3_b">No. You can search and play public SoundCloud tracks immediately without signing in. Signing in syncs your library and plays streams supported by your own SoundCloud account tier (including Go+ if subscribed).</p>
             </div>
           </details>
           <details>

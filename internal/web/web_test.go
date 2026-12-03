@@ -16,7 +16,7 @@ func TestLandingAndStaticAssets(t *testing.T) {
 		code int
 		want string
 	}{
-		{"/", http.StatusOK, "SoundCloud Go+, without the browser."},
+		{"/", http.StatusOK, "SoundCloud, without the browser."},
 		{"/assets/app.css", http.StatusOK, "@layer reset"},
 		{"/assets/app.js", http.StatusOK, "applyLang"},
 		{"/assets/showcase-hero-1600.webp", http.StatusOK, "WEBP"},

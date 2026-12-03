@@ -9,9 +9,9 @@
       nav_faq: "FAQ",
       nav_cta: "Get v1.6.0",
       hero_chip: "MotlySCL v1.6.0 + Primary OAuth Gateway live",
-      hero_title: "SoundCloud Go+, without the browser.",
+      hero_title: "SoundCloud, without the browser.",
       hero_lead:
-        "MotlySCL is a pure Native Rust SoundCloud desktop app for Windows — delivering Go+ 256kbps playback, AES-128 encrypted HLS, and a 10-band equalizer in an 8.64 MiB portable executable that sips 5.2 MB of RAM in the tray. This domain (motlysuana.org) also hosts the open-source Go OAuth 2.1 + PKCE gateway powering 1-click sign-in.",
+        "MotlySCL is a pure Native Rust SoundCloud desktop app for Windows \u2014 featuring high-bitrate AAC/Opus streaming (supporting standard and Go+ accounts), an interactive 10-band equalizer, and a 5.2 MB tray footprint in an 8.64 MiB portable binary. This domain (motlysuana.org) hosts the open-source Go OAuth 2.1 + PKCE gateway for 1-click sign-in.",
       cta_download: "Download Windows (.exe)",
       cta_repo: "MotlySCL on GitHub",
       cta_api_repo: "Gateway API Source",
@@ -21,7 +21,7 @@
       stat_tray: "RAM in system tray (0% CPU)",
       stat_play: "RAM during playback (0% CPU)",
       stat_exe: "single portable Windows binary",
-      stat_audio: "Go+ AAC \u00b7 Opus \u00b7 AES-128 HLS",
+      stat_audio: "AAC 256k \u00b7 Opus \u00b7 HLS Audio",
       stats_note:
         "Measured directly via Windows Task Manager on a Windows 11 Pro PC running portable motly-scl.exe (v1.6.0).",
       bench_eyebrow: "Benchmarks",
@@ -64,9 +64,9 @@
       tab_np: "Now Playing",
       tab_prof: "Artist Profiles",
       tab_eq: "10-Band EQ",
-      feat1_t: "Full Go+ HQ & Encrypted HLS",
+      feat1_t: "High-Quality Audio & HLS",
       feat1_p:
-        "Negotiates 256kbps/160kbps AAC, MP3, pure-Rust Opus, AES-128-CBC encrypted HLS, and CENC DRM fallback automatically \u2014 filtering out 30s preview traps at both gateway and client.",
+        "Supports AAC (up to 256kbps/160kbps), MP3, pure-Rust Opus, and AES-128-CBC HLS streams permitted by your signed-in SoundCloud account (including Go+), while rejecting 30s preview mismatches.",
       feat2_t: "Zero-Deadlock Instant Seek",
       feat2_p:
         "Pre-append decoder seeking backed by 64 KB disk cache buffers, HTTP 206 ranges, and #EXTINF segment jumps avoids mute bugs and recovers seamlessly on WASAPI device changes.",
@@ -104,9 +104,9 @@
       q2_t: "Is MotlySCL free and open source?",
       q2_b:
         "Yes. MotlySCL is open source under GPLv3 (preserving original MIT notices for adapted foundations from LazerProOk1/soundcloud_mod). motly-auth-api is also open source so anyone can self-host or audit it.",
-      q3_t: "Do I need SoundCloud Go+ to listen?",
+      q3_t: "Do I need a paid SoundCloud subscription to listen?",
       q3_b:
-        "No. You can search and play public SoundCloud tracks immediately without signing in. Signing in with a SoundCloud Go+ account unlocks full-length 256kbps AAC / encrypted HLS playback and fallback resolution.",
+        "No. You can search and play public SoundCloud tracks immediately without signing in. Signing in syncs your library and plays streams supported by your own SoundCloud account tier (including Go+ if subscribed).",
       q4_t: "Why is RAM usage only 5.2 MB \u2013 35.2 MB?",
       q4_b:
         "Instead of shipping Chromium or WebView2, MotlySCL renders directly via Rust OpenGL (egui_glow), streams audio with rodio/symphonia, releases GPU textures on minimize, and calls Windows K32EmptyWorkingSet when parked in the tray.",
@@ -125,9 +125,9 @@
       nav_faq: "H\u1ecfi \u0111\u00e1p",
       nav_cta: "T\u1ea3i v1.6.0",
       hero_chip: "MotlySCL v1.6.0 + C\u1ed5ng OAuth ch\u00ednh ch\u1ee7 \u0111ang ho\u1ea1t \u0111\u1ed9ng",
-      hero_title: "SoundCloud Go+, kh\u00f4ng c\u1ea7n tr\u00ecnh duy\u1ec7t.",
+      hero_title: "SoundCloud, kh\u00f4ng c\u1ea7n tr\u00ecnh duy\u1ec7t.",
       hero_lead:
-        "MotlySCL l\u00e0 tr\u00ecnh nghe nh\u1ea1c SoundCloud thu\u1ea7n Native Rust cho Windows \u2014 ph\u00e1t Go+ 256kbps, HLS m\u00e3 h\u00f3a AES-128 v\u00e0 Equalizer 10 d\u1ea3i ch\u1ec9 trong 1 t\u1ec7p portable 8.64 MiB, ng\u1ed1n 5.2 MB RAM khi \u1ea9n khay h\u1ec7 th\u1ed1ng. T\u00ean mi\u1ec1n motlysuana.org c\u0169ng ch\u1ea1y API OAuth 2.1 + PKCE vi\u1ebft b\u1eb1ng Go ph\u1ee5c v\u1ee5 \u0111\u0103ng nh\u1eadp 1-click.",
+        "MotlySCL l\u00e0 tr\u00ecnh nghe nh\u1ea1c SoundCloud thu\u1ea7n Native Rust cho Windows \u2014 h\u1ed7 tr\u1ee3 ph\u00e1t nh\u1ea1c ch\u1ea5t l\u01b0\u1ee3ng cao (c\u1ea3 t\u00e0i kho\u1ea3n th\u01b0\u1eddng l\u1eabn Go+), Equalizer 10 d\u1ea3i trong 1 t\u1ec7p portable 8.64 MiB, ng\u1ed1n 5.2 MB RAM khi \u1ea9n khay h\u1ec7 th\u1ed1ng. T\u00ean mi\u1ec1n motlysuana.org ch\u1ea1y c\u1ed5ng Go OAuth 2.1 + PKCE cho \u0111\u0103ng nh\u1eadp 1-click.",
       cta_download: "T\u1ea3i b\u1ea3n Windows (.exe)",
       cta_repo: "Source MotlySCL",
       cta_api_repo: "Source Gateway API",
@@ -137,7 +137,7 @@
       stat_tray: "RAM khi \u1ea9n khay h\u1ec7 th\u1ed1ng (0% CPU)",
       stat_play: "RAM khi \u0111ang ph\u00e1t nh\u1ea1c (0% CPU)",
       stat_exe: "1 t\u1ec7p .exe portable duy nh\u1ea5t",
-      stat_audio: "Go+ AAC \u00b7 Opus \u00b7 AES-128 HLS",
+      stat_audio: "AAC 256k \u00b7 Opus \u00b7 HLS Audio",
       stats_note:
         "\u0110o tr\u1ef1c ti\u1ebfp b\u1eb1ng Windows Task Manager tr\u00ean Windows 11 Pro PC v\u1edbi b\u1ea3n portable motly-scl.exe (v1.6.0).",
       bench_eyebrow: "\u0110o \u0111\u1ea1c t\u00e0i nguy\u00ean",
@@ -180,9 +180,9 @@
       tab_np: "Now Playing",
       tab_prof: "H\u1ed3 s\u01a1 Ngh\u1ec7 s\u0129",
       tab_eq: "Equalizer 10 d\u1ea3i",
-      feat1_t: "Tr\u1ecdn v\u1eb9n Go+ HQ & Encrypted HLS",
+      feat1_t: "\u00c2m thanh ch\u1ea5t l\u01b0\u1ee3ng cao & HLS",
       feat1_p:
-        "T\u1ef1 \u0111\u1ed9ng ch\u1ecdn lu\u1ed3ng 256kbps/160kbps AAC, MP3, Opus, gi\u1ea3i m\u00e3 AES-128-CBC HLS v\u00e0 d\u1ef1 ph\u00f2ng DRM \u2014 ch\u1eb7n c\u00e1c link preview 30 gi\u00e2y \u1edf c\u1ea3 server v\u00e0 client.",
+        "H\u1ed7 tr\u1ee3 AAC (t\u1ed1i \u0111a 256kbps/160kbps), MP3, Opus v\u00e0 AES-128-CBC HLS theo \u0111\u00fang quy\u1ec1n t\u00e0i kho\u1ea3n SoundCloud \u0111\u0103ng nh\u1eadp (k\u1ec3 c\u1ea3 Go+), t\u1ef1 lo\u1ea1i b\u1ecf link preview 30s g\u00e2y nh\u1ea7m l\u1eabn.",
       feat2_t: "Tua t\u1ee9c th\u00ec ch\u1ed1ng m\u1ea5t ti\u1ebfng",
       feat2_p:
         "C\u01a1 ch\u1ebf tua tr\u01b0\u1edbc khi n\u1ea1p sink k\u1ebft h\u1ee3p b\u1ed9 \u0111\u1ec7m 64 KB, HTTP 206 Range v\u00e0 nh\u1ea3y #EXTINF HLS gi\u00fap kh\u00f4ng bao gi\u1edd b\u1ecb k\u1eb9t ti\u1ebfng hay l\u1ed7i khi \u0111\u1ed5i loa.",
@@ -220,9 +220,9 @@
       q2_t: "MotlySCL c\u00f3 mi\u1ec5n ph\u00ed v\u00e0 m\u00e3 ngu\u1ed3n m\u1edf kh\u00f4ng?",
       q2_b:
         "C\u00f3. MotlySCL m\u1edf ngu\u1ed3n theo gi\u1ea5y ph\u00e9p GPLv3 (gi\u1eef nguy\u00ean th\u00f4ng b\u00e1o MIT c\u1ee7a t\u00e1c gi\u1ea3 g\u1ed1c LazerProOk1/soundcloud_mod). C\u1ea3 motly-auth-api c\u0169ng m\u1edf ngu\u1ed3n \u0111\u1ec3 b\u1ea5t k\u1ef3 ai c\u00f3 th\u1ec3 ki\u1ec3m tra v\u00e0 t\u1ef1 host.",
-      q3_t: "Kh\u00f4ng c\u00f3 t\u00e0i kho\u1ea3n Go+ c\u00f3 d\u00f9ng \u0111\u01b0\u1ee3c kh\u00f4ng?",
+      q3_t: "Kh\u00f4ng c\u00f3 g\u00f3i tr\u1ea3 ph\u00ed SoundCloud c\u00f3 nghe \u0111\u01b0\u1ee3c kh\u00f4ng?",
       q3_b:
-        "\u0110\u01b0\u1ee3c. B\u1ea1n v\u1eabn t\u00ecm v\u00e0 nghe nh\u1ea1c c\u00f4ng khai b\u00ecnh th\u01b0\u1eddng kh\u00f4ng c\u1ea7n \u0111\u0103ng nh\u1eadp. Khi \u0111\u0103ng nh\u1eadp t\u00e0i kho\u1ea3n Go+, b\u1ea1n s\u1ebd nghe \u0111\u01b0\u1ee3c \u0111\u1ea7y \u0111\u1ee7 b\u1ea3n 256kbps AAC / HLS m\u00e3 h\u00f3a thay v\u00ec b\u1ecb c\u1eaft 30s.",
+        "\u0110\u01b0\u1ee3c. B\u1ea1n v\u1eabn t\u00ecm v\u00e0 nghe nh\u1ea1c c\u00f4ng khai b\u00ecnh th\u01b0\u1eddng kh\u00f4ng c\u1ea7n \u0111\u0103ng nh\u1eadp. Khi \u0111\u0103ng nh\u1eadp, app \u0111\u1ed3ng b\u1ed9 th\u01b0 vi\u1ec7n v\u00e0 ph\u00e1t lu\u1ed3ng \u00e2m thanh theo g\u00f3i t\u00e0i kho\u1ea3n SoundCloud c\u1ee7a b\u1ea1n (h\u1ed7 tr\u1ee3 c\u1ea3 Go+).",
       q4_t: "V\u00ec sao RAM ch\u1ec9 t\u1ed1n 5.2 MB \u2013 35.2 MB?",
       q4_b:
         "Thay v\u00ec nh\u00fang nguy\u00ean tr\u00ecnh duy\u1ec7t Chromium hay WebView2, app v\u1ebd tr\u1ef1c ti\u1ebfp qua Rust OpenGL (egui_glow), ph\u00e1t nh\u1ea1c b\u1eb1ng rodio/symphonia, gi\u1ea3i ph\u00f3ng texture GPU v\u00e0 g\u1ecdi K32EmptyWorkingSet khi thu xu\u1ed1ng tray.",
