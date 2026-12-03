@@ -9,6 +9,7 @@ import (
 	"github.com/motly-suana/motly-auth-api/internal/ratelimit"
 	"github.com/motly-suana/motly-auth-api/internal/soundcloud"
 	"github.com/motly-suana/motly-auth-api/internal/store"
+	"github.com/motly-suana/motly-auth-api/internal/web"
 )
 
 // App wires handlers to their dependencies.
@@ -38,6 +39,8 @@ func New(cfg *config.Config, st *store.Store, sc *soundcloud.Client, log *slog.L
 // Routes returns the fully wrapped HTTP handler.
 func (a *App) Routes() http.Handler {
 	mux := http.NewServeMux()
+
+	web.RegisterRoutes(mux)
 
 	mux.HandleFunc("GET /healthz", a.health)
 

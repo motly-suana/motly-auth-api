@@ -1,0 +1,357 @@
+(() => {
+  const dict = {
+    en: {
+      skip: "Skip to content",
+      nav_bench: "Benchmarks",
+      nav_showcase: "Showcase",
+      nav_arch: "Architecture",
+      nav_download: "Download",
+      nav_faq: "FAQ",
+      nav_cta: "Get v1.6.0",
+      hero_chip: "MotlySCL v1.6.0 + Primary OAuth Gateway live",
+      hero_title: "SoundCloud Go+, without the browser.",
+      hero_lead:
+        "MotlySCL is a pure Native Rust SoundCloud desktop app for Windows — delivering Go+ 256kbps playback, AES-128 encrypted HLS, and a 10-band equalizer in an 8.64 MiB portable executable that sips 5.2 MB of RAM in the tray. This domain (motlysuana.org) also hosts the open-source Go OAuth 2.1 + PKCE gateway powering 1-click sign-in.",
+      cta_download: "Download Windows (.exe)",
+      cta_repo: "MotlySCL on GitHub",
+      cta_api_repo: "Gateway API Source",
+      hero_meta:
+        "GPL-3.0 (MIT attribution) \u00b7 Pure Rust OpenGL & Go stdlib \u00b7 Zero Electron \u00b7 Zero WebView2",
+      stats_heading: "Key measurements",
+      stat_tray: "RAM in system tray (0% CPU)",
+      stat_play: "RAM during playback (0% CPU)",
+      stat_exe: "single portable Windows binary",
+      stat_audio: "Go+ AAC \u00b7 Opus \u00b7 AES-128 HLS",
+      stats_note:
+        "Measured directly via Windows Task Manager on a Windows 11 Pro PC running portable motly-scl.exe (v1.6.0).",
+      bench_eyebrow: "Benchmarks",
+      bench_title: "Measured memory, not browser bloat.",
+      bench_lede:
+        "Built directly on winit, glutin, egui_glow, and rodio with zero Chromium or WebView2 processes. When minimized to the tray, GPU artwork and buffers are released and the Windows working set is trimmed.",
+      bench_caption: "MotlySCL resource usage compared against browser-based players",
+      col_metric: "Metric",
+      col_motly: "MotlySCL (v1.6.0)",
+      col_web: "SoundCloud Web (Browser Tab)",
+      col_electron: "Electron / WebView2 Wrappers",
+      row_tray: "RAM (Minimized to Tray)",
+      val_tray: "5.2 MB (0% CPU)",
+      web_tray: "Browser process stays resident",
+      elec_tray: "Chromium / WebView2 background runtime",
+      row_play: "RAM (Active Playback)",
+      val_play: "35.2 MB (0% CPU)",
+      web_play: "Full browser tab + JS VM + media stack",
+      elec_play: "Embedded Chromium renderer + audio process",
+      row_dl: "Windows Download",
+      val_dl: "8.64 MiB (single .exe)",
+      web_dl: "Browser installation required",
+      elec_dl: "Full runtime installer",
+      row_disk: "Installed Disk Footprint",
+      val_disk: "~8.64 MiB (Portable)",
+      web_disk: "Browser binary + profile cache",
+      elec_disk: "Bundled runtime + web assets",
+      row_browser: "Embedded Web Browser",
+      val_browser: "No (Pure Rust OpenGL)",
+      web_browser: "Yes",
+      elec_browser: "Yes",
+      cap_tray: "Windows 11 Pro PC \u00b7 Minimized to System Tray: 5.2 MB RAM \u00b7 0% CPU",
+      cap_play: "Windows 11 Pro PC \u00b7 Active Music Playback: 35.2 MB RAM \u00b7 0% CPU",
+      show_eyebrow: "Interface & Features",
+      show_title: "Liquid Glass desktop workspace.",
+      show_lede:
+        "Real-time cover-extracted backdrop, verified artist profiles, 10-band RBJ biquad equalizer, multi-browser sign-in, and bilingual English / Vietnamese UI.",
+      tab_all: "All-in-One Grid",
+      tab_lib: "Liked Tracks",
+      tab_np: "Now Playing",
+      tab_prof: "Artist Profiles",
+      tab_eq: "10-Band EQ",
+      feat1_t: "Full Go+ HQ & Encrypted HLS",
+      feat1_p:
+        "Negotiates 256kbps/160kbps AAC, MP3, pure-Rust Opus, AES-128-CBC encrypted HLS, and CENC DRM fallback automatically \u2014 filtering out 30s preview traps at both gateway and client.",
+      feat2_t: "Zero-Deadlock Instant Seek",
+      feat2_p:
+        "Pre-append decoder seeking backed by 64 KB disk cache buffers, HTTP 206 ranges, and #EXTINF segment jumps avoids mute bugs and recovers seamlessly on WASAPI device changes.",
+      feat3_t: "Flexible Sign-In Options",
+      feat3_p:
+        "Use 1-click Browser OAuth via motlysuana.org, automatic Firefox/Zen/LibreWolf cookie import, smart cURL/Cookie paste, or manual oauth_token \u2014 no passwords ever collected.",
+      feat4_t: "10-Band RBJ Equalizer",
+      feat4_p:
+        "Real-time 31 Hz \u2013 16 kHz graphic EQ with click-free gain gliding, Auto-Headroom anti-clip protection, 8 presets, and live playback speed control (0.50x to 2.00x).",
+      feat5_t: "Artist Profiles & Global Media Keys",
+      feat5_p:
+        "Inspect any creator profile (Popular, Tracks, Playlists, Likes, Follow), search Tracks or Artists, and control playback from Windows SMTC hardware keys.",
+      feat6_t: "Zero-Spin System Tray",
+      feat6_p:
+        "Pure ControlFlow::Wait event loop parks redraws completely when hidden, frees GPU artwork/backdrop textures, and keeps background playback crisp at 0% CPU.",
+      arch_eyebrow: "Under the Hood",
+      arch_title: "What is motlysuana.org?",
+      arch_lede:
+        "You are visiting the primary OAuth 2.1 (PKCE) & API gateway built in pure Go stdlib (net/http) with zero third-party Go dependencies. Audio bytes never pass through this server \u2014 stream requests 302-redirect directly to SoundCloud's CDN.",
+      arch_client_p:
+        "Standalone OpenGL native UI (winit + glutin + egui_glow) paired with rodio/symphonia and rustls. Connects to SoundCloud directly or via motlysuana.org when using 1-click browser sign-in.",
+      arch_api_p:
+        "Handles SoundCloud OAuth PKCE S256 exchanges cleanly without exposing SC_CLIENT_SECRET, rotates single-use refresh tokens under mutex/Upstash Redis, enforces access=playable,preview,blocked, and blocks 30s preview leaks.",
+      dl_title: "Download MotlySCL v1.6.0",
+      dl_sub: "Single portable Windows x64 executable (8.64 MiB) \u00b7 No installer required",
+      dl_btn: "Download Latest Release",
+      dl_all: "View All Releases & SHA256",
+      build_cap: "Cross-compile from Linux",
+      copy_btn: "Copy",
+      copied: "Copied command to clipboard.",
+      faq_title: "Frequently asked questions.",
+      q1_t: "Why does motlysuana.org exist?",
+      q1_b:
+        "motlysuana.org is the official OAuth 2.1 + PKCE gateway (motly-auth-api) for MotlySCL. It lets users authorize SoundCloud safely inside their own browser with 1 click while keeping SoundCloud app secrets off desktop binaries.",
+      q2_t: "Is MotlySCL free and open source?",
+      q2_b:
+        "Yes. MotlySCL is open source under GPLv3 (preserving original MIT notices for adapted foundations from LazerProOk1/soundcloud_mod). motly-auth-api is also open source so anyone can self-host or audit it.",
+      q3_t: "Do I need SoundCloud Go+ to listen?",
+      q3_b:
+        "No. You can search and play public SoundCloud tracks immediately without signing in. Signing in with a SoundCloud Go+ account unlocks full-length 256kbps AAC / encrypted HLS playback and fallback resolution.",
+      q4_t: "Why is RAM usage only 5.2 MB \u2013 35.2 MB?",
+      q4_b:
+        "Instead of shipping Chromium or WebView2, MotlySCL renders directly via Rust OpenGL (egui_glow), streams audio with rodio/symphonia, releases GPU textures on minimize, and calls Windows K32EmptyWorkingSet when parked in the tray.",
+      footer_tag: "Pure Rust SoundCloud client & OAuth gateway",
+      footer_fine:
+        "Independent open-source software by Motlysuana; not affiliated with SoundCloud. Core API & design foundations retain their original MIT License attribution for LazerProOk1/soundcloud_mod.",
+      gateway_ok: "Go \u00b7 Live ({sessions} sessions)",
+      gateway_offline: "Go \u00b7 OAuth Gateway"
+    },
+    vi: {
+      skip: "Chuy\u1ec3n t\u1edbi n\u1ed9i dung ch\u00ednh",
+      nav_bench: "\u0110o RAM",
+      nav_showcase: "Giao di\u1ec7n",
+      nav_arch: "Ki\u1ebfn tr\u00fac",
+      nav_download: "T\u1ea3i v\u1ec1",
+      nav_faq: "H\u1ecfi \u0111\u00e1p",
+      nav_cta: "T\u1ea3i v1.6.0",
+      hero_chip: "MotlySCL v1.6.0 + C\u1ed5ng OAuth ch\u00ednh ch\u1ee7 \u0111ang ho\u1ea1t \u0111\u1ed9ng",
+      hero_title: "SoundCloud Go+, kh\u00f4ng c\u1ea7n tr\u00ecnh duy\u1ec7t.",
+      hero_lead:
+        "MotlySCL l\u00e0 tr\u00ecnh nghe nh\u1ea1c SoundCloud thu\u1ea7n Native Rust cho Windows \u2014 ph\u00e1t Go+ 256kbps, HLS m\u00e3 h\u00f3a AES-128 v\u00e0 Equalizer 10 d\u1ea3i ch\u1ec9 trong 1 t\u1ec7p portable 8.64 MiB, ng\u1ed1n 5.2 MB RAM khi \u1ea9n khay h\u1ec7 th\u1ed1ng. T\u00ean mi\u1ec1n motlysuana.org c\u0169ng ch\u1ea1y API OAuth 2.1 + PKCE vi\u1ebft b\u1eb1ng Go ph\u1ee5c v\u1ee5 \u0111\u0103ng nh\u1eadp 1-click.",
+      cta_download: "T\u1ea3i b\u1ea3n Windows (.exe)",
+      cta_repo: "Source MotlySCL",
+      cta_api_repo: "Source Gateway API",
+      hero_meta:
+        "GPL-3.0 (k\u00e8m th\u00f4ng b\u00e1o MIT g\u1ed1c) \u00b7 Thu\u1ea7n Rust OpenGL & Go stdlib \u00b7 Kh\u00f4ng Electron \u00b7 Kh\u00f4ng WebView2",
+      stats_heading: "Th\u00f4ng s\u1ed1 \u0111o \u0111\u1ea1c th\u1ef1c t\u1ebf",
+      stat_tray: "RAM khi \u1ea9n khay h\u1ec7 th\u1ed1ng (0% CPU)",
+      stat_play: "RAM khi \u0111ang ph\u00e1t nh\u1ea1c (0% CPU)",
+      stat_exe: "1 t\u1ec7p .exe portable duy nh\u1ea5t",
+      stat_audio: "Go+ AAC \u00b7 Opus \u00b7 AES-128 HLS",
+      stats_note:
+        "\u0110o tr\u1ef1c ti\u1ebfp b\u1eb1ng Windows Task Manager tr\u00ean Windows 11 Pro PC v\u1edbi b\u1ea3n portable motly-scl.exe (v1.6.0).",
+      bench_eyebrow: "\u0110o \u0111\u1ea1c t\u00e0i nguy\u00ean",
+      bench_title: "Ti\u1ebft ki\u1ec7m RAM th\u1ef1c s\u1ef1, n\u00f3i kh\u00f4ng v\u1edbi nh\u00e2n web.",
+      bench_lede:
+        "Vi\u1ebft tr\u1ef1c ti\u1ebfp tr\u00ean winit, glutin, egui_glow v\u00e0 rodio, lo\u1ea1i b\u1ecf ho\u00e0n to\u00e0n Chromium l\u1eabn WebView2. Khi thu xu\u1ed1ng khay h\u1ec7 th\u1ed1ng, app x\u1ea3 texture GPU v\u00e0 thu h\u1ed3i working set Windows.",
+      bench_caption: "So s\u00e1nh m\u1ee9c chi\u1ebfm t\u00e0i nguy\u00ean c\u1ee7a MotlySCL",
+      col_metric: "Ti\u00eau ch\u00ed",
+      col_motly: "MotlySCL (v1.6.0)",
+      col_web: "SoundCloud Web (Tab tr\u00ecnh duy\u1ec7t)",
+      col_electron: "App Electron / WebView2",
+      row_tray: "RAM (\u1ea8n khay h\u1ec7 th\u1ed1ng)",
+      val_tray: "5.2 MB (0% CPU)",
+      web_tray: "Ti\u1ebfn tr\u00ecnh tr\u00ecnh duy\u1ec7t v\u1eabn th\u01b0\u1eddng tr\u1ef1c",
+      elec_tray: "Runtime Chromium / WebView2 v\u1eabn ch\u1ea1y n\u1ec1n",
+      row_play: "RAM (\u0110ang ph\u00e1t nh\u1ea1c)",
+      val_play: "35.2 MB (0% CPU)",
+      web_play: "Nguy\u00ean tab web + JS VM + media stack",
+      elec_play: "Tr\u00ecnh duy\u1ec7t nh\u00fang + ti\u1ebfn tr\u00ecnh \u00e2m thanh",
+      row_dl: "T\u1ec7p t\u1ea3i xu\u1ed1ng Windows",
+      val_dl: "8.64 MiB (1 t\u1ec7p .exe)",
+      web_dl: "C\u1ea7n c\u00e0i tr\u00ecnh duy\u1ec7t",
+      elec_dl: "B\u1ed9 c\u00e0i k\u00e8m runtime \u0111\u1ea7y \u0111\u1ee7",
+      row_disk: "Dung l\u01b0\u1ee3ng tr\u00ean \u1ed5 \u0111\u0129a",
+      val_disk: "~8.64 MiB (Portable)",
+      web_disk: "B\u1ed9 c\u00e0i tr\u00ecnh duy\u1ec7t + cache",
+      elec_disk: "Runtime + t\u00e0i nguy\u00ean web \u0111\u00f3ng g\u00f3i",
+      row_browser: "Ch\u1ea1y nh\u00e2n tr\u00ecnh duy\u1ec7t b\u00ean trong",
+      val_browser: "Kh\u00f4ng (Thu\u1ea7n Rust OpenGL)",
+      web_browser: "C\u00f3",
+      elec_browser: "C\u00f3",
+      cap_tray: "Windows 11 Pro PC \u00b7 \u1ea8n khay h\u1ec7 th\u1ed1ng: 5.2 MB RAM \u00b7 0% CPU",
+      cap_play: "Windows 11 Pro PC \u00b7 \u0110ang ph\u00e1t nh\u1ea1c: 35.2 MB RAM \u00b7 0% CPU",
+      show_eyebrow: "Giao di\u1ec7n & T\u00ednh n\u0103ng",
+      show_title: "Kh\u00f4ng gian Liquid Glass m\u01b0\u1ee3t m\u00e0.",
+      show_lede:
+        "N\u1ec1n \u0111\u1ed9ng tr\u00edch xu\u1ea5t t\u1eeb \u1ea3nh b\u00eca theo th\u1eddi gian th\u1ef1c, h\u1ed3 s\u01a1 ngh\u1ec7 s\u0129 x\u00e1c minh, Equalizer RBJ 10 d\u1ea3i, \u0111\u0103ng nh\u1eadp \u0111a tr\u00ecnh duy\u1ec7t v\u00e0 song ng\u1eef Anh / Vi\u1ec7t.",
+      tab_all: "T\u1ed5ng h\u1ee3p 4 g\u00f3c",
+      tab_lib: "Th\u01b0 vi\u1ec7n & Likes",
+      tab_np: "Now Playing",
+      tab_prof: "H\u1ed3 s\u01a1 Ngh\u1ec7 s\u0129",
+      tab_eq: "Equalizer 10 d\u1ea3i",
+      feat1_t: "Tr\u1ecdn v\u1eb9n Go+ HQ & Encrypted HLS",
+      feat1_p:
+        "T\u1ef1 \u0111\u1ed9ng ch\u1ecdn lu\u1ed3ng 256kbps/160kbps AAC, MP3, Opus, gi\u1ea3i m\u00e3 AES-128-CBC HLS v\u00e0 d\u1ef1 ph\u00f2ng DRM \u2014 ch\u1eb7n c\u00e1c link preview 30 gi\u00e2y \u1edf c\u1ea3 server v\u00e0 client.",
+      feat2_t: "Tua t\u1ee9c th\u00ec ch\u1ed1ng m\u1ea5t ti\u1ebfng",
+      feat2_p:
+        "C\u01a1 ch\u1ebf tua tr\u01b0\u1edbc khi n\u1ea1p sink k\u1ebft h\u1ee3p b\u1ed9 \u0111\u1ec7m 64 KB, HTTP 206 Range v\u00e0 nh\u1ea3y #EXTINF HLS gi\u00fap kh\u00f4ng bao gi\u1edd b\u1ecb k\u1eb9t ti\u1ebfng hay l\u1ed7i khi \u0111\u1ed5i loa.",
+      feat3_t: "\u0110a ph\u01b0\u01a1ng th\u1ee9c \u0111\u0103ng nh\u1eadp",
+      feat3_p:
+        "H\u1ed7 tr\u1ee3 OAuth 1-click qua motlysuana.org, t\u1ef1 \u0111\u1ed9ng l\u1ea5y cookie Firefox/Zen/LibreWolf, d\u00e1n th\u00f4ng minh Cookie/cURL ho\u1eb7c nh\u1eadp oauth_token th\u1ee7 c\u00f4ng.",
+      feat4_t: "Equalizer RBJ 10 d\u1ea3i",
+      feat4_p:
+        "B\u1ed9 l\u1ecdc 31 Hz \u2013 16 kHz \u00e1p d\u1ee5ng tr\u1ef1c ti\u1ebfp kh\u00f4ng ng\u1eaft nh\u1ea1c, Auto-Headroom ch\u1ed1ng r\u00e8 ti\u1ebfng, 8 preset c\u00f9ng thanh ch\u1ec9nh t\u1ed1c \u0111\u1ed9 ph\u00e1t (0.50x \u0111\u1ebfn 2.00x).",
+      feat5_t: "H\u1ed3 s\u01a1 Ngh\u1ec7 s\u0129 & Ph\u00edm Media",
+      feat5_p:
+        "Xem \u0111\u1ea7y \u0111\u1ee7 trang Profile c\u1ee7a b\u1ea5t k\u1ef3 ngh\u1ec7 s\u0129 n\u00e0o (Popular, Tracks, Playlists, Likes, Follow) v\u00e0 \u0111i\u1ec1u khi\u1ec3n qua ph\u00edm Media Windows SMTC.",
+      feat6_t: "System Tray 0% CPU",
+      feat6_p:
+        "V\u00f2ng l\u1eb7p ControlFlow::Wait d\u1eebng v\u1ebd GPU ho\u00e0n to\u00e0n khi \u1ea9n c\u1eeda s\u1ed5, gi\u1ea3i ph\u00f3ng texture t\u1ea1m nh\u01b0ng v\u1eabn ch\u01a1i nh\u1ea1c n\u1ec1n li\u1ec1n m\u1ea1ch \u1edf 0% CPU.",
+      arch_eyebrow: "C\u01a1 ch\u1ebf ho\u1ea1t \u0111\u1ed9ng",
+      arch_title: "motlysuana.org l\u00e0 trang g\u00ec?",
+      arch_lede:
+        "B\u1ea1n \u0111ang truy c\u1eadp c\u1ed5ng OAuth 2.1 (PKCE) & API Gateway ch\u00ednh ch\u1ee7 vi\u1ebft b\u1eb1ng Go thu\u1ea7n stdlib (net/http, kh\u00f4ng th\u01b0 vi\u1ec7n ngo\u00e0i). D\u1eef li\u1ec7u nh\u1ea1c kh\u00f4ng bao gi\u1edd \u0111i qua server n\u00e0y \u2014 request stream ch\u1ec9 tr\u1ea3 302 tr\u1ef1c ti\u1ebfp v\u1ec1 CDN SoundCloud.",
+      arch_client_p:
+        "\u1ee8ng d\u1ee5ng desktop OpenGL \u0111\u1ed9c l\u1eadp (winit + glutin + egui_glow) k\u1ebft h\u1ee3p rodio/symphonia v\u00e0 rustls. K\u1ebft n\u1ed1i th\u1eb3ng t\u1edbi SoundCloud ho\u1eb7c qua motlysuana.org khi d\u00f9ng \u0111\u0103ng nh\u1eadp 1-click.",
+      arch_api_p:
+        "X\u1eed l\u00fd PKCE S256 gi\u1eef k\u00edn SC_CLIENT_SECRET, t\u1ef1 xoay v\u00f2ng refresh token d\u00f9ng-m\u1ed9t-l\u1ea7n c\u00f3 \u0111\u1ed3ng b\u1ed9 Redis/disk, truy\u1ec1n \u0111\u1ee7 access=playable,preview,blocked v\u00e0 l\u1ecdc b\u1ecf link preview 30s.",
+      dl_title: "T\u1ea3i MotlySCL v1.6.0",
+      dl_sub: "1 t\u1ec7p ch\u1ea1y Windows x64 duy nh\u1ea5t (8.64 MiB) \u00b7 Kh\u00f4ng c\u1ea7n c\u00e0i \u0111\u1eb7t",
+      dl_btn: "T\u1ea3i b\u1ea3n ph\u00e1t h\u00e0nh m\u1edbi nh\u1ea5t",
+      dl_all: "Xem t\u1ea5t c\u1ea3 b\u1ea3n ph\u00e1t h\u00e0nh & SHA256",
+      build_cap: "Bi\u00ean d\u1ecbch ch\u00e9o t\u1eeb Linux",
+      copy_btn: "Sao ch\u00e9p",
+      copied: "\u0110\u00e3 sao ch\u00e9p l\u1ec7nh.",
+      faq_title: "C\u00e2u h\u1ecfi th\u01b0\u1eddng g\u1eb7p.",
+      q1_t: "T\u1ea1i sao l\u1ea1i c\u00f3 t\u00ean mi\u1ec1n motlysuana.org?",
+      q1_b:
+        "motlysuana.org l\u00e0 m\u00e1y ch\u1ee7 OAuth 2.1 + PKCE ch\u00ednh th\u1ee9c (motly-auth-api) c\u1ee7a MotlySCL, gi\u00fap ng\u01b0\u1eddi d\u00f9ng \u0111\u0103ng nh\u1eadp SoundCloud an to\u00e0n ngay tr\u00ean tr\u00ecnh duy\u1ec7t ch\u1ec9 v\u1edbi 1 c\u00fa b\u1ea5m m\u00e0 kh\u00f4ng l\u1ed9 secret v\u00e0o app desktop.",
+      q2_t: "MotlySCL c\u00f3 mi\u1ec5n ph\u00ed v\u00e0 m\u00e3 ngu\u1ed3n m\u1edf kh\u00f4ng?",
+      q2_b:
+        "C\u00f3. MotlySCL m\u1edf ngu\u1ed3n theo gi\u1ea5y ph\u00e9p GPLv3 (gi\u1eef nguy\u00ean th\u00f4ng b\u00e1o MIT c\u1ee7a t\u00e1c gi\u1ea3 g\u1ed1c LazerProOk1/soundcloud_mod). C\u1ea3 motly-auth-api c\u0169ng m\u1edf ngu\u1ed3n \u0111\u1ec3 b\u1ea5t k\u1ef3 ai c\u00f3 th\u1ec3 ki\u1ec3m tra v\u00e0 t\u1ef1 host.",
+      q3_t: "Kh\u00f4ng c\u00f3 t\u00e0i kho\u1ea3n Go+ c\u00f3 d\u00f9ng \u0111\u01b0\u1ee3c kh\u00f4ng?",
+      q3_b:
+        "\u0110\u01b0\u1ee3c. B\u1ea1n v\u1eabn t\u00ecm v\u00e0 nghe nh\u1ea1c c\u00f4ng khai b\u00ecnh th\u01b0\u1eddng kh\u00f4ng c\u1ea7n \u0111\u0103ng nh\u1eadp. Khi \u0111\u0103ng nh\u1eadp t\u00e0i kho\u1ea3n Go+, b\u1ea1n s\u1ebd nghe \u0111\u01b0\u1ee3c \u0111\u1ea7y \u0111\u1ee7 b\u1ea3n 256kbps AAC / HLS m\u00e3 h\u00f3a thay v\u00ec b\u1ecb c\u1eaft 30s.",
+      q4_t: "V\u00ec sao RAM ch\u1ec9 t\u1ed1n 5.2 MB \u2013 35.2 MB?",
+      q4_b:
+        "Thay v\u00ec nh\u00fang nguy\u00ean tr\u00ecnh duy\u1ec7t Chromium hay WebView2, app v\u1ebd tr\u1ef1c ti\u1ebfp qua Rust OpenGL (egui_glow), ph\u00e1t nh\u1ea1c b\u1eb1ng rodio/symphonia, gi\u1ea3i ph\u00f3ng texture GPU v\u00e0 g\u1ecdi K32EmptyWorkingSet khi thu xu\u1ed1ng tray.",
+      footer_tag: "Tr\u00ecnh nghe nh\u1ea1c SoundCloud thu\u1ea7n Rust & C\u1ed5ng OAuth",
+      footer_fine:
+        "Ph\u1ea7n m\u1ec1m m\u00e3 ngu\u1ed3n m\u1edf \u0111\u1ed9c l\u1eadp b\u1edfi Motlysuana, kh\u00f4ng tr\u1ef1c thu\u1ed9c SoundCloud. Ph\u1ea7n API n\u1ec1n v\u00e0 c\u1ea3m h\u1ee9ng thi\u1ebft k\u1ebf gi\u1eef nguy\u00ean th\u00f4ng b\u00e1o MIT c\u1ee7a LazerProOk1/soundcloud_mod.",
+      gateway_ok: "Go \u00b7 Ho\u1ea1t \u0111\u1ed9ng ({sessions} phi\u00ean)",
+      gateway_offline: "Go \u00b7 C\u1ed5ng OAuth"
+    }
+  };
+
+  let curLang = "en";
+  let liveSessions = null;
+
+  function applyLang(lang) {
+    curLang = lang === "vi" ? "vi" : "en";
+    document.documentElement.lang = curLang;
+    const t = dict[curLang];
+
+    document.querySelectorAll("[data-i18n]").forEach((el) => {
+      const k = el.getAttribute("data-i18n");
+      if (t[k]) {
+        el.textContent = t[k];
+      }
+    });
+
+    const toggle = document.getElementById("lang-toggle");
+    const label = document.getElementById("lang-label");
+    if (toggle && label) {
+      label.textContent = curLang === "en" ? "VI" : "EN";
+      toggle.setAttribute(
+        "aria-label",
+        curLang === "en" ? "Switch language to Vietnamese" : "Chuy\u1ec3n giao di\u1ec7n sang ti\u1ebfng Anh"
+      );
+    }
+    renderGatewayBadge();
+  }
+
+  function renderGatewayBadge() {
+    const badge = document.getElementById("gateway-status");
+    if (!badge) return;
+    const t = dict[curLang];
+    if (liveSessions !== null) {
+      badge.textContent = t.gateway_ok.replace("{sessions}", String(liveSessions));
+    } else {
+      badge.textContent = t.gateway_offline;
+    }
+  }
+
+  // Accessible roving-tabindex tabs matching modern-web-guidance/tabs
+  const tabs = Array.from(document.querySelectorAll('.tablist [role="tab"]'));
+  function activateTab(nextTab, focusTab) {
+    for (const tab of tabs) {
+      const selected = tab === nextTab;
+      tab.setAttribute("aria-selected", String(selected));
+      tab.tabIndex = selected ? 0 : -1;
+      const panelId = tab.getAttribute("data-tab");
+      const panel = panelId ? document.getElementById(panelId) : null;
+      if (panel) {
+        panel.hidden = !selected;
+        if (selected && !panel.querySelector("a, button")) {
+          panel.tabIndex = 0;
+        } else {
+          panel.removeAttribute("tabindex");
+        }
+      }
+    }
+    if (focusTab) {
+      nextTab.focus();
+      nextTab.scrollIntoView({ block: "nearest", inline: "nearest" });
+    }
+  }
+
+  tabs.forEach((tab, idx) => {
+    tab.addEventListener("click", () => activateTab(tab, false));
+    tab.addEventListener("keydown", (e) => {
+      let next = null;
+      if (e.key === "ArrowRight") next = tabs[(idx + 1) % tabs.length];
+      else if (e.key === "ArrowLeft") next = tabs[(idx - 1 + tabs.length) % tabs.length];
+      else if (e.key === "Home") next = tabs[0];
+      else if (e.key === "End") next = tabs[tabs.length - 1];
+      if (next) {
+        e.preventDefault();
+        activateTab(next, true);
+      }
+    });
+  });
+
+  // Bilingual switcher
+  const langBtn = document.getElementById("lang-toggle");
+  if (langBtn) {
+    langBtn.addEventListener("click", () => {
+      applyLang(curLang === "en" ? "vi" : "en");
+    });
+  }
+
+  // Default to Vietnamese when user browser is Vietnamese
+  if ((navigator.language || "").toLowerCase().startsWith("vi")) {
+    applyLang("vi");
+  }
+
+  // Copy build command
+  const copyBtn = document.getElementById("copy-build-btn");
+  const feedback = document.getElementById("copy-feedback");
+  if (copyBtn) {
+    copyBtn.addEventListener("click", async () => {
+      const text = copyBtn.getAttribute("data-copy") || "";
+      try {
+        await navigator.clipboard.writeText(text);
+        if (feedback) feedback.textContent = dict[curLang].copied;
+        const orig = dict[curLang].copy_btn;
+        copyBtn.textContent = "\u2713";
+        setTimeout(() => {
+          copyBtn.textContent = dict[curLang].copy_btn || orig;
+        }, 1600);
+      } catch {
+        if (feedback) feedback.textContent = "";
+      }
+    });
+  }
+
+  // Same-origin /healthz live indicator
+  fetch("/healthz", { cache: "no-store" })
+    .then((r) => (r.ok ? r.json() : null))
+    .then((data) => {
+      if (data && typeof data.sessions === "number") {
+        liveSessions = data.sessions;
+        renderGatewayBadge();
+      }
+    })
+    .catch(() => {});
+})();

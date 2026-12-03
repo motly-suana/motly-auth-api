@@ -752,3 +752,32 @@ func TestSecurityHeadersAndClientIPHardening(t *testing.T) {
 		t.Fatalf("clientIP with Fly-Client-IP = %q, want 192.0.2.55", ip)
 	}
 }
+
+func TestRootLandingPageAndCSPPolicies(t *testing.T) {
+	h := newHarness(t)
+
+	code, body, hdr := h.do("GET", "/", "")
+	if code != 200 || !strings.Contains(string(body), "MotlySCL") || !strings.Contains(string(body), "motly-suana") {
+		t.Fatalf("GET / = %d len=%d", code, len(body))
+	}
+	if csp := hdr.Get("Content-Security-Policy"); !strings.Contains(csp, "script-src 'self'") {
+		t.Fatalf("landing CSP unexpected: %q", csp)
+	}
+	if hdr.Get("Cache-Control") != "no-cache" {
+		t.Fatalf("landing Cache-Control = %q, want no-cache", hdr.Get("Cache-Control"))
+	}
+
+	code, _, hdr = h.do("GET", "/assets/showcase-hero-1600.webp", "")
+	if code != 200 || !strings.Contains(hdr.Get("Cache-Control"), "max-age=86400") {
+		t.Fatalf("asset hero = %d Cache-Control=%q", code, hdr.Get("Cache-Control"))
+	}
+
+	code, _, hdr = h.do("GET", "/healthz", "")
+	if code != 200 || hdr.Get("Cache-Control") != "no-store" || strings.Contains(hdr.Get("Content-Security-Policy"), "script-src") {
+		t.Fatalf("healthz headers = %d cc=%q csp=%q", code, hdr.Get("Cache-Control"), hdr.Get("Content-Security-Policy"))
+	}
+
+	if code, _, _ := h.do("GET", "/random-404-path", ""); code != 404 {
+		t.Fatalf("unknown path = %d, want 404", code)
+	}
+}

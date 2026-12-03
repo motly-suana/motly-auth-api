@@ -52,6 +52,10 @@ func (r *statusRecorder) Unwrap() http.ResponseWriter {
 	return r.ResponseWriter
 }
 
+func isPublicWebPath(path string) bool {
+	return path == "/" || path == "/favicon.ico" || path == "/robots.txt" || strings.HasPrefix(path, "/assets/")
+}
+
 // chain applies panic recovery, security headers and access logging.
 // The query string is never logged because it carries OAuth codes.
 func (a *App) chain(next http.Handler) http.Handler {
@@ -60,11 +64,15 @@ func (a *App) chain(next http.Handler) http.Handler {
 		rec := &statusRecorder{ResponseWriter: w, status: http.StatusOK}
 
 		h := w.Header()
-		h.Set("Cache-Control", "no-store")
 		h.Set("X-Content-Type-Options", "nosniff")
 		h.Set("X-Frame-Options", "DENY")
 		h.Set("Referrer-Policy", "no-referrer")
-		h.Set("Content-Security-Policy", "default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; frame-ancestors 'none'")
+		if isPublicWebPath(r.URL.Path) {
+			h.Set("Content-Security-Policy", "default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'")
+		} else {
+			h.Set("Cache-Control", "no-store")
+			h.Set("Content-Security-Policy", "default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; frame-ancestors 'none'")
+		}
 
 		defer func() {
 			if rv := recover(); rv != nil {

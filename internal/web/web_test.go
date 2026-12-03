@@ -1,0 +1,39 @@
+package web
+
+import (
+	"net/http"
+	"net/http/httptest"
+	"strings"
+	"testing"
+)
+
+func TestLandingAndStaticAssets(t *testing.T) {
+	mux := http.NewServeMux()
+	RegisterRoutes(mux)
+
+	for _, tc := range []struct {
+		path string
+		code int
+		want string
+	}{
+		{"/", http.StatusOK, "SoundCloud Go+, without the browser."},
+		{"/assets/app.css", http.StatusOK, "@layer reset"},
+		{"/assets/app.js", http.StatusOK, "applyLang"},
+		{"/assets/showcase-hero-1600.webp", http.StatusOK, "WEBP"},
+		{"/assets/ram-tray.png", http.StatusOK, "PNG"},
+		{"/favicon.ico", http.StatusOK, "PNG"},
+		{"/robots.txt", http.StatusOK, "Disallow: /auth/"},
+		{"/does-not-exist", http.StatusNotFound, ""},
+	} {
+		req := httptest.NewRequest(http.MethodGet, tc.path, nil)
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, req)
+		if rec.Code != tc.code {
+			t.Errorf("%s: status=%d, want %d", tc.path, rec.Code, tc.code)
+			continue
+		}
+		if tc.want != "" && !strings.Contains(rec.Body.String(), tc.want) {
+			t.Errorf("%s: response did not contain %q", tc.path, tc.want)
+		}
+	}
+}

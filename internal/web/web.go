@@ -1,0 +1,42 @@
+// Package web serves the embedded MotlySCL & Motly Auth Gateway landing page at /.
+package web
+
+import (
+	"embed"
+	"io/fs"
+	"net/http"
+)
+
+//go:embed index.html all:assets
+var files embed.FS
+
+// RegisterRoutes attaches the root showcase page, static assets, favicon, and robots.txt
+// using Go 1.22+ exact root matching (GET /{$}) so unknown paths still return 404.
+func RegisterRoutes(mux *http.ServeMux) {
+	assetsFS, err := fs.Sub(files, "assets")
+	if err != nil {
+		panic(err)
+	}
+	assetServer := http.FileServerFS(assetsFS)
+
+	mux.HandleFunc("GET /{$}", func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Cache-Control", "no-cache")
+		http.ServeFileFS(w, r, files, "index.html")
+	})
+
+	mux.Handle("GET /assets/", http.StripPrefix("/assets/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Cache-Control", "public, max-age=86400")
+		assetServer.ServeHTTP(w, r)
+	})))
+
+	mux.HandleFunc("GET /favicon.ico", func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Cache-Control", "public, max-age=86400")
+		http.ServeFileFS(w, r, files, "assets/icon-32.png")
+	})
+
+	mux.HandleFunc("GET /robots.txt", func(w http.ResponseWriter, _ *http.Request) {
+		w.Header().Set("Content-Type", "text/plain; charset=utf-8")
+		w.Header().Set("Cache-Control", "public, max-age=3600")
+		_, _ = w.Write([]byte("User-agent: *\nAllow: /$\nDisallow: /auth/\nDisallow: /me\nDisallow: /tracks\nDisallow: /likes\nDisallow: /users\n"))
+	})
+}

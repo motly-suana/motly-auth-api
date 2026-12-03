@@ -16,6 +16,7 @@ Lightweight, zero-dependency pure Go (`net/http`) SoundCloud OAuth 2.1 (PKCE) & 
 
 | Endpoint | Method | Auth | Description |
 | :--- | :--- | :--- | :--- |
+| `/` | `GET` | None | Embedded showcase landing page for **MotlySCL** & this gateway |
 | `/healthz` | `GET` | None | Health & live session/login counts |
 | `/auth/login` | `GET` | IP Limit | Returns `{ url, loginRequestId }` for browser consent |
 | `/auth/callback` | `GET` | PKCE State | Exchanges `code` + `code_verifier` for tokens |
