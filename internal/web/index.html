@@ -351,7 +351,7 @@
           <details>
             <summary data-i18n="q2_t">Is MotlySCL free and open source?</summary>
             <div class="faq-body">
-              <p data-i18n="q2_b">Yes. MotlySCL is open source under GPLv3 (preserving original MIT notices for adapted foundations from LazerProOk1/soundcloud_mod). motly-auth-api is also open source so anyone can self-host or audit it.</p>
+              <p data-i18n="q2_b">Yes. MotlySCL is open source under GPLv3 (preserving original MIT notices for adapted foundations from LazerProOk1/soundcloud_mod). motly-auth-api is also open source under GPLv3 so anyone can self-host or audit it.</p>
             </div>
           </details>
           <details>
@@ -369,7 +369,7 @@
           <details>
             <summary data-i18n="q5_t">Does motlysuana.org log or read my token? What about Privacy &amp; Security?</summary>
             <div class="faq-body">
-              <p data-i18n="q5_b">No. motly-auth-api is 100% open source (MIT): it never logs tokens or query strings, seals refresh tokens at rest with AES-256-GCM, deletes sessions server-side on `POST /auth/logout`, and returns HTTP 302 directly to SoundCloud CDNs. For zero-intermediary mode, use Firefox auto-import or manual F12 `oauth_token` to bypass `motlysuana.org` completely. On desktop (`v1.6.x`), `config.json` currently uses local plaintext JSON for portable mode, with Windows DPAPI encryption planned on the `v1.7` roadmap.</p>
+              <p data-i18n="q5_b">No. motly-auth-api is 100% open source (GPL-3.0): it never logs tokens or query strings, seals refresh tokens at rest with AES-256-GCM, deletes sessions server-side on `POST /auth/logout`, and returns HTTP 302 directly to SoundCloud CDNs. For zero-intermediary mode, use Firefox auto-import or manual F12 `oauth_token` to bypass `motlysuana.org` completely. On desktop (`v1.6.x`), `config.json` currently uses local plaintext JSON for portable mode, with Windows DPAPI encryption planned on the `v1.7` roadmap.</p>
             </div>
           </details>
           <details>

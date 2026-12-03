@@ -86,4 +86,4 @@ CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o motly-auth-api ./cmd/server
 
 ## License
 
-Released under the [MIT License](LICENSE).
+`motly-auth-api` (`Copyright (C) 2026 Motlysuana`) is released under the **[GNU General Public License v3.0 (GPLv3)](LICENSE)**.

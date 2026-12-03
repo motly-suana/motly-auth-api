@@ -65,4 +65,4 @@ CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o motly-auth-api ./cmd/server
 
 ## Giấy phép
 
-Phát hành theo [Giấy phép MIT](LICENSE).
+`motly-auth-api` (`Copyright (C) 2026 Motlysuana`) được phát hành theo **[Giấy phép Công cộng GNU phiên bản 3 (GPLv3)](LICENSE)**.
