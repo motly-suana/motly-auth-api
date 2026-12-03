@@ -2,7 +2,9 @@
 
 Lightweight, zero-dependency pure Go (`net/http`) SoundCloud OAuth 2.1 (PKCE) & API gateway compatible with desktop clients such as MotlySCL.
 
-[English](README.md) · [Tiếng Việt](README.vi.md)
+[English](README.md) · [Tiếng Việt](README.vi.md) · [Website](https://motlysuana.org) · [MotlySCL App](https://github.com/motly-suana/MotlySCL)
+
+[![As seen on Open Source Alternatives](https://www.opensourcealternatives.to/badge-osa.svg)](https://www.opensourcealternatives.to)
 
 ## Features
 
