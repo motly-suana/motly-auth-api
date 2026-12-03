@@ -19,15 +19,18 @@ Backend OAuth 2.1 (PKCE) & API Gateway cho SoundCloud viết bằng **Golang thu
    `https://motlysuana.org/auth/callback`
 3. Lấy `Client ID` và `Client Secret`.
 
-## Hướng dẫn Deploy nhanh
+## Hướng dẫn Deploy nhanh (Tối giản biến môi trường)
 
-Các biến môi trường bắt buộc (xem mẫu tại [.env.example](.env.example)):
+Các thông số cố định đã được cấu hình sẵn trong code (`PUBLIC_BASE_URL=https://motlysuana.org`, `SESSION_TTL_DAYS=3650` [10 năm], `PORT=8080`, tự nhận diện `/data`, và tự dẫn xuất khóa AES-256-GCM an toàn nếu bạn không điền `SESSION_SECRET`).
 
-- `PUBLIC_BASE_URL`: Domain HTTPS công khai của server (không có `/` ở cuối), ví dụ `https://motlysuana.org`.
+**Trên host, bạn chỉ cần thêm đúng 2 biến bắt buộc:**
+
 - `SC_CLIENT_ID`: Client ID từ SoundCloud.
 - `SC_CLIENT_SECRET`: Client Secret từ SoundCloud.
-- `SESSION_SECRET`: Chuỗi bí mật tối thiểu 32 ký tự (`openssl rand -hex 32`).
-- `DATA_DIR`: Thư mục lưu ổ cứng bền vững (ví dụ `/data`) để người dùng không bị đăng xuất khi khởi động lại container.
+
+**Giữ phiên đăng nhập lâu nhất cho người dùng:**
+- **Host có ổ đĩa (Fly.io / VPS / Docker):** Mount `/data` (đã cài sẵn trong [fly.toml](fly.toml) và [docker-compose.yml](docker-compose.yml)) — file mã hóa `sessions.enc` giữ nguyên sau mỗi lần restart.
+- **Host free không có ổ cứng (Render Free / Koyeb):** Thêm `UPSTASH_REDIS_REST_URL` và `UPSTASH_REDIS_REST_TOKEN` (gói miễn phí của Upstash, gọi thẳng HTTPS REST). Mỗi lần đăng nhập hoặc xoay vòng refresh token dùng-một-lần sẽ được đồng bộ tức thì lên Redis để người dùng không bị văng khi container ngủ/restart.
 
 ### Deploy lên Fly.io
 
@@ -35,10 +38,8 @@ Các biến môi trường bắt buộc (xem mẫu tại [.env.example](.env.exa
 fly launch --no-deploy
 fly volumes create motly_data --size 1 --region sin
 fly secrets set \
-  PUBLIC_BASE_URL=https://motlysuana.org \
   SC_CLIENT_ID=your_client_id \
-  SC_CLIENT_SECRET=your_client_secret \
-  SESSION_SECRET="$(openssl rand -hex 32)"
+  SC_CLIENT_SECRET=your_client_secret
 fly deploy
 ```
 

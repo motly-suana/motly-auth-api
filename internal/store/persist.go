@@ -117,6 +117,8 @@ func (s *Store) RunMaintenance(ctx context.Context, path string, key [32]byte, e
 		case <-ctx.Done():
 			flush()
 			return
+		case <-s.flushCh:
+			flush()
 		case <-t.C:
 			ticks++
 			if ticks%30 == 0 {

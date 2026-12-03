@@ -190,7 +190,7 @@ func (c *Client) refreshLocked(ctx context.Context, s *store.Session) (string, e
 		ts.Refresh = refresh
 	}
 	s.SetTokens(ts.Access, ts.Refresh, time.Now().Add(ts.ExpiresIn))
-	c.store.MarkDirty()
+	_ = c.store.PersistSession(ctx, s)
 	return ts.Access, nil
 }
 

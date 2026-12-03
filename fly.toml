@@ -5,6 +5,8 @@ primary_region = "sin"
 
 [env]
   PORT = "8080"
+  PUBLIC_BASE_URL = "https://motlysuana.org"
+  SESSION_TTL_DAYS = "3650"
   DATA_DIR = "/data"
 
 [http_service]

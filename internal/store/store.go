@@ -2,6 +2,8 @@
 package store
 
 import (
+	"context"
+	"encoding/json"
 	"errors"
 	"sync"
 	"sync/atomic"
@@ -45,6 +47,9 @@ type Store struct {
 	sessions   map[string]*Session
 	logins     map[string]*login
 	dirty      atomic.Bool
+	flushCh    chan struct{}
+	key        [32]byte
+	remote     RemoteBackend
 	loginTTL   time.Duration
 	sessionTTL time.Duration
 	now        func() time.Time
@@ -55,14 +60,59 @@ func New(loginTTL, sessionTTL time.Duration) *Store {
 	return &Store{
 		sessions:   make(map[string]*Session),
 		logins:     make(map[string]*login),
+		flushCh:    make(chan struct{}, 1),
 		loginTTL:   loginTTL,
 		sessionTTL: sessionTTL,
 		now:        time.Now,
 	}
 }
 
-// MarkDirty flags that persistent state changed and should be flushed to disk.
-func (s *Store) MarkDirty() { s.dirty.Store(true) }
+// ConfigureEncryption sets the key and optional remote backend used for durable sessions.
+func (s *Store) ConfigurePersistence(key [32]byte, remote RemoteBackend) {
+	s.mu.Lock()
+	s.key = key
+	s.remote = remote
+	s.mu.Unlock()
+}
+
+// MarkDirty flags that persistent state changed and wakes the background disk flusher.
+func (s *Store) MarkDirty() {
+	s.dirty.Store(true)
+	select {
+	case s.flushCh <- struct{}{}:
+	default:
+	}
+}
+
+// PersistSession immediately marks the disk snapshot dirty and, if a RemoteBackend is
+// configured, writes the encrypted session right away so rotated single-use refresh tokens
+// are never lost on sudden restarts.
+func (s *Store) PersistSession(ctx context.Context, sess *Session) error {
+	s.MarkDirty()
+	s.mu.RLock()
+	remote, key := s.remote, s.key
+	s.mu.RUnlock()
+	if remote == nil {
+		return nil
+	}
+	access, refresh, exp := sess.Tokens()
+	plain, err := json.Marshal(persistedSession{
+		ID:           sess.ID,
+		AccessToken:  access,
+		RefreshToken: refresh,
+		ExpiresAt:    exp,
+		CreatedAt:    sess.CreatedAt,
+		LastUsed:     sess.LastUsed(),
+	})
+	if err != nil {
+		return err
+	}
+	blob, err := seal(key, plain)
+	if err != nil {
+		return err
+	}
+	return remote.Put(ctx, sess.ID, blob, s.sessionTTL)
+}
 
 // Stats returns the number of live sessions and pending logins.
 func (s *Store) Stats() (sessions, logins int) {
@@ -156,15 +206,42 @@ func (s *Store) CreateSession(access, refresh string, expiresIn time.Duration) (
 	s.mu.Lock()
 	s.sessions[id] = sess
 	s.mu.Unlock()
-	s.MarkDirty()
+
+	pctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+	defer cancel()
+	_ = s.PersistSession(pctx, sess)
 	return sess, nil
 }
 
-// GetSession returns a live session, evicting it if it has been idle past the TTL.
+// GetSession returns a live session from memory or the remote backend, evicting idle-expired ones.
 func (s *Store) GetSession(id string) (*Session, bool) {
 	s.mu.RLock()
 	sess := s.sessions[id]
+	remote, key := s.remote, s.key
 	s.mu.RUnlock()
+
+	if sess == nil && remote != nil {
+		rctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+		defer cancel()
+		blob, found, err := remote.Get(rctx, id)
+		if err == nil && found {
+			if plain, decErr := open(key, blob); decErr == nil {
+				var p persistedSession
+				if json.Unmarshal(plain, &p) == nil && p.ID == id {
+					sess = newSession(p.ID, p.AccessToken, p.RefreshToken, p.ExpiresAt, p.CreatedAt, p.LastUsed)
+					s.mu.Lock()
+					if existing := s.sessions[id]; existing != nil {
+						sess = existing
+					} else {
+						s.sessions[id] = sess
+					}
+					s.mu.Unlock()
+					s.MarkDirty()
+				}
+			}
+		}
+	}
+
 	if sess == nil {
 		return nil, false
 	}
@@ -175,20 +252,28 @@ func (s *Store) GetSession(id string) (*Session, bool) {
 	return sess, true
 }
 
-// Touch records activity on a session; it marks the store dirty at most about once an hour.
+// Touch records activity on a session; refreshes TTLs on persistent stores at most about once an hour.
 func (s *Store) Touch(sess *Session) {
 	now := s.now()
 	if now.Sub(sess.touch(now)) > time.Hour {
-		s.MarkDirty()
+		pctx, cancel := context.WithTimeout(context.Background(), 4*time.Second)
+		defer cancel()
+		_ = s.PersistSession(pctx, sess)
 	}
 }
 
-// DeleteSession removes a session.
+// DeleteSession removes a session locally and remotely.
 func (s *Store) DeleteSession(id string) {
 	s.mu.Lock()
 	delete(s.sessions, id)
+	remote := s.remote
 	s.mu.Unlock()
 	s.MarkDirty()
+	if remote != nil {
+		dctx, cancel := context.WithTimeout(context.Background(), 4*time.Second)
+		defer cancel()
+		_ = remote.Delete(dctx, id)
+	}
 }
 
 // Purge removes expired sign-in requests and idle sessions.

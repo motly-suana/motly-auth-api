@@ -37,15 +37,18 @@ Lightweight, zero-dependency pure Go (`net/http`) SoundCloud OAuth 2.1 (PKCE) & 
    `https://motlysuana.org/auth/callback`
 3. Copy your `Client ID` and `Client Secret`.
 
-## Quick Deploy (Free Tier Friendly)
+## Quick Deploy (Minimal Host Env)
 
-Required environment variables (see [.env.example](.env.example)):
+Fixed defaults are already built in (`PUBLIC_BASE_URL=https://motlysuana.org`, `SESSION_TTL_DAYS=3650` [10 years], `PORT=8080`, `TRUST_PROXY=true`, `/data` auto-detection, and automatic AES-256-GCM key derivation if `SESSION_SECRET` is omitted).
 
-- `PUBLIC_BASE_URL`: Your HTTPS domain without trailing slash (e.g. `https://motlysuana.org`).
-- `SC_CLIENT_ID`: SoundCloud OAuth Client ID.
-- `SC_CLIENT_SECRET`: SoundCloud OAuth Client Secret.
-- `SESSION_SECRET`: At least 32 random characters (e.g. `openssl rand -hex 32`).
-- `DATA_DIR`: Persistent directory (e.g. `/data`) to store AES-256-GCM encrypted sessions across restarts.
+**Only 2 environment variables are required on your host:**
+
+- `SC_CLIENT_ID`: Your SoundCloud app Client ID.
+- `SC_CLIENT_SECRET`: Your SoundCloud app Client Secret.
+
+**Keeping users signed in forever (recommended):**
+- **With persistent disk (Fly.io / VPS / Docker):** Mount `/data` (already configured in [fly.toml](fly.toml) and [docker-compose.yml](docker-compose.yml)) — encrypted sessions (`sessions.enc`) survive restarts automatically.
+- **Diskless free hosts (Render Free / Koyeb):** Set `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` (Upstash free tier, pure HTTPS REST with zero dependencies). Every login and single-use refresh token rotation syncs immediately to Redis so sessions persist across container sleep and redeploys.
 
 ### Fly.io
 
@@ -53,10 +56,8 @@ Required environment variables (see [.env.example](.env.example)):
 fly launch --no-deploy
 fly volumes create motly_data --size 1 --region sin
 fly secrets set \
-  PUBLIC_BASE_URL=https://motlysuana.org \
   SC_CLIENT_ID=your_client_id \
-  SC_CLIENT_SECRET=your_client_secret \
-  SESSION_SECRET="$(openssl rand -hex 32)"
+  SC_CLIENT_SECRET=your_client_secret
 fly deploy
 ```
 

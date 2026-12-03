@@ -29,6 +29,13 @@ func main() {
 	}
 
 	st := store.New(cfg.LoginTTL, cfg.SessionTTL)
+	var remote store.RemoteBackend
+	if cfg.HasRemoteStore() {
+		remote = store.NewUpstashBackend(cfg.UpstashURL, cfg.UpstashToken)
+		log.Info("upstash remote session store enabled")
+	}
+	st.ConfigurePersistence(cfg.SessionKey, remote)
+
 	persistPath := ""
 	if cfg.DataDir != "" {
 		if err := os.MkdirAll(cfg.DataDir, 0o700); err != nil {
@@ -39,8 +46,8 @@ func main() {
 		if err := st.LoadFile(persistPath, cfg.SessionKey); err != nil {
 			log.Warn("starting with an empty session store", "err", err)
 		}
-	} else {
-		log.Warn("DATA_DIR is not set: sessions live in memory only and are lost on restart")
+	} else if !cfg.HasRemoteStore() {
+		log.Warn("no DATA_DIR or Upstash configured: sessions live in memory only across restarts")
 	}
 
 	sc, err := soundcloud.New(soundcloud.Config{
