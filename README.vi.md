@@ -2,7 +2,7 @@
 
 Backend OAuth 2.1 (PKCE) & API Gateway cho SoundCloud viết bằng **Golang thuần stdlib** (`net/http`, 0 thư viện ngoài), tối ưu tài nguyên để chạy trên các gói free tier và tương thích sẵn với MotlySCL.
 
-[English](README.md) · [Tiếng Việt](README.vi.md) · [Trang chủ](https://motlysuana.org) · [MotlySCL App](https://github.com/motly-suana/MotlySCL)
+[English](README.md) · [Tiếng Việt](README.vi.md) · [Trang chủ](https://motlysuana.org) · [MotlySCL App](https://github.com/motly-suana/MotlySCL) · [Chính sách Bảo mật](https://github.com/motly-suana/MotlySCL/blob/main/SECURITY.md)
 
 [![As seen on Open Source Alternatives](https://www.opensourcealternatives.to/badge-osa.svg)](https://www.opensourcealternatives.to)
 

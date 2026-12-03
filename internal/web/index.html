@@ -284,9 +284,12 @@
               <span class="badge-chip">Rust &middot; GPL-3.0</span>
             </div>
             <p data-i18n="arch_client_p">
-              Standalone OpenGL native UI (`winit` + `glutin` + `egui_glow`) paired with `rodio`/`symphonia` and `rustls`. Connects to SoundCloud directly or via `motlysuana.org` when using 1-click browser sign-in.
+              Standalone OpenGL native UI (`winit` + `glutin` + `egui_glow`) paired with `rodio`/`symphonia` and `rustls`. Connects directly to SoundCloud (`oauth_token`), or uses `motlysuana.org` for 1-click browser sign-in.
             </p>
-            <a class="inline-link" href="https://github.com/motly-suana/MotlySCL" rel="noopener noreferrer" target="_blank">github.com/motly-suana/MotlySCL &rarr;</a>
+            <div class="arch-links">
+              <a class="inline-link" href="https://github.com/motly-suana/MotlySCL" rel="noopener noreferrer" target="_blank">github.com/motly-suana/MotlySCL &rarr;</a>
+              <a class="inline-link" href="https://github.com/motly-suana/MotlySCL/blob/main/SECURITY.md" rel="noopener noreferrer" target="_blank" data-i18n="arch_sec_link">Read Security Policy (SECURITY.md) &rarr;</a>
+            </div>
           </article>
 
           <article class="arch-card">
@@ -295,7 +298,7 @@
               <span class="badge-chip badge-live" id="gateway-status">Go &middot; Checking /healthz...</span>
             </div>
             <p data-i18n="arch_api_p">
-              Handles SoundCloud OAuth PKCE S256 exchanges cleanly without exposing `SC_CLIENT_SECRET`, rotates single-use refresh tokens under mutex/Upstash Redis, enforces `access=playable,preview,blocked`, and blocks 30s preview leaks.
+              Seals OAuth tokens at rest with AES-256-GCM (random nonce), never logs tokens or query strings, revokes immediately on `POST /auth/logout`, enforces strict SSRF allowlists, and `302`-redirects streams straight to SoundCloud CDNs.
             </p>
             <a class="inline-link" href="https://github.com/motly-suana/motly-auth-api" rel="noopener noreferrer" target="_blank">github.com/motly-suana/motly-auth-api &rarr;</a>
           </article>
@@ -363,6 +366,18 @@
               <p data-i18n="q4_b">Instead of shipping Chromium or WebView2, MotlySCL renders directly via Rust OpenGL (`egui_glow`), streams audio with `rodio`/`symphonia`, releases GPU textures on minimize, and calls Windows `K32EmptyWorkingSet` when parked in the tray.</p>
             </div>
           </details>
+          <details>
+            <summary data-i18n="q5_t">Does motlysuana.org log or read my token? What about Privacy &amp; Security?</summary>
+            <div class="faq-body">
+              <p data-i18n="q5_b">No. motly-auth-api is 100% open source (MIT): it never logs tokens or query strings, seals refresh tokens at rest with AES-256-GCM, deletes sessions server-side on `POST /auth/logout`, and returns HTTP 302 directly to SoundCloud CDNs. For zero-intermediary mode, use Firefox auto-import or manual F12 `oauth_token` to bypass `motlysuana.org` completely. On desktop (`v1.6.x`), `config.json` currently uses local plaintext JSON for portable mode, with Windows DPAPI encryption planned on the `v1.7` roadmap.</p>
+            </div>
+          </details>
+          <details>
+            <summary data-i18n="q6_t">What is planned next on the Roadmap to v2.0?</summary>
+            <div class="faq-body">
+              <p data-i18n="q6_b">v1.7 adds Windows DPAPI / Credential Manager encryption, Discord Rich Presence, Last.fm/ListenBrainz scrobbling, and a compact Mini Player; v1.8 targets native Linux (AppImage/DEB/RPM, Wayland/X11, MPRIS) and macOS; v1.9 brings gapless playback, crossfade, ReplayGain, offline library cache, and synced LRCLib lyrics; v2.0 adds discovery charts, playlist import, and custom themes.</p>
+            </div>
+          </details>
         </div>
       </div>
     </section>
@@ -383,6 +398,8 @@
         <a href="https://github.com/motly-suana/MotlySCL" rel="noopener noreferrer" target="_blank">MotlySCL Repo</a>
         <a href="https://github.com/motly-suana/motly-auth-api" rel="noopener noreferrer" target="_blank">motly-auth-api Repo</a>
         <a href="https://github.com/motly-suana/MotlySCL/releases" rel="noopener noreferrer" target="_blank">Releases</a>
+        <a href="https://github.com/motly-suana/MotlySCL/blob/main/SECURITY.md" rel="noopener noreferrer" target="_blank">Security Policy</a>
+        <a href="https://github.com/motly-suana/MotlySCL#roadmap-to-v20" rel="noopener noreferrer" target="_blank">Roadmap v2.0</a>
         <a href="https://github.com/motly-suana/MotlySCL/blob/main/LICENSE" rel="noopener noreferrer" target="_blank">GPL-3.0</a>
         <a href="https://github.com/motly-suana/MotlySCL/blob/main/THIRD_PARTY_NOTICES.md" rel="noopener noreferrer" target="_blank">MIT Notices</a>
       </nav>

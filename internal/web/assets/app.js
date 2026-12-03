@@ -87,9 +87,10 @@
       arch_lede:
         "You are visiting the primary OAuth 2.1 (PKCE) & API gateway built in pure Go stdlib (net/http) with zero third-party Go dependencies. Audio bytes never pass through this server \u2014 stream requests 302-redirect directly to SoundCloud's CDN.",
       arch_client_p:
-        "Standalone OpenGL native UI (winit + glutin + egui_glow) paired with rodio/symphonia and rustls. Connects to SoundCloud directly or via motlysuana.org when using 1-click browser sign-in.",
+        "Standalone OpenGL native UI (winit + glutin + egui_glow) paired with rodio/symphonia and rustls. Connects directly to SoundCloud (oauth_token), or uses motlysuana.org for 1-click browser sign-in.",
+      arch_sec_link: "Read Security Policy (SECURITY.md) \u2192",
       arch_api_p:
-        "Handles SoundCloud OAuth PKCE S256 exchanges cleanly without exposing SC_CLIENT_SECRET, rotates single-use refresh tokens under mutex/Upstash Redis, enforces access=playable,preview,blocked, and blocks 30s preview leaks.",
+        "Seals OAuth tokens at rest with AES-256-GCM (random nonce), never logs tokens or query strings, revokes immediately on POST /auth/logout, enforces strict SSRF allowlists, and 302-redirects streams straight to SoundCloud CDNs.",
       dl_title: "Download MotlySCL v1.6.0",
       dl_sub: "Single portable Windows x64 executable (8.64 MiB) \u00b7 No installer required",
       dl_btn: "Download Latest Release",
@@ -110,6 +111,12 @@
       q4_t: "Why is RAM usage only 5.2 MB \u2013 35.2 MB?",
       q4_b:
         "Instead of shipping Chromium or WebView2, MotlySCL renders directly via Rust OpenGL (egui_glow), streams audio with rodio/symphonia, releases GPU textures on minimize, and calls Windows K32EmptyWorkingSet when parked in the tray.",
+      q5_t: "Does motlysuana.org log or read my token? What about Privacy & Security?",
+      q5_b:
+        "No. motly-auth-api is 100% open source (MIT): it never logs tokens or query strings, seals refresh tokens at rest with AES-256-GCM, deletes sessions server-side on POST /auth/logout, and returns HTTP 302 directly to SoundCloud CDNs. For zero-intermediary mode, use Firefox auto-import or manual F12 oauth_token to bypass motlysuana.org completely. On desktop (v1.6.x), config.json currently uses local plaintext JSON for portable mode, with Windows DPAPI encryption planned on the v1.7 roadmap.",
+      q6_t: "What is planned next on the Roadmap to v2.0?",
+      q6_b:
+        "v1.7 adds Windows DPAPI / Credential Manager encryption, Discord Rich Presence, Last.fm/ListenBrainz scrobbling, and a compact Mini Player; v1.8 targets native Linux (AppImage/DEB/RPM, Wayland/X11, MPRIS) and macOS; v1.9 brings gapless playback, crossfade, ReplayGain, offline library cache, and synced LRCLib lyrics; v2.0 adds discovery charts, playlist import, and custom themes.",
       footer_tag: "Pure Rust SoundCloud client & OAuth gateway",
       footer_fine:
         "Independent open-source software by Motlysuana; not affiliated with SoundCloud. Core API & design foundations retain their original MIT License attribution for LazerProOk1/soundcloud_mod.",
@@ -203,9 +210,10 @@
       arch_lede:
         "B\u1ea1n \u0111ang truy c\u1eadp c\u1ed5ng OAuth 2.1 (PKCE) & API Gateway ch\u00ednh ch\u1ee7 vi\u1ebft b\u1eb1ng Go thu\u1ea7n stdlib (net/http, kh\u00f4ng th\u01b0 vi\u1ec7n ngo\u00e0i). D\u1eef li\u1ec7u nh\u1ea1c kh\u00f4ng bao gi\u1edd \u0111i qua server n\u00e0y \u2014 request stream ch\u1ec9 tr\u1ea3 302 tr\u1ef1c ti\u1ebfp v\u1ec1 CDN SoundCloud.",
       arch_client_p:
-        "\u1ee8ng d\u1ee5ng desktop OpenGL \u0111\u1ed9c l\u1eadp (winit + glutin + egui_glow) k\u1ebft h\u1ee3p rodio/symphonia v\u00e0 rustls. K\u1ebft n\u1ed1i th\u1eb3ng t\u1edbi SoundCloud ho\u1eb7c qua motlysuana.org khi d\u00f9ng \u0111\u0103ng nh\u1eadp 1-click.",
+        "\u1ee8ng d\u1ee5ng desktop OpenGL \u0111\u1ed9c l\u1eadp (winit + glutin + egui_glow) k\u1ebft h\u1ee3p rodio/symphonia v\u00e0 rustls. K\u1ebft n\u1ed1i th\u1eb3ng t\u1edbi SoundCloud (oauth_token), ho\u1eb7c qua motlysuana.org khi \u0111\u0103ng nh\u1eadp 1-click.",
+      arch_sec_link: "\u0110\u1ecdc Ch\u00ednh s\u00e1ch B\u1ea3o m\u1eadt (SECURITY.md) \u2192",
       arch_api_p:
-        "X\u1eed l\u00fd PKCE S256 gi\u1eef k\u00edn SC_CLIENT_SECRET, t\u1ef1 xoay v\u00f2ng refresh token d\u00f9ng-m\u1ed9t-l\u1ea7n c\u00f3 \u0111\u1ed3ng b\u1ed9 Redis/disk, truy\u1ec1n \u0111\u1ee7 access=playable,preview,blocked v\u00e0 l\u1ecdc b\u1ecf link preview 30s.",
+        "M\u00e3 h\u00f3a OAuth token b\u1eb1ng AES-256-GCM (nonce ng\u1eabu nhi\u00ean), kh\u00f4ng bao gi\u1edd ghi log token/query string, x\u00f3a phi\u00ean ngay khi POST /auth/logout, ch\u1eb7n SSRF v\u00e0 tr\u1ea3 HTTP 302 th\u1eb3ng t\u1edbi CDN SoundCloud.",
       dl_title: "T\u1ea3i MotlySCL v1.6.0",
       dl_sub: "1 t\u1ec7p ch\u1ea1y Windows x64 duy nh\u1ea5t (8.64 MiB) \u00b7 Kh\u00f4ng c\u1ea7n c\u00e0i \u0111\u1eb7t",
       dl_btn: "T\u1ea3i b\u1ea3n ph\u00e1t h\u00e0nh m\u1edbi nh\u1ea5t",
@@ -226,6 +234,12 @@
       q4_t: "V\u00ec sao RAM ch\u1ec9 t\u1ed1n 5.2 MB \u2013 35.2 MB?",
       q4_b:
         "Thay v\u00ec nh\u00fang nguy\u00ean tr\u00ecnh duy\u1ec7t Chromium hay WebView2, app v\u1ebd tr\u1ef1c ti\u1ebfp qua Rust OpenGL (egui_glow), ph\u00e1t nh\u1ea1c b\u1eb1ng rodio/symphonia, gi\u1ea3i ph\u00f3ng texture GPU v\u00e0 g\u1ecdi K32EmptyWorkingSet khi thu xu\u1ed1ng tray.",
+      q5_t: "motlysuana.org c\u00f3 ghi log hay \u0111\u1ecdc tr\u1ed9m token kh\u00f4ng?",
+      q5_b:
+        "Kh\u00f4ng. motly-auth-api m\u1edf ngu\u1ed3n 100% (MIT): kh\u00f4ng ghi log token hay query string, m\u00e3 h\u00f3a token b\u1eb1ng AES-256-GCM, x\u00f3a phi\u00ean ngay qua POST /auth/logout v\u00e0 tr\u1ea3 302 th\u1eb3ng t\u1edbi CDN SoundCloud. N\u1ebfu mu\u1ed1n kh\u00f4ng qua b\u1ea5t k\u1ef3 gateway n\u00e0o, h\u00e3y nh\u1eadp cookie Firefox ho\u1eb7c d\u00e1n oauth_token (F12). Tr\u00ean desktop v1.6.x, config.json t\u1ea1m l\u01b0u JSON thu\u1ea7n cho b\u1ea3n portable v\u00e0 s\u1ebd m\u00e3 h\u00f3a b\u1eb1ng Windows DPAPI \u1edf v1.7.",
+      q6_t: "L\u1ed9 tr\u00ecnh ph\u00e1t tri\u1ec3n t\u1edbi v2.0 c\u00f3 g\u00ec?",
+      q6_b:
+        "v1.7 b\u1ed5 sung Windows DPAPI / Credential Manager, Discord Rich Presence, Last.fm/ListenBrainz v\u00e0 Mini Player; v1.8 ra m\u1eaft b\u1ea3n Linux (AppImage/DEB/RPM, Wayland/X11, MPRIS) v\u00e0 macOS; v1.9 th\u00eam Gapless, Crossfade, ReplayGain, Offline cache v\u00e0 l\u1eddi b\u00e0i h\u00e1t LRCLib; v2.0 b\u1ed5 sung Charts/Discovery, nh\u1eadp Playlist v\u00e0 Theme t\u00f9y ch\u1ec9nh.",
       footer_tag: "Tr\u00ecnh nghe nh\u1ea1c SoundCloud thu\u1ea7n Rust & C\u1ed5ng OAuth",
       footer_fine:
         "Ph\u1ea7n m\u1ec1m m\u00e3 ngu\u1ed3n m\u1edf \u0111\u1ed9c l\u1eadp b\u1edfi Motlysuana, kh\u00f4ng tr\u1ef1c thu\u1ed9c SoundCloud. Ph\u1ea7n API n\u1ec1n v\u00e0 c\u1ea3m h\u1ee9ng thi\u1ebft k\u1ebf gi\u1eef nguy\u00ean th\u00f4ng b\u00e1o MIT c\u1ee7a LazerProOk1/soundcloud_mod.",
