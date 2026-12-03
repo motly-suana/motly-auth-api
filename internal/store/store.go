@@ -1,0 +1,219 @@
+// Package store keeps OAuth sessions and pending sign-in requests in memory.
+package store
+
+import (
+	"errors"
+	"sync"
+	"sync/atomic"
+	"time"
+
+	"github.com/motly-suana/motly-auth-api/internal/pkce"
+)
+
+// Sign-in request lifecycle states (also the values returned by /auth/login/status).
+const (
+	StatusPending    = "pending"
+	StatusExchanging = "exchanging"
+	StatusCompleted  = "completed"
+	StatusFailed     = "failed"
+	StatusExpired    = "expired"
+)
+
+const maxPendingLogins = 5000
+
+// ErrTooManyLogins is returned when too many sign-in requests are pending at once.
+var ErrTooManyLogins = errors.New("too many pending sign-in requests")
+
+type login struct {
+	verifier  string
+	created   time.Time
+	status    string
+	sessionID string
+	errMsg    string
+}
+
+// LoginResult is what a client sees when polling a sign-in request.
+type LoginResult struct {
+	Status    string
+	SessionID string
+	Error     string
+}
+
+// Store holds all server state. Safe for concurrent use.
+type Store struct {
+	mu         sync.RWMutex
+	sessions   map[string]*Session
+	logins     map[string]*login
+	dirty      atomic.Bool
+	loginTTL   time.Duration
+	sessionTTL time.Duration
+	now        func() time.Time
+}
+
+// New creates an empty store.
+func New(loginTTL, sessionTTL time.Duration) *Store {
+	return &Store{
+		sessions:   make(map[string]*Session),
+		logins:     make(map[string]*login),
+		loginTTL:   loginTTL,
+		sessionTTL: sessionTTL,
+		now:        time.Now,
+	}
+}
+
+// MarkDirty flags that persistent state changed and should be flushed to disk.
+func (s *Store) MarkDirty() { s.dirty.Store(true) }
+
+// Stats returns the number of live sessions and pending logins.
+func (s *Store) Stats() (sessions, logins int) {
+	s.mu.RLock()
+	defer s.mu.RUnlock()
+	return len(s.sessions), len(s.logins)
+}
+
+// AddLogin registers a new pending sign-in request keyed by its OAuth state value.
+func (s *Store) AddLogin(id, verifier string) error {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	if len(s.logins) >= maxPendingLogins {
+		s.purgeLoginsLocked()
+		if len(s.logins) >= maxPendingLogins {
+			return ErrTooManyLogins
+		}
+	}
+	s.logins[id] = &login{verifier: verifier, created: s.now(), status: StatusPending}
+	return nil
+}
+
+// ClaimLogin atomically moves a pending request to "exchanging" and returns its PKCE verifier.
+// A request can be claimed only once, so replayed callbacks are rejected.
+func (s *Store) ClaimLogin(id string) (verifier string, ok bool) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	l := s.logins[id]
+	if l == nil || l.status != StatusPending || s.now().Sub(l.created) > s.loginTTL {
+		return "", false
+	}
+	l.status = StatusExchanging
+	return l.verifier, true
+}
+
+// CompleteLogin records the session issued for a sign-in request.
+func (s *Store) CompleteLogin(id, sessionID string) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	if l := s.logins[id]; l != nil {
+		l.status = StatusCompleted
+		l.sessionID = sessionID
+		l.verifier = ""
+	}
+}
+
+// FailLogin records a terminal failure for a sign-in request.
+func (s *Store) FailLogin(id, msg string) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	if l := s.logins[id]; l != nil && l.status != StatusCompleted {
+		l.status = StatusFailed
+		l.errMsg = msg
+		l.verifier = ""
+	}
+}
+
+// PollLogin reports a request's state. Terminal results (completed/failed) are delivered once
+// and then deleted, so a session ID can never be fetched twice.
+func (s *Store) PollLogin(id string) LoginResult {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	l := s.logins[id]
+	if l == nil {
+		return LoginResult{Status: StatusExpired}
+	}
+	switch l.status {
+	case StatusCompleted:
+		delete(s.logins, id)
+		return LoginResult{Status: StatusCompleted, SessionID: l.sessionID}
+	case StatusFailed:
+		delete(s.logins, id)
+		return LoginResult{Status: StatusFailed, Error: l.errMsg}
+	default:
+		if s.now().Sub(l.created) > s.loginTTL {
+			delete(s.logins, id)
+			return LoginResult{Status: StatusExpired}
+		}
+		return LoginResult{Status: StatusPending}
+	}
+}
+
+// CreateSession stores a new OAuth session and returns it.
+func (s *Store) CreateSession(access, refresh string, expiresIn time.Duration) (*Session, error) {
+	id, err := pkce.RandomToken(32)
+	if err != nil {
+		return nil, err
+	}
+	now := s.now()
+	sess := newSession(id, access, refresh, now.Add(expiresIn), now, now)
+	s.mu.Lock()
+	s.sessions[id] = sess
+	s.mu.Unlock()
+	s.MarkDirty()
+	return sess, nil
+}
+
+// GetSession returns a live session, evicting it if it has been idle past the TTL.
+func (s *Store) GetSession(id string) (*Session, bool) {
+	s.mu.RLock()
+	sess := s.sessions[id]
+	s.mu.RUnlock()
+	if sess == nil {
+		return nil, false
+	}
+	if s.now().Sub(sess.LastUsed()) > s.sessionTTL {
+		s.DeleteSession(id)
+		return nil, false
+	}
+	return sess, true
+}
+
+// Touch records activity on a session; it marks the store dirty at most about once an hour.
+func (s *Store) Touch(sess *Session) {
+	now := s.now()
+	if now.Sub(sess.touch(now)) > time.Hour {
+		s.MarkDirty()
+	}
+}
+
+// DeleteSession removes a session.
+func (s *Store) DeleteSession(id string) {
+	s.mu.Lock()
+	delete(s.sessions, id)
+	s.mu.Unlock()
+	s.MarkDirty()
+}
+
+// Purge removes expired sign-in requests and idle sessions.
+func (s *Store) Purge() {
+	s.mu.Lock()
+	s.purgeLoginsLocked()
+	removed := false
+	now := s.now()
+	for id, sess := range s.sessions {
+		if now.Sub(sess.LastUsed()) > s.sessionTTL {
+			delete(s.sessions, id)
+			removed = true
+		}
+	}
+	s.mu.Unlock()
+	if removed {
+		s.MarkDirty()
+	}
+}
+
+func (s *Store) purgeLoginsLocked() {
+	now := s.now()
+	for id, l := range s.logins {
+		if now.Sub(l.created) > 2*s.loginTTL {
+			delete(s.logins, id)
+		}
+	}
+}

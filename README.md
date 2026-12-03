@@ -1,0 +1,83 @@
+# motly-auth-api
+
+Lightweight, zero-dependency pure Go (`net/http`) SoundCloud OAuth 2.1 (PKCE) & API gateway compatible with desktop clients such as MotlySCL.
+
+[English](README.md) · [Tiếng Việt](README.vi.md)
+
+## Features
+
+- **Zero External Dependencies:** Pure Go standard library (`cmd/server`, `internal/config`, `internal/pkce`, `internal/store`, `internal/soundcloud`, `internal/ratelimit`, `internal/httpapi`). Compiles to a compact static binary (`CGO_ENABLED=0`) using minimal RAM (`GOMEMLIMIT=48MiB` in Docker).
+- **OAuth 2.1 + PKCE & Secret Protection:** Keeps `SC_CLIENT_SECRET` strictly on the server while desktop clients launch SoundCloud's browser **Allow** consent flow (`GET /auth/login` -> `GET /auth/callback` -> `GET /auth/login/status`).
+- **Single-Use Refresh Token Rotation:** Proactively refreshes expiring tokens and retries once on `401 Unauthorized` under a per-session mutex so SoundCloud's single-use refresh tokens never race.
+- **Zero Audio Bandwidth Cost:** `GET /tracks/{urn}/stream` resolves the track's stream URL (preferring AAC `160k`/`96k` or MP3) and returns an HTTP `302 Found` redirect straight to SoundCloud's signed CDN — audio bytes never pass through this server.
+- **Encrypted Disk Persistence & Security:** Sessions are sealed with AES-256-GCM (`SESSION_SECRET`) via atomic temp-file rename (`sessions.enc`), paired with URN regex validation, SSRF host checks, one-shot login claiming/polling, security response headers, and IP + session rate limiters.
+
+## API Endpoints
+
+| Endpoint | Method | Auth | Description |
+| :--- | :--- | :--- | :--- |
+| `/healthz` | `GET` | None | Health & live session/login counts |
+| `/auth/login` | `GET` | IP Limit | Returns `{ url, loginRequestId }` for browser consent |
+| `/auth/callback` | `GET` | PKCE State | Exchanges `code` + `code_verifier` for tokens |
+| `/auth/login/status` | `GET` | One-shot ID | Poll `?id=...` -> `{ status, session_id, error }` |
+| `/auth/logout` | `POST` | `x-session-id` | Deletes server-side session |
+| `/me` | `GET` | `x-session-id` | Returns signed-in SoundCloud profile & plan |
+| `/me/likes/tracks` | `GET` | `x-session-id` | Page-number wrapper over SoundCloud cursor pagination |
+| `/me/likes/playlists` | `GET` | `x-session-id` | Page-number wrapper for liked playlists |
+| `/me/playlists` | `GET` | `x-session-id` | Page-number wrapper for user playlists |
+| `/likes/tracks/{urn}` | `POST` / `DELETE` | `x-session-id` | Like or unlike track (`soundcloud:tracks:<id>`) |
+| `/me/followings/{urn}` | `PUT` / `DELETE` | `x-session-id` | Follow or unfollow user (`soundcloud:users:<id>`) |
+| `/users/{me}/followings/{urn}` | `GET` | `x-session-id` | Returns boolean follow state (`true` / `false`) |
+| `/tracks/{urn}/stream` | `GET` | `x-session-id` | Resolves playable CDN URL (`302 Location`) |
+
+## SoundCloud App Setup
+
+1. Open [SoundCloud Your Apps](https://soundcloud.com/you/apps).
+2. Set **Redirect URI** to exact origin + `/auth/callback`, for example:
+   `https://motlysuana.org/auth/callback`
+3. Copy your `Client ID` and `Client Secret`.
+
+## Quick Deploy (Free Tier Friendly)
+
+Required environment variables (see [.env.example](.env.example)):
+
+- `PUBLIC_BASE_URL`: Your HTTPS domain without trailing slash (e.g. `https://motlysuana.org`).
+- `SC_CLIENT_ID`: SoundCloud OAuth Client ID.
+- `SC_CLIENT_SECRET`: SoundCloud OAuth Client Secret.
+- `SESSION_SECRET`: At least 32 random characters (e.g. `openssl rand -hex 32`).
+- `DATA_DIR`: Persistent directory (e.g. `/data`) to store AES-256-GCM encrypted sessions across restarts.
+
+### Fly.io
+
+```bash
+fly launch --no-deploy
+fly volumes create motly_data --size 1 --region sin
+fly secrets set \
+  PUBLIC_BASE_URL=https://motlysuana.org \
+  SC_CLIENT_ID=your_client_id \
+  SC_CLIENT_SECRET=your_client_secret \
+  SESSION_SECRET="$(openssl rand -hex 32)"
+fly deploy
+```
+
+### Docker Compose (VPS / Coolify / Dokploy)
+
+```bash
+cp .env.example .env
+# Fill in SC_CLIENT_ID, SC_CLIENT_SECRET, PUBLIC_BASE_URL, SESSION_SECRET
+docker compose up -d --build
+```
+
+Place Caddy, Nginx, or Cloudflare Tunnel in front of port `8080` to terminate TLS (`https://motlysuana.org`).
+
+### Run & Test Locally
+
+```bash
+go vet ./...
+go test -race -count=1 ./...
+CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o motly-auth-api ./cmd/server
+```
+
+## License
+
+Released under the [MIT License](LICENSE).

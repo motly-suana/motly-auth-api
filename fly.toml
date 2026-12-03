@@ -1,0 +1,26 @@
+app = "motly-auth-api"
+primary_region = "sin"
+
+[build]
+
+[env]
+  PORT = "8080"
+  DATA_DIR = "/data"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+[[vm]]
+  cpu_kind = "shared"
+  cpus = 1
+  memory = "256mb"
+
+# Persistent volume so signed-in users survive restarts:
+#   fly volumes create motly_data --size 1 --region sin
+[mounts]
+  source = "motly_data"
+  destination = "/data"
