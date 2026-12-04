@@ -19,7 +19,7 @@
         "GPL-3.0 (MIT attribution) \u00b7 Pure Rust OpenGL & Go stdlib \u00b7 Zero Electron \u00b7 Zero WebView2",
       stats_heading: "Key measurements",
       stat_tray: "RAM in system tray (0% CPU)",
-      stat_play: "RAM during playback (0% CPU)",
+      stat_play: "RAM with window open (35\u201378 MB)",
       stat_exe: "single portable Windows binary",
       stat_audio: "AAC 256k \u00b7 Opus \u00b7 HLS Audio",
       stats_note:
@@ -37,8 +37,8 @@
       val_tray: "5.2 MB (0% CPU)",
       web_tray: "Browser process stays resident",
       elec_tray: "Chromium / WebView2 background runtime",
-      row_play: "RAM (Active Playback)",
-      val_play: "35.2 MB (0% CPU)",
+      row_play: "RAM (Open Window / Playback)",
+      val_play: "< 80 MB (35\u201378 MB typical)",
       web_play: "Full browser tab + JS VM + media stack",
       elec_play: "Embedded Chromium renderer + audio process",
       row_dl: "Windows Download",
@@ -54,7 +54,7 @@
       web_browser: "Yes",
       elec_browser: "Yes",
       cap_tray: "Windows 11 Pro PC \u00b7 Minimized to System Tray: 5.2 MB RAM \u00b7 0% CPU",
-      cap_play: "Windows 11 Pro PC \u00b7 Active Music Playback: 35.2 MB RAM \u00b7 0% CPU",
+      cap_play: "Windows 11 Pro PC \u00b7 Playback Snapshot: 35.2 MB RAM \u00b7 < 80 MB peak when scrolling UI",
       show_eyebrow: "Interface & Features",
       show_title: "Liquid Glass desktop workspace.",
       show_lede:
@@ -108,7 +108,7 @@
       q3_t: "Do I need a paid SoundCloud subscription to listen?",
       q3_b:
         "No. You can play public SoundCloud tracks right away without signing in. Signing in syncs your library and supports non-DRM Go+ HQ streams (256kbps/160kbps AAC). However, Go+ catalog locked with Widevine/PlayReady CENC DRM requires a browser CDM, so MotlySCL plays SoundCloud's 30s official preview with a PREVIEW 30S badge.",
-      q4_t: "Why is RAM usage only 5.2 MB \u2013 35.2 MB?",
+      q4_t: "Why is RAM usage under 80 MB (5.2 MB in tray)?",
       q4_b:
         "Instead of shipping Chromium or WebView2, MotlySCL renders directly via Rust OpenGL (egui_glow), streams audio with rodio/symphonia, releases GPU textures on minimize, and calls Windows K32EmptyWorkingSet when parked in the tray.",
       q5_t: "Does motlysuana.org log or read my token? What about Privacy & Security?",
@@ -142,7 +142,7 @@
         "GPL-3.0 (k\u00e8m th\u00f4ng b\u00e1o MIT g\u1ed1c) \u00b7 Thu\u1ea7n Rust OpenGL & Go stdlib \u00b7 Kh\u00f4ng Electron \u00b7 Kh\u00f4ng WebView2",
       stats_heading: "Th\u00f4ng s\u1ed1 \u0111o \u0111\u1ea1c th\u1ef1c t\u1ebf",
       stat_tray: "RAM khi \u1ea9n khay h\u1ec7 th\u1ed1ng (0% CPU)",
-      stat_play: "RAM khi \u0111ang ph\u00e1t nh\u1ea1c (0% CPU)",
+      stat_play: "RAM khi m\u1edf c\u1eeda s\u1ed5 (35\u201378 MB)",
       stat_exe: "1 t\u1ec7p .exe portable duy nh\u1ea5t",
       stat_audio: "AAC 256k \u00b7 Opus \u00b7 HLS Audio",
       stats_note:
@@ -160,8 +160,8 @@
       val_tray: "5.2 MB (0% CPU)",
       web_tray: "Ti\u1ebfn tr\u00ecnh tr\u00ecnh duy\u1ec7t v\u1eabn th\u01b0\u1eddng tr\u1ef1c",
       elec_tray: "Runtime Chromium / WebView2 v\u1eabn ch\u1ea1y n\u1ec1n",
-      row_play: "RAM (\u0110ang ph\u00e1t nh\u1ea1c)",
-      val_play: "35.2 MB (0% CPU)",
+      row_play: "RAM (M\u1edf c\u1eeda s\u1ed5 / Ph\u00e1t nh\u1ea1c)",
+      val_play: "< 80 MB (th\u1ef1c t\u1ebf 35\u201378 MB)",
       web_play: "Nguy\u00ean tab web + JS VM + media stack",
       elec_play: "Tr\u00ecnh duy\u1ec7t nh\u00fang + ti\u1ebfn tr\u00ecnh \u00e2m thanh",
       row_dl: "T\u1ec7p t\u1ea3i xu\u1ed1ng Windows",
@@ -177,7 +177,7 @@
       web_browser: "C\u00f3",
       elec_browser: "C\u00f3",
       cap_tray: "Windows 11 Pro PC \u00b7 \u1ea8n khay h\u1ec7 th\u1ed1ng: 5.2 MB RAM \u00b7 0% CPU",
-      cap_play: "Windows 11 Pro PC \u00b7 \u0110ang ph\u00e1t nh\u1ea1c: 35.2 MB RAM \u00b7 0% CPU",
+      cap_play: "Windows 11 Pro PC \u00b7 \u1ea2nh ch\u1ee5p ph\u00e1t nh\u1ea1c: 35.2 MB RAM \u00b7 < 80 MB \u0111\u1ec9nh khi cu\u1ed9n UI",
       show_eyebrow: "Giao di\u1ec7n & T\u00ednh n\u0103ng",
       show_title: "Kh\u00f4ng gian Liquid Glass m\u01b0\u1ee3t m\u00e0.",
       show_lede:
@@ -231,7 +231,7 @@
       q3_t: "Kh\u00f4ng c\u00f3 g\u00f3i tr\u1ea3 ph\u00ed SoundCloud c\u00f3 nghe \u0111\u01b0\u1ee3c kh\u00f4ng?",
       q3_b:
         "\u0110\u01b0\u1ee3c. B\u1ea1n t\u00ecm v\u00e0 nghe nh\u1ea1c c\u00f4ng khai tho\u1ea3i m\u00e1i kh\u00f4ng c\u1ea7n \u0111\u0103ng nh\u1eadp. Khi \u0111\u0103ng nh\u1eadp, app h\u1ed7 tr\u1ee3 \u0111\u1ed3ng b\u1ed9 th\u01b0 vi\u1ec7n v\u00e0 ph\u00e1t Go+ HQ (256kbps/160kbps) cho b\u00e0i kh\u00f4ng kh\u00f3a DRM; b\u00e0i kh\u00f3a Widevine/PlayReady CENC s\u1ebd ph\u00e1t th\u1eed 30s k\u00e8m nh\u00e3n PREVIEW 30S v\u00ec app thu\u1ea7n Rust kh\u00f4ng nh\u00fang CDM tr\u00ecnh duy\u1ec7t.",
-      q4_t: "V\u00ec sao RAM ch\u1ec9 t\u1ed1n 5.2 MB \u2013 35.2 MB?",
+      q4_t: "V\u00ec sao RAM khi m\u1edf c\u1eeda s\u1ed5 ch\u1ec9 d\u01b0\u1edbi 80 MB (5.2 MB \u1ea9n tray)?",
       q4_b:
         "Thay v\u00ec nh\u00fang nguy\u00ean tr\u00ecnh duy\u1ec7t Chromium hay WebView2, app v\u1ebd tr\u1ef1c ti\u1ebfp qua Rust OpenGL (egui_glow), ph\u00e1t nh\u1ea1c b\u1eb1ng rodio/symphonia, gi\u1ea3i ph\u00f3ng texture GPU v\u00e0 g\u1ecdi K32EmptyWorkingSet khi thu xu\u1ed1ng tray.",
       q5_t: "motlysuana.org c\u00f3 ghi log hay \u0111\u1ecdc tr\u1ed9m token kh\u00f4ng?",

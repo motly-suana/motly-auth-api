@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>MotlySCL — Native Rust SoundCloud Client &amp; Motly Auth Gateway</title>
-  <meta name="description" content="MotlySCL is an ultra-lightweight native Rust SoundCloud desktop client for Windows (5.2 MB tray RAM, 35.2 MB active playback, 10.07 MiB portable .exe). Served alongside the official Motly Auth OAuth 2.1 gateway at motlysuana.org.">
+  <meta name="description" content="MotlySCL is an ultra-lightweight native Rust SoundCloud desktop client for Windows (5.2 MB tray RAM, under 80 MB open window, 10.07 MiB portable .exe). Served alongside the official Motly Auth OAuth 2.1 gateway at motlysuana.org.">
   <meta name="author" content="Motlysuana">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#0b090e">
@@ -105,8 +105,8 @@
             <p class="stat-label" data-i18n="stat_tray">RAM in system tray (0% CPU)</p>
           </article>
           <article class="stat-card">
-            <p class="stat-num">35.2 <small>MB</small></p>
-            <p class="stat-label" data-i18n="stat_play">RAM during playback (0% CPU)</p>
+            <p class="stat-num">&lt;80 <small>MB</small></p>
+            <p class="stat-label" data-i18n="stat_play">RAM with window open (35–78 MB)</p>
           </article>
           <article class="stat-card">
             <p class="stat-num">10.07 <small>MiB</small></p>
@@ -152,8 +152,8 @@
                 <td data-i18n="elec_tray">Chromium / WebView2 background runtime</td>
               </tr>
               <tr>
-                <th scope="row" data-i18n="row_play">RAM (Active Playback)</th>
-                <td class="highlight-cell"><strong data-i18n="val_play">35.2 MB (0% CPU)</strong></td>
+                <th scope="row" data-i18n="row_play">RAM (Open Window / Playback)</th>
+                <td class="highlight-cell"><strong data-i18n="val_play">&lt; 80 MB (35–78 MB typical)</strong></td>
                 <td data-i18n="web_play">Full browser tab + JS VM + media stack</td>
                 <td data-i18n="elec_play">Embedded Chromium renderer + audio process</td>
               </tr>
@@ -185,7 +185,7 @@
             <img src="/assets/ram-tray.png" width="686" height="33" loading="lazy" decoding="async" alt="Windows 11 Pro Task Manager showing MotlySCL at 0 percent CPU and 5.2 MB RAM in tray">
           </figure>
           <figure class="ram-proof-card">
-            <figcaption data-i18n="cap_play">Windows 11 Pro PC &middot; Active Music Playback: 35.2 MB RAM &middot; 0% CPU</figcaption>
+            <figcaption data-i18n="cap_play">Windows 11 Pro PC &middot; Playback Snapshot: 35.2 MB RAM &middot; &lt; 80 MB peak when scrolling UI</figcaption>
             <img src="/assets/ram-playing.png" width="685" height="37" loading="lazy" decoding="async" alt="Windows 11 Pro Task Manager showing MotlySCL at 0 percent CPU and 35.2 MB RAM while playing">
           </figure>
         </div>
@@ -361,7 +361,7 @@
             </div>
           </details>
           <details>
-            <summary data-i18n="q4_t">Why is RAM usage only 5.2 MB – 35.2 MB?</summary>
+            <summary data-i18n="q4_t">Why is RAM usage under 80 MB (5.2 MB in tray)?</summary>
             <div class="faq-body">
               <p data-i18n="q4_b">Instead of shipping Chromium or WebView2, MotlySCL renders directly via Rust OpenGL (`egui_glow`), streams audio with `rodio`/`symphonia`, releases GPU textures on minimize, and calls Windows `K32EmptyWorkingSet` when parked in the tray.</p>
             </div>
