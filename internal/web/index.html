@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>MotlySCL — Native Rust SoundCloud Client &amp; Motly Auth Gateway</title>
-  <meta name="description" content="MotlySCL is an ultra-lightweight native Rust SoundCloud desktop client for Windows (5.2 MB tray RAM, 35.2 MB active playback, 8.52 MiB portable .exe). Served alongside the official Motly Auth OAuth 2.1 gateway at motlysuana.org.">
+  <meta name="description" content="MotlySCL is an ultra-lightweight native Rust SoundCloud desktop client for Windows (5.2 MB tray RAM, 35.2 MB active playback, 10.07 MiB portable .exe). Served alongside the official Motly Auth OAuth 2.1 gateway at motlysuana.org.">
   <meta name="author" content="Motlysuana">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#0b090e">
@@ -43,7 +43,7 @@
           <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
           <span>motly-suana</span>
         </a>
-        <a class="btn btn-sm btn-primary" href="#download" data-i18n="nav_cta">Get v1.7.0</a>
+        <a class="btn btn-sm btn-primary" href="#download" data-i18n="nav_cta">Get v1.7.1</a>
       </div>
     </div>
   </header>
@@ -51,16 +51,16 @@
   <main id="main">
     <section class="hero" id="top">
       <div class="container hero-copy">
-        <a class="release-chip" href="https://github.com/motly-suana/MotlySCL/releases/tag/v1.7.0" rel="noopener noreferrer" target="_blank">
+        <a class="release-chip" href="https://github.com/motly-suana/MotlySCL/releases/tag/v1.7.1" rel="noopener noreferrer" target="_blank">
           <span class="chip-dot" aria-hidden="true"></span>
-          <span data-i18n="hero_chip">MotlySCL v1.7.0 + Primary OAuth Gateway live</span>
+          <span data-i18n="hero_chip">MotlySCL v1.7.1 + Primary OAuth Gateway live</span>
           <span class="chip-arrow" aria-hidden="true">&rarr;</span>
         </a>
 
         <h1 id="hero-title" tabindex="-1" data-i18n="hero_title">SoundCloud, without the browser.</h1>
 
         <p class="hero-lead" data-i18n="hero_lead">
-          MotlySCL is a pure Native Rust SoundCloud desktop app for Windows — featuring high-bitrate AAC/Opus streaming (supporting standard and Go+ accounts), an interactive 10-band equalizer, Windows DPAPI token encryption, and a 5.2 MB tray footprint in an 8.52 MiB portable binary. This domain (motlysuana.org) hosts the open-source Go OAuth 2.1 + PKCE gateway for 1-click sign-in.
+          MotlySCL is a pure Native Rust SoundCloud desktop app for Windows — featuring standard &amp; non-DRM Go+ HQ (256kbps AAC/Opus/AES-128 HLS) streaming, clear 30s official preview playback for Widevine CENC tracks, a 10-band equalizer, Windows DPAPI token encryption, and a 5.2 MB tray footprint in a 10.07 MiB MSVC portable binary. This domain (motlysuana.org) hosts the open-source Go OAuth 2.1 + PKCE gateway.
         </p>
 
         <div class="hero-actions">
@@ -109,7 +109,7 @@
             <p class="stat-label" data-i18n="stat_play">RAM during playback (0% CPU)</p>
           </article>
           <article class="stat-card">
-            <p class="stat-num">8.52 <small>MiB</small></p>
+            <p class="stat-num">10.07 <small>MiB</small></p>
             <p class="stat-label" data-i18n="stat_exe">single portable Windows binary</p>
           </article>
           <article class="stat-card">
@@ -118,7 +118,7 @@
           </article>
         </div>
         <p class="stats-note" data-i18n="stats_note">
-          RAM &amp; CPU captured via Windows Task Manager on a Windows 11 Pro PC (v1.6.0); the v1.7.0 portable binary measures 8.52 MiB.
+          RAM &amp; CPU captured via Windows Task Manager on a Windows 11 Pro PC (v1.6.0); the v1.7.1 native Windows MSVC binary measures 10.07 MiB.
         </p>
       </div>
     </section>
@@ -139,7 +139,7 @@
             <thead>
               <tr>
                 <th scope="col" data-i18n="col_metric">Metric</th>
-                <th scope="col" data-i18n="col_motly">MotlySCL (v1.7.0)</th>
+                <th scope="col" data-i18n="col_motly">MotlySCL (v1.7.1)</th>
                 <th scope="col" data-i18n="col_web">SoundCloud Web (Browser Tab)</th>
                 <th scope="col" data-i18n="col_electron">Electron / WebView2 Wrappers</th>
               </tr>
@@ -159,13 +159,13 @@
               </tr>
               <tr>
                 <th scope="row" data-i18n="row_dl">Windows Download</th>
-                <td class="highlight-cell"><strong data-i18n="val_dl">8.52 MiB (single .exe)</strong></td>
+                <td class="highlight-cell"><strong data-i18n="val_dl">10.07 MiB (single .exe)</strong></td>
                 <td data-i18n="web_dl">Browser installation required</td>
                 <td data-i18n="elec_dl">Full runtime installer</td>
               </tr>
               <tr>
                 <th scope="row" data-i18n="row_disk">Installed Disk Footprint</th>
-                <td class="highlight-cell"><strong data-i18n="val_disk">~8.52 MiB (Portable)</strong></td>
+                <td class="highlight-cell"><strong data-i18n="val_disk">~10.07 MiB (Portable)</strong></td>
                 <td data-i18n="web_disk">Browser binary + profile cache</td>
                 <td data-i18n="elec_disk">Bundled runtime + web assets</td>
               </tr>
@@ -240,8 +240,8 @@
 
         <div class="bento-grid">
           <article class="bento-card">
-            <h3 data-i18n="feat1_t">High-Quality Audio &amp; HLS</h3>
-            <p data-i18n="feat1_p">Supports AAC (up to 256kbps/160kbps), MP3, pure-Rust Opus, and AES-128-CBC HLS streams permitted by your signed-in SoundCloud account (including Go+), while rejecting 30s preview mismatches.</p>
+            <h3 data-i18n="feat1_t">High-Quality Audio &amp; Partial Go+</h3>
+            <p data-i18n="feat1_p">Supports MP3, pure-Rust Opus, AES-128-CBC HLS, and non-DRM Go+ HQ (256kbps/160kbps AAC) permitted by your account. Widevine/PlayReady CENC DRM tracks play SoundCloud's 30s official preview with a PREVIEW 30S badge.</p>
           </article>
           <article class="bento-card">
             <h3 data-i18n="feat2_t">Zero-Deadlock Instant Seek</h3>
@@ -310,8 +310,8 @@
       <div class="container">
         <div class="dl-card">
           <img class="dl-icon" src="/assets/icon-192.png" alt="" width="76" height="76" loading="lazy" decoding="async">
-          <h2 id="dl-title" data-i18n="dl_title">Download MotlySCL v1.7.0</h2>
-          <p class="dl-sub" data-i18n="dl_sub">Single portable Windows x64 executable (8.52 MiB) &middot; No installer required</p>
+          <h2 id="dl-title" data-i18n="dl_title">Download MotlySCL v1.7.1</h2>
+          <p class="dl-sub" data-i18n="dl_sub">Single portable Windows x64 MSVC executable (10.07 MiB) &middot; No installer required</p>
 
           <div class="hero-actions">
             <a class="btn btn-lg btn-primary" href="https://github.com/motly-suana/MotlySCL/releases/latest" rel="noopener noreferrer" target="_blank" data-i18n="dl_btn">
@@ -357,7 +357,7 @@
           <details>
             <summary data-i18n="q3_t">Do I need a paid SoundCloud subscription to listen?</summary>
             <div class="faq-body">
-              <p data-i18n="q3_b">No. You can search and play public SoundCloud tracks immediately without signing in. Signing in syncs your library and plays streams supported by your own SoundCloud account tier (including Go+ if subscribed).</p>
+              <p data-i18n="q3_b">No. You can play public SoundCloud tracks right away without signing in. Signing in syncs your library and supports non-DRM Go+ HQ streams (256kbps/160kbps AAC). However, Go+ catalog locked with Widevine/PlayReady CENC DRM requires a browser CDM, so MotlySCL plays SoundCloud's 30s official preview with a PREVIEW 30S badge.</p>
             </div>
           </details>
           <details>
@@ -369,13 +369,13 @@
           <details>
             <summary data-i18n="q5_t">Does motlysuana.org log or read my token? What about Privacy &amp; Security?</summary>
             <div class="faq-body">
-              <p data-i18n="q5_b">No. motly-auth-api is 100% open source (GPL-3.0): it never logs tokens or query strings, seals refresh tokens at rest with AES-256-GCM, deletes sessions server-side on `POST /auth/logout`, and returns HTTP 302 directly to SoundCloud CDNs. For zero-intermediary mode, use Firefox auto-import or manual F12 `oauth_token` to bypass `motlysuana.org` completely. On Windows (`v1.7.0+`), `oauth_token` and `oauth_session_id` in `config.json` are encrypted at rest via Windows DPAPI (`CryptProtectData`), all third-party audio fallback/downloader hosts have been removed, and releases are built with committed `Cargo.lock` (`--locked`).</p>
+              <p data-i18n="q5_b">No. motly-auth-api is 100% open source (GPL-3.0): it never logs tokens or query strings, seals refresh tokens at rest with AES-256-GCM, deletes sessions server-side on `POST /auth/logout`, and returns HTTP 302 directly to SoundCloud CDNs. For zero-intermediary mode, use Firefox auto-import or manual F12 `oauth_token` to bypass `motlysuana.org` completely. On Windows (`v1.7.0+`), `oauth_token` and `oauth_session_id` in `config.json` are encrypted at rest via Windows DPAPI (`CryptProtectData`), all third-party fallback hosts are gone, and v1.7.1 releases are compiled natively on Windows MSVC with committed `Cargo.lock` (`--locked`).</p>
             </div>
           </details>
           <details>
             <summary data-i18n="q6_t">What is planned next on the Roadmap to v2.0?</summary>
             <div class="faq-body">
-              <p data-i18n="q6_b">Windows DPAPI encryption shipped in v1.7.0; upcoming v1.7.x updates add Discord Rich Presence, Last.fm/ListenBrainz scrobbling, and a compact Mini Player; v1.8 targets native Linux (AppImage/DEB/RPM, Wayland/X11, MPRIS) and macOS; v1.9 brings gapless playback, crossfade, ReplayGain, offline library cache, and synced LRCLib lyrics; v2.0 adds discovery charts, playlist import, and custom themes.</p>
+              <p data-i18n="q6_b">Windows DPAPI encryption (v1.7.0) plus native MSVC builds and PREVIEW 30S CENC handling (v1.7.1) have shipped; upcoming v1.7.x updates add Discord Rich Presence, Last.fm/ListenBrainz scrobbling, and a compact Mini Player; v1.8 targets native Linux and macOS; v1.9 brings gapless playback, crossfade, ReplayGain, offline library cache, and synced LRCLib lyrics; v2.0 adds discovery charts, playlist import, and custom themes.</p>
             </div>
           </details>
         </div>
