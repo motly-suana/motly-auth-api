@@ -22,6 +22,7 @@ func TestLandingAndStaticAssets(t *testing.T) {
 		{"/", http.StatusOK, "v1.7.1"},
 		{"/", http.StatusOK, "DPAPI"},
 		{"/", http.StatusOK, "PREVIEW 30S"},
+		{"/", http.StatusOK, "virustotal.com/gui/file/9489b3900db418d0ab7fed99daea2def17c4676ba38845fea083bdc41bb9b7dc"},
 		{"/", http.StatusOK, "Roadmap v2.0"},
 		{"/assets/app.css", http.StatusOK, "@layer reset"},
 		{"/assets/app.js", http.StatusOK, "applyLang"},
