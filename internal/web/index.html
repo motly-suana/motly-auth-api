@@ -376,7 +376,7 @@ cargo build --release --locked --target x86_64-pc-windows-gnu</code></pre>
           <details>
             <summary data-i18n="q5_t">Does motlysuana.org log or read my token? What about Privacy &amp; Security?</summary>
             <div class="faq-body">
-              <p data-i18n="q5_b">No. motly-auth-api is 100% open source (GPL-3.0): it never logs tokens or query strings, seals refresh tokens at rest with AES-256-GCM, deletes sessions server-side on POST /auth/logout, and returns HTTP 302 directly to SoundCloud CDNs. For zero-intermediary mode, use Firefox auto-import or manual F12 oauth_token to bypass motlysuana.org completely. On Windows (v1.7.0+), oauth_token and oauth_session_id in config.json are encrypted at rest via Windows DPAPI (CryptProtectData), all third-party fallback hosts are gone, and v1.7.1 releases are compiled natively on Windows MSVC with committed Cargo.lock (--locked).</p>
+              <p data-i18n="q5_b">No. motly-auth-api is 100% open source (GPL-3.0): it never logs tokens or query strings, seals refresh tokens at rest with AES-256-GCM, deletes sessions server-side on POST /auth/logout, and returns HTTP 302 directly to SoundCloud CDNs. For zero-intermediary mode, use Firefox auto-import or manual F12 oauth_token to bypass motlysuana.org completely. On Windows, oauth_token and oauth_session_id in config.json are encrypted at rest via Windows DPAPI (CryptProtectData), audio streams strictly from official SoundCloud CDNs, and v1.7.1 releases are compiled natively on Windows MSVC with committed Cargo.lock (--locked).</p>
             </div>
           </details>
           <details>
