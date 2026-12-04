@@ -96,7 +96,8 @@
       dl_btn: "Download Latest Release",
       dl_all: "View All Releases & SHA256",
       dl_vt: "VirusTotal Scan",
-      build_cap: "Cross-compile from Linux",
+      page_title: "MotlySCL \u2014 Native Rust SoundCloud Client & Motly Auth Gateway",
+      build_cap: "Build on Windows (MSVC) \u00b7 Cross-compile from Linux",
       copy_btn: "Copy",
       copied: "Copied command to clipboard.",
       faq_title: "Frequently asked questions.",
@@ -220,7 +221,8 @@
       dl_btn: "T\u1ea3i b\u1ea3n ph\u00e1t h\u00e0nh m\u1edbi nh\u1ea5t",
       dl_all: "Xem t\u1ea5t c\u1ea3 b\u1ea3n ph\u00e1t h\u00e0nh & SHA256",
       dl_vt: "K\u1ebft qu\u1ea3 VirusTotal",
-      build_cap: "Bi\u00ean d\u1ecbch ch\u00e9o t\u1eeb Linux",
+      page_title: "MotlySCL \u2014 Tr\u00ecnh nghe nh\u1ea1c SoundCloud thu\u1ea7n Rust & C\u1ed5ng OAuth",
+      build_cap: "Bi\u00ean d\u1ecbch tr\u00ean Windows (MSVC) \u00b7 Cross-compile t\u1eeb Linux",
       copy_btn: "Sao ch\u00e9p",
       copied: "\u0110\u00e3 sao ch\u00e9p l\u1ec7nh.",
       faq_title: "C\u00e2u h\u1ecfi th\u01b0\u1eddng g\u1eb7p.",
@@ -253,10 +255,13 @@
   let curLang = "en";
   let liveSessions = null;
 
-  function applyLang(lang) {
+  function applyLang(lang, persist) {
     curLang = lang === "vi" ? "vi" : "en";
     document.documentElement.lang = curLang;
     const t = dict[curLang];
+    if (t.page_title) {
+      document.title = t.page_title;
+    }
 
     document.querySelectorAll("[data-i18n]").forEach((el) => {
       const k = el.getAttribute("data-i18n");
@@ -273,6 +278,11 @@
         "aria-label",
         curLang === "en" ? "Switch language to Vietnamese" : "Chuy\u1ec3n giao di\u1ec7n sang ti\u1ebfng Anh"
       );
+    }
+    if (persist) {
+      try {
+        localStorage.setItem("motly_lang", curLang);
+      } catch {}
     }
     renderGatewayBadge();
   }
@@ -331,13 +341,19 @@
   const langBtn = document.getElementById("lang-toggle");
   if (langBtn) {
     langBtn.addEventListener("click", () => {
-      applyLang(curLang === "en" ? "vi" : "en");
+      applyLang(curLang === "en" ? "vi" : "en", true);
     });
   }
 
-  // Default to Vietnamese when user browser is Vietnamese
-  if ((navigator.language || "").toLowerCase().startsWith("vi")) {
-    applyLang("vi");
+  // Restore user preference if saved; otherwise default to Vietnamese on Vietnamese browsers
+  let savedLang = null;
+  try {
+    savedLang = localStorage.getItem("motly_lang");
+  } catch {}
+  if (savedLang === "vi" || savedLang === "en") {
+    applyLang(savedLang, false);
+  } else if ((navigator.language || "").toLowerCase().startsWith("vi")) {
+    applyLang("vi", false);
   }
 
   // Copy build command

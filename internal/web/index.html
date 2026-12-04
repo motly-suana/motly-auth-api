@@ -11,8 +11,8 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/icon-32.png">
   <link rel="apple-touch-icon" href="/assets/icon-192.png">
   <link rel="preload" as="image" href="/assets/showcase-hero-1600.webp" imagesrcset="/assets/showcase-hero-800.webp 800w, /assets/showcase-hero-1600.webp 1600w" imagesizes="(max-width: 900px) 94vw, 1120px" fetchpriority="high">
-  <link rel="stylesheet" href="/assets/app.css">
-  <script src="/assets/app.js" defer></script>
+  <link rel="stylesheet" href="/assets/app.css?v=1.7.1">
+  <script src="/assets/app.js?v=1.7.1" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#hero-title" data-i18n="skip">Skip to content</a>
@@ -273,7 +273,7 @@
           <p class="eyebrow" data-i18n="arch_eyebrow">Under the Hood</p>
           <h2 id="arch-title" data-i18n="arch_title">What is motlysuana.org?</h2>
           <p class="section-lede" data-i18n="arch_lede">
-            You are visiting the primary OAuth 2.1 (PKCE) &amp; API gateway built in pure Go stdlib (`net/http`) with zero third-party Go dependencies. Audio bytes never pass through this server — stream requests 302-redirect directly to SoundCloud&apos;s CDN.
+            You are visiting the primary OAuth 2.1 (PKCE) &amp; API gateway built in pure Go stdlib (net/http) with zero third-party Go dependencies. Audio bytes never pass through this server — stream requests 302-redirect directly to SoundCloud&apos;s CDN.
           </p>
         </div>
 
@@ -284,7 +284,7 @@
               <span class="badge-chip">Rust &middot; GPL-3.0</span>
             </div>
             <p data-i18n="arch_client_p">
-              Standalone OpenGL native UI (`winit` + `glutin` + `egui_glow`) paired with `rodio`/`symphonia` and `rustls`. Connects directly to SoundCloud (`oauth_token`), or uses `motlysuana.org` for 1-click browser sign-in.
+              Standalone OpenGL native UI (winit + glutin + egui_glow) paired with rodio/symphonia and rustls. Connects directly to SoundCloud (oauth_token), or uses motlysuana.org for 1-click browser sign-in.
             </p>
             <div class="arch-links">
               <a class="inline-link" href="https://github.com/motly-suana/MotlySCL" rel="noopener noreferrer" target="_blank">github.com/motly-suana/MotlySCL &rarr;</a>
@@ -298,7 +298,7 @@
               <span class="badge-chip badge-live" id="gateway-status">Go &middot; Checking /healthz...</span>
             </div>
             <p data-i18n="arch_api_p">
-              Seals OAuth tokens at rest with AES-256-GCM (random nonce), never logs tokens or query strings, revokes immediately on `POST /auth/logout`, enforces strict SSRF allowlists, and `302`-redirects streams straight to SoundCloud CDNs.
+              Seals OAuth tokens at rest with AES-256-GCM (random nonce), never logs tokens or query strings, revokes immediately on POST /auth/logout, enforces strict SSRF allowlists, and 302-redirects streams straight to SoundCloud CDNs.
             </p>
             <a class="inline-link" href="https://github.com/motly-suana/motly-auth-api" rel="noopener noreferrer" target="_blank">github.com/motly-suana/motly-auth-api &rarr;</a>
           </article>
@@ -327,10 +327,14 @@
 
           <div class="code-box">
             <div class="code-head">
-              <span id="build-caption" data-i18n="build_cap">Cross-compile from Linux</span>
-              <button type="button" class="copy-btn" id="copy-build-btn" data-copy="cargo build --release --locked --target x86_64-pc-windows-gnu" data-i18n="copy_btn">Copy</button>
+              <span id="build-caption" data-i18n="build_cap">Build on Windows (MSVC) &middot; Cross-compile from Linux</span>
+              <button type="button" class="copy-btn" id="copy-build-btn" data-copy="cargo build --release --locked" data-i18n="copy_btn">Copy</button>
             </div>
-            <pre role="region" aria-labelledby="build-caption" tabindex="0"><code>cargo build --release --locked --target x86_64-pc-windows-gnu</code></pre>
+            <pre role="region" aria-labelledby="build-caption" tabindex="0"><code># Windows (MSVC — official release target)
+cargo build --release --locked
+
+# Linux cross-compile (MinGW-w64)
+cargo build --release --locked --target x86_64-pc-windows-gnu</code></pre>
             <span class="visually-hidden" id="copy-feedback" aria-live="polite"></span>
           </div>
         </div>
@@ -348,7 +352,7 @@
           <details open>
             <summary data-i18n="q1_t">Why does motlysuana.org exist?</summary>
             <div class="faq-body">
-              <p data-i18n="q1_b">motlysuana.org is the official OAuth 2.1 + PKCE gateway (`motly-auth-api`) for MotlySCL. It lets users authorize SoundCloud safely inside their own browser with 1 click while keeping SoundCloud app secrets off desktop binaries.</p>
+              <p data-i18n="q1_b">motlysuana.org is the official OAuth 2.1 + PKCE gateway (motly-auth-api) for MotlySCL. It lets users authorize SoundCloud safely inside their own browser with 1 click while keeping SoundCloud app secrets off desktop binaries.</p>
             </div>
           </details>
           <details>
@@ -366,13 +370,13 @@
           <details>
             <summary data-i18n="q4_t">Why is RAM usage under 80 MB (5.2 MB in tray)?</summary>
             <div class="faq-body">
-              <p data-i18n="q4_b">Instead of shipping Chromium or WebView2, MotlySCL renders directly via Rust OpenGL (`egui_glow`), streams audio with `rodio`/`symphonia`, releases GPU textures on minimize, and calls Windows `K32EmptyWorkingSet` when parked in the tray.</p>
+              <p data-i18n="q4_b">Instead of shipping Chromium or WebView2, MotlySCL renders directly via Rust OpenGL (egui_glow), streams audio with rodio/symphonia, releases GPU textures on minimize, and calls Windows K32EmptyWorkingSet when parked in the tray.</p>
             </div>
           </details>
           <details>
             <summary data-i18n="q5_t">Does motlysuana.org log or read my token? What about Privacy &amp; Security?</summary>
             <div class="faq-body">
-              <p data-i18n="q5_b">No. motly-auth-api is 100% open source (GPL-3.0): it never logs tokens or query strings, seals refresh tokens at rest with AES-256-GCM, deletes sessions server-side on `POST /auth/logout`, and returns HTTP 302 directly to SoundCloud CDNs. For zero-intermediary mode, use Firefox auto-import or manual F12 `oauth_token` to bypass `motlysuana.org` completely. On Windows (`v1.7.0+`), `oauth_token` and `oauth_session_id` in `config.json` are encrypted at rest via Windows DPAPI (`CryptProtectData`), all third-party fallback hosts are gone, and v1.7.1 releases are compiled natively on Windows MSVC with committed `Cargo.lock` (`--locked`).</p>
+              <p data-i18n="q5_b">No. motly-auth-api is 100% open source (GPL-3.0): it never logs tokens or query strings, seals refresh tokens at rest with AES-256-GCM, deletes sessions server-side on POST /auth/logout, and returns HTTP 302 directly to SoundCloud CDNs. For zero-intermediary mode, use Firefox auto-import or manual F12 oauth_token to bypass motlysuana.org completely. On Windows (v1.7.0+), oauth_token and oauth_session_id in config.json are encrypted at rest via Windows DPAPI (CryptProtectData), all third-party fallback hosts are gone, and v1.7.1 releases are compiled natively on Windows MSVC with committed Cargo.lock (--locked).</p>
             </div>
           </details>
           <details>
