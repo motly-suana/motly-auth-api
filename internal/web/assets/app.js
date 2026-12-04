@@ -121,7 +121,7 @@
         "Windows DPAPI encryption (v1.7.0) plus native MSVC builds and PREVIEW 30S CENC handling (v1.7.1) have shipped; upcoming v1.7.x updates add Discord Rich Presence, Last.fm/ListenBrainz scrobbling, and a compact Mini Player; v1.8 targets native Linux and macOS; v1.9 brings gapless playback, crossfade, ReplayGain, offline library cache, and synced LRCLib lyrics; v2.0 adds discovery charts, playlist import, and custom themes.",
       footer_tag: "Pure Rust SoundCloud client & OAuth gateway",
       footer_fine:
-        "Independent open-source software by Motlysuana; not affiliated with SoundCloud. Core API & design foundations retain their original MIT License attribution for LazerProOk1/soundcloud_mod.",
+        "Independent open-source software by Motlysuana; not affiliated with, endorsed, or sponsored by SoundCloud Global Limited & Co. KG. \"SoundCloud\" is used strictly to describe service compatibility. Bundled Rust dependency notices & LazerProOk1/soundcloud_mod attribution are in THIRD_PARTY_NOTICES.md.",
       gateway_ok: "Go \u00b7 Live ({sessions} sessions)",
       gateway_offline: "Go \u00b7 OAuth Gateway"
     },
@@ -246,7 +246,7 @@
         "M\u00e3 h\u00f3a Windows DPAPI (v1.7.0) c\u00f9ng build MSVC native v\u00e0 x\u1eed l\u00fd preview 30s CENC (v1.7.1) \u0111\u00e3 ph\u00e1t h\u00e0nh; v1.7.x ti\u1ebfp theo s\u1ebd th\u00eam Discord Rich Presence, Last.fm/ListenBrainz v\u00e0 Mini Player; v1.8 ra m\u1eaft b\u1ea3n Linux v\u00e0 macOS; v1.9 th\u00eam Gapless, Crossfade, ReplayGain, Offline cache v\u00e0 l\u1eddi b\u00e0i h\u00e1t LRCLib; v2.0 b\u1ed5 sung Charts/Discovery, nh\u1eadp Playlist v\u00e0 Theme t\u00f9y ch\u1ec9nh.",
       footer_tag: "Tr\u00ecnh nghe nh\u1ea1c SoundCloud thu\u1ea7n Rust & C\u1ed5ng OAuth",
       footer_fine:
-        "Ph\u1ea7n m\u1ec1m m\u00e3 ngu\u1ed3n m\u1edf \u0111\u1ed9c l\u1eadp b\u1edfi Motlysuana, kh\u00f4ng tr\u1ef1c thu\u1ed9c SoundCloud. Ph\u1ea7n API n\u1ec1n v\u00e0 c\u1ea3m h\u1ee9ng thi\u1ebft k\u1ebf gi\u1eef nguy\u00ean th\u00f4ng b\u00e1o MIT c\u1ee7a LazerProOk1/soundcloud_mod.",
+        "Ph\u1ea7n m\u1ec1m m\u00e3 ngu\u1ed3n m\u1edf \u0111\u1ed9c l\u1eadp b\u1edfi Motlysuana; kh\u00f4ng li\u00ean k\u1ebft, kh\u00f4ng \u0111\u01b0\u1ee3c t\u00e0i tr\u1ee3 hay ch\u1ee9ng th\u1ef1c b\u1edfi SoundCloud Global Limited & Co. KG. T\u00ean \"SoundCloud\" ch\u1ec9 d\u00f9ng \u0111\u1ec3 ch\u1ec9 \u0111\u1ecbnh kh\u1ea3 n\u0103ng t\u01b0\u01a1ng th\u00edch d\u1ecbch v\u1ee5. Th\u00f4ng b\u00e1o b\u1ea3n quy\u1ec1n c\u00e1c crate Rust & LazerProOk1/soundcloud_mod \u0111\u01b0\u1ee3c l\u01b0u t\u1ea1i THIRD_PARTY_NOTICES.md.",
       gateway_ok: "Go \u00b7 Ho\u1ea1t \u0111\u1ed9ng ({sessions} phi\u00ean)",
       gateway_offline: "Go \u00b7 C\u1ed5ng OAuth"
     }
