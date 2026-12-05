@@ -261,8 +261,8 @@
             <p data-i18n="feat5_p">Click-to-seek synced LRCLib lyrics, always-on-top Floating Miniplayer (Ctrl+M), responsive 620×400 compact layouts, full Artist Profiles, and global Windows SMTC / Linux MPRIS D-Bus media keys.</p>
           </article>
           <article class="bento-card">
-            <h3 data-i18n="feat6_t">Zero-Spin Tray &amp; Lazy Font Loading</h3>
-            <p data-i18n="feat6_p">Pure ControlFlow::Wait parks redraws when minimized, releases GPU textures and on-demand ~50 MB CJK font fallbacks, and trims Windows working set down to 5.2 MB RAM at 0% CPU.</p>
+            <h3 data-i18n="feat6_t">Zero-Spin Tray, Lazy Fonts &amp; Ultra-Lite Mode</h3>
+            <p data-i18n="feat6_p">ControlFlow::Wait keeps tray idle at 5.2 MB RAM (0% CPU). All modules stay ON by default, or use Settings -&gt; Performance (Ultra-Lite Mode) to persistently toggle Liquid Glass effects, cover art caching, CJK fonts, or optional panels across restarts.</p>
           </article>
         </div>
       </div>
@@ -446,7 +446,7 @@ cargo build --release --locked --target x86_64-pc-windows-gnu</code></pre>
           <details>
             <summary data-i18n="q4_t">Why is RAM usage under 80 MB (5.2 MB in tray)?</summary>
             <div class="faq-body">
-              <p data-i18n="q4_b">Instead of shipping Chromium or WebView2, MotlySCL renders directly via Rust OpenGL (egui_glow), streams audio with rodio/symphonia, loads heavy CJK/Emoji fallback fonts lazily only on demand, releases GPU textures and optional fonts on minimize, and calls Windows K32EmptyWorkingSet when parked in the tray.</p>
+              <p data-i18n="q4_b">Instead of shipping Chromium or WebView2, MotlySCL renders directly via Rust OpenGL (egui_glow), streams audio with rodio/symphonia, loads heavy CJK/Emoji fallback fonts lazily only on demand, releases GPU textures and optional fonts on minimize, and calls Windows K32EmptyWorkingSet when parked in the tray. Everything stays ON by default, and Settings -&gt; Performance adds a 1-click Ultra-Lite Mode plus persistent per-module toggles (backdrop effects, artwork mode, CJK fonts, Discover/Radio, Lyrics, DSP, Miniplayer/Importer) to free even more RAM across restarts.</p>
             </div>
           </details>
           <details>
@@ -458,7 +458,7 @@ cargo build --release --locked --target x86_64-pc-windows-gnu</code></pre>
           <details>
             <summary data-i18n="q6_t">What is planned next on the Roadmap to v2.0?</summary>
             <div class="faq-body">
-              <p data-i18n="q6_b">Windows DPAPI, native MSVC builds, PREVIEW 30S handling, and native Linux x86_64 AppImage support shipped in v1.7.5; Discover charts &amp; Radio, 6 built-in themes (OLED Pitch Black), Speed &amp; Pitch Shift DSP, synced LRCLib lyrics, Floating Miniplayer (Ctrl+M), and the 3rd-party Playlist Importer have now landed on main; remaining roadmap work covers Discord Rich Presence, Last.fm/ListenBrainz scrobbling, .deb/.rpm packages, macOS, gapless/crossfade/ReplayGain, and custom theme.conf / audio visualizer.</p>
+              <p data-i18n="q6_b">Windows DPAPI, native MSVC builds, PREVIEW 30S handling, and native Linux x86_64 AppImage support shipped in v1.7.5; Discover charts &amp; Radio, 6 built-in themes (OLED Pitch Black), Speed &amp; Pitch Shift DSP, synced LRCLib lyrics, Floating Miniplayer (Ctrl+M), 3rd-party Playlist Importer, and persistent Performance / Ultra-Lite feature toggles have now landed on main; remaining roadmap work covers Discord Rich Presence, Last.fm/ListenBrainz scrobbling, .deb/.rpm packages, macOS, gapless/crossfade/ReplayGain, and custom theme.conf / audio visualizer.</p>
             </div>
           </details>
         </div>
