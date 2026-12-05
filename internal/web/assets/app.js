@@ -24,7 +24,7 @@
       stat_exe: "Windows .exe (Linux AppImage ~9.5 MiB)",
       stat_audio: "AAC 256k \u00b7 Opus \u00b7 HLS Audio",
       stats_note:
-        "RAM & CPU captured via Windows Task Manager on a Windows 11 Pro PC (v1.6.0 captures); official v1.7.8 builds measure ~11 MiB (motly-scl.exe) and ~9.5 MiB (Linux x86_64 AppImage, GLIBC 2.30+ with bundled X11/XKB/ALSA libs) with published SHA256SUMS.txt.",
+        "RAM & CPU captured via Windows Task Manager on a Windows 11 Pro PC (v1.6.0 captures); official v1.7.8 builds measure 10.99 MiB (motly-scl.exe) and 9.46 MiB (Linux x86_64 AppImage, GLIBC 2.30+ with bundled X11/XKB/ALSA libs) with published SHA256SUMS.txt.",
       bench_eyebrow: "Benchmarks",
       bench_title: "Measured memory, not browser bloat.",
       bench_lede:
@@ -96,7 +96,7 @@
       arch_api_p:
         "Seals OAuth tokens at rest with AES-256-GCM (random nonce), never logs tokens or query strings, revokes immediately on POST /auth/logout, enforces strict SSRF allowlists, and 302-redirects streams straight to SoundCloud CDNs.",
       dl_title: "Download MotlySCL v1.7.8",
-      dl_sub: "Portable Windows x64 MSVC (.exe \u00b7 ~11 MiB) & Linux x86_64 AppImage (~9.5 MiB \u00b7 GLIBC 2.30+) \u00b7 No installer required",
+      dl_sub: "Portable Windows x64 MSVC (.exe \u00b7 10.99 MiB) & Linux x86_64 AppImage (9.46 MiB \u00b7 GLIBC 2.30+) \u00b7 No installer required",
       dl_btn: "Download Latest Release",
       dl_vt: "Verify SHA256SUMS.txt",
       dl_all: "View All Releases & SHA256",
@@ -167,7 +167,7 @@
       stat_exe: ".exe tr\u00ean Windows (AppImage Linux ~9.5 MiB)",
       stat_audio: "AAC 256k \u00b7 Opus \u00b7 HLS Audio",
       stats_note:
-        "M\u1ee9c RAM & CPU \u0111\u01b0\u1ee3c \u0111o b\u1eb1ng Windows Task Manager tr\u00ean Windows 11 Pro PC (b\u1ea3n v1.6.0); b\u1ea3n v1.7.8 ch\u00ednh th\u1ee9c n\u1eb7ng kho\u1ea3ng ~11 MiB (motly-scl.exe) v\u00e0 ~9.5 MiB (Linux x86_64 AppImage, GLIBC 2.30+ k\u00e8m th\u01b0 vi\u1ec7n X11/XKB/ALSA) k\u00e8m SHA256SUMS.txt ki\u1ec3m ch\u1ee9ng.",
+        "M\u1ee9c RAM & CPU \u0111\u01b0\u1ee3c \u0111o b\u1eb1ng Windows Task Manager tr\u00ean Windows 11 Pro PC (b\u1ea3n v1.6.0); b\u1ea3n v1.7.8 ch\u00ednh th\u1ee9c \u0111\u1ea1t 10.99 MiB (motly-scl.exe) v\u00e0 9.46 MiB (Linux x86_64 AppImage, GLIBC 2.30+ k\u00e8m th\u01b0 vi\u1ec7n X11/XKB/ALSA) k\u00e8m SHA256SUMS.txt ki\u1ec3m ch\u1ee9ng.",
       bench_eyebrow: "\u0110o \u0111\u1ea1c t\u00e0i nguy\u00ean",
       bench_title: "Ti\u1ebft ki\u1ec7m RAM th\u1ef1c s\u1ef1, n\u00f3i kh\u00f4ng v\u1edbi nh\u00e2n web.",
       bench_lede:
@@ -239,7 +239,7 @@
       arch_api_p:
         "M\u00e3 h\u00f3a OAuth token b\u1eb1ng AES-256-GCM (nonce ng\u1eabu nhi\u00ean), kh\u00f4ng bao gi\u1edd ghi log token/query string, x\u00f3a phi\u00ean ngay khi POST /auth/logout, ch\u1eb7n SSRF v\u00e0 tr\u1ea3 HTTP 302 th\u1eb3ng t\u1edbi CDN SoundCloud.",
       dl_title: "T\u1ea3i MotlySCL v1.7.8",
-      dl_sub: "B\u1ea3n portable Windows x64 MSVC (.exe \u00b7 ~11 MiB) & Linux x86_64 AppImage (~9.5 MiB \u00b7 GLIBC 2.30+) \u00b7 Kh\u00f4ng c\u1ea7n c\u00e0i \u0111\u1eb7t",
+      dl_sub: "B\u1ea3n portable Windows x64 MSVC (.exe \u00b7 10.99 MiB) & Linux x86_64 AppImage (9.46 MiB \u00b7 GLIBC 2.30+) \u00b7 Kh\u00f4ng c\u1ea7n c\u00e0i \u0111\u1eb7t",
       dl_btn: "T\u1ea3i b\u1ea3n ph\u00e1t h\u00e0nh m\u1edbi nh\u1ea5t",
       dl_vt: "Ki\u1ec3m tra SHA256SUMS.txt",
       dl_all: "Xem t\u1ea5t c\u1ea3 b\u1ea3n ph\u00e1t h\u00e0nh & SHA256",
