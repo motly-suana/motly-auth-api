@@ -50,14 +50,14 @@
   --max-inline: 1140px;
   --sans: system-ui, -apple-system, "Segoe UI", Roboto, Inter, sans-serif;
   --mono: ui-monospace, "Cascadia Code", "JetBrains Mono", Consolas, monospace;
-  --col-motly: "MotlySCL (v1.7.7)";
+  --col-motly: "MotlySCL (v1.7.8)";
   --col-web: "SoundCloud Web";
   --col-electron: "Electron / WebView2";
   scrollbar-color: var(--scroll-thumb) var(--scroll-track);
 }
 
 :root[lang="vi"] {
-  --col-motly: "MotlySCL (v1.7.7)";
+  --col-motly: "MotlySCL (v1.7.8)";
   --col-web: "SoundCloud Web (Tab)";
   --col-electron: "Electron / WebView2";
 }
