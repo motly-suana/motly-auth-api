@@ -12,7 +12,7 @@
       hero_chip: "MotlySCL v1.7.6 (Windows & Linux) live",
       hero_title: "SoundCloud, without the browser.",
       hero_lead:
-        "MotlySCL is a pure Native Rust SoundCloud desktop app for Windows & Linux \u2014 featuring standard & non-DRM Go+ HQ (256kbps AAC/Opus/AES-128 HLS) streaming, 30s official preview playback for Widevine CENC tracks, a 10-band EQ with custom presets, Windows DPAPI & Linux Secret Service credential protection, and a 5.2 MB tray footprint. This domain (motlysuana.org) hosts the open-source Go OAuth 2.1 + PKCE gateway.",
+        "MotlySCL is a pure Native Rust SoundCloud desktop app for Windows & Linux \u2014 featuring standard & non-DRM Go+ HQ (256kbps AAC/Opus/AES-128 HLS) streaming, 30s official preview playback for Widevine CENC tracks, a 10-band EQ with custom presets, Windows DPAPI & Linux Secret Service credential protection, and a 2.0\u20138 MB tray footprint. This domain (motlysuana.org) hosts the open-source Go OAuth 2.1 + PKCE gateway.",
       cta_download: "Download (.exe / AppImage)",
       cta_repo: "MotlySCL on GitHub",
       cta_api_repo: "Gateway API Source",
@@ -20,7 +20,7 @@
         "GPL-3.0 (MIT attribution) \u00b7 Pure Rust OpenGL & Go stdlib \u00b7 Zero Electron \u00b7 Zero WebView2",
       stats_heading: "Key measurements",
       stat_tray: "RAM in system tray (0% CPU)",
-      stat_play: "RAM with window open (35\u201378 MB)",
+      stat_play: "RAM with window open (under 90 MB)",
       stat_exe: "Windows .exe (Linux AppImage 9.12 MiB)",
       stat_audio: "AAC 256k \u00b7 Opus \u00b7 HLS Audio",
       stats_note:
@@ -35,11 +35,11 @@
       col_web: "SoundCloud Web (Browser Tab)",
       col_electron: "Electron / WebView2 Wrappers",
       row_tray: "RAM (Minimized to Tray)",
-      val_tray: "5.2 MB (0% CPU)",
+      val_tray: "2.0\u20138 MB (0% CPU)",
       web_tray: "Browser process stays resident",
       elec_tray: "Chromium / WebView2 background runtime",
       row_play: "RAM (Open Window / Playback)",
-      val_play: "< 80 MB (35\u201378 MB typical)",
+      val_play: "< 90 MB (35\u201385 MB typical)",
       web_play: "Full browser tab + JS VM + media stack",
       elec_play: "Embedded Chromium renderer + audio process",
       row_dl: "Download Size",
@@ -54,8 +54,8 @@
       val_browser: "No (Pure Rust OpenGL)",
       web_browser: "Yes",
       elec_browser: "Yes",
-      cap_tray: "Windows 11 Pro PC \u00b7 Minimized to System Tray: 5.2 MB RAM \u00b7 0% CPU",
-      cap_play: "Windows 11 Pro PC \u00b7 Playback Snapshot: 35.2 MB RAM \u00b7 < 80 MB peak when scrolling UI",
+      cap_tray: "Windows 11 Pro PC \u00b7 Minimized to System Tray: 5.2 MB capture (2.0\u20138 MB typical) \u00b7 0% CPU",
+      cap_play: "Windows 11 Pro PC \u00b7 Playback Snapshot: 35.2 MB RAM \u00b7 < 90 MB open window",
       show_eyebrow: "Interface & Features",
       show_title: "Liquid Glass desktop workspace.",
       show_lede:
@@ -82,7 +82,7 @@
         "Click-to-seek synced LRCLib lyrics, always-on-top Floating Miniplayer (Ctrl+M), responsive 620\u00d7400 compact layouts, full Artist Profiles, and global Windows SMTC / Linux MPRIS D-Bus media keys.",
       feat6_t: "Zero-Spin Tray, Lazy Fonts & Ultra-Lite Mode",
       feat6_p:
-        "ControlFlow::Wait keeps tray idle at 5.2 MB RAM (0% CPU). All modules stay ON by default, or use Settings -> Performance (Ultra-Lite Mode) to persistently toggle Liquid Glass effects, cover art caching, CJK fonts, or optional panels across restarts.",
+        "ControlFlow::Wait keeps tray idle at 2.0\u20138 MB RAM (0% CPU). All modules stay ON by default, or use Settings -> Performance (Ultra-Lite Mode) to persistently toggle Liquid Glass effects, cover art caching, CJK fonts, or optional panels across restarts.",
       arch_eyebrow: "Under the Hood",
       arch_title: "What is motlysuana.org?",
       arch_lede:
@@ -124,7 +124,7 @@
       q3_t: "Do I need a paid SoundCloud subscription to listen?",
       q3_b:
         "No. You can play public SoundCloud tracks right away without signing in. Signing in syncs your library and supports non-DRM Go+ HQ streams (256kbps/160kbps AAC). However, Go+ catalog locked with Widevine/PlayReady CENC DRM requires a browser CDM, so MotlySCL plays SoundCloud's 30s official preview with a PREVIEW 30S badge.",
-      q4_t: "Why is RAM usage under 80 MB (5.2 MB in tray)?",
+      q4_t: "Why is RAM usage under 90 MB (2.0\u20138 MB in tray)?",
       q4_b:
         "Instead of shipping Chromium or WebView2, MotlySCL renders directly via Rust OpenGL (egui_glow), streams audio with rodio/symphonia, loads heavy CJK/Emoji fallback fonts lazily only on demand, releases GPU textures and optional fonts on minimize, and calls Windows K32EmptyWorkingSet when parked in the tray. Everything stays ON by default, and Settings -> Performance adds a 1-click Ultra-Lite Mode plus persistent per-module toggles (backdrop effects, artwork mode, CJK fonts, Discover/Radio, Lyrics, DSP, Miniplayer/Importer) to free even more RAM across restarts.",
       q5_t: "Does motlysuana.org log or read my token? What about Privacy & Security?",
@@ -151,7 +151,7 @@
       hero_chip: "MotlySCL v1.7.6 (Windows & Linux) \u0111\u00e3 ph\u00e1t h\u00e0nh",
       hero_title: "SoundCloud, kh\u00f4ng c\u1ea7n tr\u00ecnh duy\u1ec7t.",
       hero_lead:
-        "MotlySCL l\u00e0 tr\u00ecnh nghe nh\u1ea1c SoundCloud thu\u1ea7n Native Rust cho Windows & Linux \u2014 h\u1ed7 tr\u1ee3 nh\u1ea1c th\u01b0\u1eddng & Go+ HQ kh\u00f4ng kh\u00f3a DRM (256kbps AAC/Opus/AES-128 HLS), ph\u00e1t th\u1eed 30s k\u00e8m nh\u00e3n PREVIEW 30S cho b\u00e0i kh\u00f3a Widevine CENC, Equalizer 10 d\u1ea3i k\u00e8m preset t\u1ef1 t\u1ea1o, m\u00e3 h\u00f3a Windows DPAPI & Linux Secret Service v\u1edbi m\u1ee9c RAM 5.2 MB khi \u1ea9n khay. T\u00ean mi\u1ec1n motlysuana.org ch\u1ea1y c\u1ed5ng Go OAuth 2.1 + PKCE.",
+        "MotlySCL l\u00e0 tr\u00ecnh nghe nh\u1ea1c SoundCloud thu\u1ea7n Native Rust cho Windows & Linux \u2014 h\u1ed7 tr\u1ee3 nh\u1ea1c th\u01b0\u1eddng & Go+ HQ kh\u00f4ng kh\u00f3a DRM (256kbps AAC/Opus/AES-128 HLS), ph\u00e1t th\u1eed 30s k\u00e8m nh\u00e3n PREVIEW 30S cho b\u00e0i kh\u00f3a Widevine CENC, Equalizer 10 d\u1ea3i k\u00e8m preset t\u1ef1 t\u1ea1o, m\u00e3 h\u00f3a Windows DPAPI & Linux Secret Service v\u1edbi m\u1ee9c RAM ch\u1ec9 2.0\u20138 MB khi \u1ea9n khay. T\u00ean mi\u1ec1n motlysuana.org ch\u1ea1y c\u1ed5ng Go OAuth 2.1 + PKCE.",
       cta_download: "T\u1ea3i v\u1ec1 (.exe / AppImage)",
       cta_repo: "Source MotlySCL",
       cta_api_repo: "Source Gateway API",
@@ -159,7 +159,7 @@
         "GPL-3.0 (k\u00e8m th\u00f4ng b\u00e1o MIT g\u1ed1c) \u00b7 Thu\u1ea7n Rust OpenGL & Go stdlib \u00b7 Kh\u00f4ng Electron \u00b7 Kh\u00f4ng WebView2",
       stats_heading: "Th\u00f4ng s\u1ed1 \u0111o \u0111\u1ea1c th\u1ef1c t\u1ebf",
       stat_tray: "RAM khi \u1ea9n khay h\u1ec7 th\u1ed1ng (0% CPU)",
-      stat_play: "RAM khi m\u1edf c\u1eeda s\u1ed5 (35\u201378 MB)",
+      stat_play: "RAM khi m\u1edf c\u1eeda s\u1ed5 (d\u01b0\u1edbi 90 MB)",
       stat_exe: ".exe tr\u00ean Windows (AppImage Linux 9.12 MiB)",
       stat_audio: "AAC 256k \u00b7 Opus \u00b7 HLS Audio",
       stats_note:
@@ -174,11 +174,11 @@
       col_web: "SoundCloud Web (Tab tr\u00ecnh duy\u1ec7t)",
       col_electron: "App Electron / WebView2",
       row_tray: "RAM (\u1ea8n khay h\u1ec7 th\u1ed1ng)",
-      val_tray: "5.2 MB (0% CPU)",
+      val_tray: "2.0\u20138 MB (0% CPU)",
       web_tray: "Ti\u1ebfn tr\u00ecnh tr\u00ecnh duy\u1ec7t v\u1eabn th\u01b0\u1eddng tr\u1ef1c",
       elec_tray: "Runtime Chromium / WebView2 v\u1eabn ch\u1ea1y n\u1ec1n",
       row_play: "RAM (M\u1edf c\u1eeda s\u1ed5 / Ph\u00e1t nh\u1ea1c)",
-      val_play: "< 80 MB (th\u1ef1c t\u1ebf 35\u201378 MB)",
+      val_play: "< 90 MB (th\u01b0\u1eddng 35\u201385 MB)",
       web_play: "Nguy\u00ean tab web + JS VM + media stack",
       elec_play: "Tr\u00ecnh duy\u1ec7t nh\u00fang + ti\u1ebfn tr\u00ecnh \u00e2m thanh",
       row_dl: "Dung l\u01b0\u1ee3ng t\u1ea3i xu\u1ed1ng",
@@ -193,8 +193,8 @@
       val_browser: "Kh\u00f4ng (Thu\u1ea7n Rust OpenGL)",
       web_browser: "C\u00f3",
       elec_browser: "C\u00f3",
-      cap_tray: "Windows 11 Pro PC \u00b7 \u1ea8n khay h\u1ec7 th\u1ed1ng: 5.2 MB RAM \u00b7 0% CPU",
-      cap_play: "Windows 11 Pro PC \u00b7 \u1ea2nh ch\u1ee5p ph\u00e1t nh\u1ea1c: 35.2 MB RAM \u00b7 < 80 MB \u0111\u1ec9nh khi cu\u1ed9n UI",
+      cap_tray: "Windows 11 Pro PC \u00b7 \u1ea8n khay h\u1ec7 th\u1ed1ng: \u1ea3nh ch\u1ee5p 5.2 MB (th\u01b0\u1eddng 2.0\u20138 MB) \u00b7 0% CPU",
+      cap_play: "Windows 11 Pro PC \u00b7 \u1ea2nh ch\u1ee5p ph\u00e1t nh\u1ea1c: 35.2 MB RAM \u00b7 < 90 MB khi m\u1edf c\u1eeda s\u1ed5",
       show_eyebrow: "Giao di\u1ec7n & T\u00ednh n\u0103ng",
       show_title: "Kh\u00f4ng gian Liquid Glass m\u01b0\u1ee3t m\u00e0.",
       show_lede:
@@ -221,7 +221,7 @@
         "L\u1eddi b\u00e0i h\u00e1t LRCLib \u0111\u1ed3ng b\u1ed9 b\u1ea5m \u0111\u1ec3 tua, Miniplayer n\u1ed5i (Ctrl+M), t\u01b0\u01a1ng th\u00edch c\u1eeda s\u1ed5 h\u1eb9p 620\u00d7400, trang H\u1ed3 s\u01a1 Ngh\u1ec7 s\u0129 v\u00e0 ph\u00edm Media Windows SMTC / Linux MPRIS D-Bus.",
       feat6_t: "System Tray 0% CPU, N\u1ea1p font & Ch\u1ebf \u0111\u1ed9 Si\u00eau nh\u1eb9",
       feat6_p:
-        "V\u00f2ng l\u1eb7p ControlFlow::Wait gi\u1eef RAM \u1ea9n khay \u1edf 5.2 MB (0% CPU). T\u1ea5t c\u1ea3 m\u1eb7c \u0111\u1ecbnh \u0111\u1ec1u B\u1eacT; v\u00e0o C\u00e0i \u0111\u1eb7t -> Hi\u1ec7u n\u0103ng (Ch\u1ebf \u0111\u1ed9 Si\u00eau nh\u1eb9) \u0111\u1ec3 t\u1eaft/b\u1eadt c\u1ed1 \u0111\u1ecbnh hi\u1ec7u \u1ee9ng Liquid Glass, \u1ea3nh b\u00eca hay font CJK qua m\u1ecdi l\u1ea7n m\u1edf l\u1ea1i.",
+        "V\u00f2ng l\u1eb7p ControlFlow::Wait gi\u1eef RAM \u1ea9n khay \u1edf m\u1ee9c 2.0\u20138 MB (0% CPU). T\u1ea5t c\u1ea3 m\u1eb7c \u0111\u1ecbnh \u0111\u1ec1u B\u1eacT; v\u00e0o C\u00e0i \u0111\u1eb7t -> Hi\u1ec7u n\u0103ng (Ch\u1ebf \u0111\u1ed9 Si\u00eau nh\u1eb9) \u0111\u1ec3 t\u1eaft/b\u1eadt c\u1ed1 \u0111\u1ecbnh hi\u1ec7u \u1ee9ng Liquid Glass, \u1ea3nh b\u00eca hay font CJK qua m\u1ecdi l\u1ea7n m\u1edf l\u1ea1i.",
       arch_eyebrow: "C\u01a1 ch\u1ebf ho\u1ea1t \u0111\u1ed9ng",
       arch_title: "motlysuana.org l\u00e0 trang g\u00ec?",
       arch_lede:
@@ -263,7 +263,7 @@
       q3_t: "Kh\u00f4ng c\u00f3 g\u00f3i tr\u1ea3 ph\u00ed SoundCloud c\u00f3 nghe \u0111\u01b0\u1ee3c kh\u00f4ng?",
       q3_b:
         "\u0110\u01b0\u1ee3c. B\u1ea1n t\u00ecm v\u00e0 nghe nh\u1ea1c c\u00f4ng khai tho\u1ea3i m\u00e1i kh\u00f4ng c\u1ea7n \u0111\u0103ng nh\u1eadp. Khi \u0111\u0103ng nh\u1eadp, app h\u1ed7 tr\u1ee3 \u0111\u1ed3ng b\u1ed9 th\u01b0 vi\u1ec7n v\u00e0 ph\u00e1t Go+ HQ (256kbps/160kbps) cho b\u00e0i kh\u00f4ng kh\u00f3a DRM; b\u00e0i kh\u00f3a Widevine/PlayReady CENC s\u1ebd ph\u00e1t th\u1eed 30s k\u00e8m nh\u00e3n PREVIEW 30S v\u00ec app thu\u1ea7n Rust kh\u00f4ng nh\u00fang CDM tr\u00ecnh duy\u1ec7t.",
-      q4_t: "V\u00ec sao RAM khi m\u1edf c\u1eeda s\u1ed5 ch\u1ec9 d\u01b0\u1edbi 80 MB (5.2 MB \u1ea9n tray)?",
+      q4_t: "V\u00ec sao RAM khi m\u1edf c\u1eeda s\u1ed5 ch\u1ec9 d\u01b0\u1edbi 90 MB (2.0\u20138 MB \u1ea9n tray)?",
       q4_b:
         "Thay v\u00ec nh\u00fang nguy\u00ean tr\u00ecnh duy\u1ec7t Chromium hay WebView2, app v\u1ebd tr\u1ef1c ti\u1ebfp qua Rust OpenGL (egui_glow), ph\u00e1t nh\u1ea1c b\u1eb1ng rodio/symphonia, ch\u1ec9 n\u1ea1p font CJK/Emoji theo nhu c\u1ea7u, gi\u1ea3i ph\u00f3ng texture GPU & font ph\u1ee5 khi \u1ea9n v\u00e0 g\u1ecdi K32EmptyWorkingSet khi thu xu\u1ed1ng tray. M\u1ecdi t\u00ednh n\u0103ng m\u1eb7c \u0111\u1ecbnh \u0111\u1ec1u B\u1eacT, v\u00e0 tab C\u00e0i \u0111\u1eb7t -> Hi\u1ec7u n\u0103ng c\u00f2n cung c\u1ea5p Ch\u1ebf \u0111\u1ed9 Si\u00eau nh\u1eb9 1-click c\u00f9ng c\u00f4ng t\u1eafc t\u1eaft ri\u00eang t\u1eebng module (h\u1ec7 th\u1ed1ng l\u01b0u c\u1ed1 \u0111\u1ecbnh qua c\u00e1c l\u1ea7n m\u1edf app) \u0111\u1ec3 gi\u1ea3m th\u00eam RAM.",
       q5_t: "motlysuana.org c\u00f3 ghi log hay \u0111\u1ecdc tr\u1ed9m token kh\u00f4ng?",

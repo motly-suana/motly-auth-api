@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>MotlySCL — Native Rust SoundCloud Client &amp; Motly Auth Gateway</title>
-  <meta name="description" content="MotlySCL is an ultra-lightweight native Rust SoundCloud desktop client for Windows and Linux (5.2 MB tray RAM, under 80 MB open window). Served alongside the official Motly Auth OAuth 2.1 gateway at motlysuana.org.">
+  <meta name="description" content="MotlySCL is an ultra-lightweight native Rust SoundCloud desktop client for Windows and Linux (2.0–8 MB tray RAM, under 90 MB open window). Served alongside the official Motly Auth OAuth 2.1 gateway at motlysuana.org.">
   <meta name="author" content="Motlysuana">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#0b090e">
@@ -61,7 +61,7 @@
         <h1 id="hero-title" tabindex="-1" data-i18n="hero_title">SoundCloud, without the browser.</h1>
 
         <p class="hero-lead" data-i18n="hero_lead">
-          MotlySCL is a pure Native Rust SoundCloud desktop app for Windows &amp; Linux — featuring standard &amp; non-DRM Go+ HQ (256kbps AAC/Opus/AES-128 HLS) streaming, 30s official preview playback for Widevine CENC tracks, a 10-band EQ with custom presets, Windows DPAPI &amp; Linux Secret Service credential protection, and a 5.2 MB tray footprint. This domain (motlysuana.org) hosts the open-source Go OAuth 2.1 + PKCE gateway.
+          MotlySCL is a pure Native Rust SoundCloud desktop app for Windows &amp; Linux — featuring standard &amp; non-DRM Go+ HQ (256kbps AAC/Opus/AES-128 HLS) streaming, 30s official preview playback for Widevine CENC tracks, a 10-band EQ with custom presets, Windows DPAPI &amp; Linux Secret Service credential protection, and a 2.0–8 MB tray footprint. This domain (motlysuana.org) hosts the open-source Go OAuth 2.1 + PKCE gateway.
         </p>
 
         <div class="hero-actions">
@@ -102,12 +102,12 @@
         <h2 id="stats-heading" class="visually-hidden" data-i18n="stats_heading">Key measurements</h2>
         <div class="stats-grid">
           <article class="stat-card">
-            <p class="stat-num">5.2 <small>MB</small></p>
+            <p class="stat-num">2.0–8 <small>MB</small></p>
             <p class="stat-label" data-i18n="stat_tray">RAM in system tray (0% CPU)</p>
           </article>
           <article class="stat-card">
-            <p class="stat-num">&lt;80 <small>MB</small></p>
-            <p class="stat-label" data-i18n="stat_play">RAM with window open (35–78 MB)</p>
+            <p class="stat-num">&lt;90 <small>MB</small></p>
+            <p class="stat-label" data-i18n="stat_play">RAM with window open (under 90 MB)</p>
           </article>
           <article class="stat-card">
             <p class="stat-num">10.58 <small>MiB</small></p>
@@ -148,13 +148,13 @@
             <tbody>
               <tr>
                 <th scope="row" data-i18n="row_tray">RAM (Minimized to Tray)</th>
-                <td class="highlight-cell"><strong data-i18n="val_tray">5.2 MB (0% CPU)</strong></td>
+                <td class="highlight-cell"><strong data-i18n="val_tray">2.0–8 MB (0% CPU)</strong></td>
                 <td data-i18n="web_tray">Browser process stays resident</td>
                 <td data-i18n="elec_tray">Chromium / WebView2 background runtime</td>
               </tr>
               <tr>
                 <th scope="row" data-i18n="row_play">RAM (Open Window / Playback)</th>
-                <td class="highlight-cell"><strong data-i18n="val_play">&lt; 80 MB (35–78 MB typical)</strong></td>
+                <td class="highlight-cell"><strong data-i18n="val_play">&lt; 90 MB (35–85 MB typical)</strong></td>
                 <td data-i18n="web_play">Full browser tab + JS VM + media stack</td>
                 <td data-i18n="elec_play">Embedded Chromium renderer + audio process</td>
               </tr>
@@ -182,11 +182,11 @@
 
         <div class="ram-proof-grid">
           <figure class="ram-proof-card">
-            <figcaption data-i18n="cap_tray">Windows 11 Pro PC &middot; Minimized to System Tray: 5.2 MB RAM &middot; 0% CPU</figcaption>
+            <figcaption data-i18n="cap_tray">Windows 11 Pro PC &middot; Minimized to System Tray: 5.2 MB capture (2.0–8 MB typical) &middot; 0% CPU</figcaption>
             <img src="/assets/ram-tray.png" width="686" height="33" loading="lazy" decoding="async" alt="Windows 11 Pro Task Manager showing MotlySCL at 0 percent CPU and 5.2 MB RAM in tray">
           </figure>
           <figure class="ram-proof-card">
-            <figcaption data-i18n="cap_play">Windows 11 Pro PC &middot; Playback Snapshot: 35.2 MB RAM &middot; &lt; 80 MB peak when scrolling UI</figcaption>
+            <figcaption data-i18n="cap_play">Windows 11 Pro PC &middot; Playback Snapshot: 35.2 MB RAM &middot; &lt; 90 MB open window</figcaption>
             <img src="/assets/ram-playing.png" width="685" height="37" loading="lazy" decoding="async" alt="Windows 11 Pro Task Manager showing MotlySCL at 0 percent CPU and 35.2 MB RAM while playing">
           </figure>
         </div>
@@ -262,7 +262,7 @@
           </article>
           <article class="bento-card">
             <h3 data-i18n="feat6_t">Zero-Spin Tray, Lazy Fonts &amp; Ultra-Lite Mode</h3>
-            <p data-i18n="feat6_p">ControlFlow::Wait keeps tray idle at 5.2 MB RAM (0% CPU). All modules stay ON by default, or use Settings -&gt; Performance (Ultra-Lite Mode) to persistently toggle Liquid Glass effects, cover art caching, CJK fonts, or optional panels across restarts.</p>
+            <p data-i18n="feat6_p">ControlFlow::Wait keeps tray idle at 2.0–8 MB RAM (0% CPU). All modules stay ON by default, or use Settings -&gt; Performance (Ultra-Lite Mode) to persistently toggle Liquid Glass effects, cover art caching, CJK fonts, or optional panels across restarts.</p>
           </article>
         </div>
       </div>
@@ -444,7 +444,7 @@ cargo build --release --locked --target x86_64-pc-windows-gnu</code></pre>
             </div>
           </details>
           <details>
-            <summary data-i18n="q4_t">Why is RAM usage under 80 MB (5.2 MB in tray)?</summary>
+            <summary data-i18n="q4_t">Why is RAM usage under 90 MB (2.0–8 MB in tray)?</summary>
             <div class="faq-body">
               <p data-i18n="q4_b">Instead of shipping Chromium or WebView2, MotlySCL renders directly via Rust OpenGL (egui_glow), streams audio with rodio/symphonia, loads heavy CJK/Emoji fallback fonts lazily only on demand, releases GPU textures and optional fonts on minimize, and calls Windows K32EmptyWorkingSet when parked in the tray. Everything stays ON by default, and Settings -&gt; Performance adds a 1-click Ultra-Lite Mode plus persistent per-module toggles (backdrop effects, artwork mode, CJK fonts, Discover/Radio, Lyrics, DSP, Miniplayer/Importer) to free even more RAM across restarts.</p>
             </div>
