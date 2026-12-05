@@ -65,24 +65,24 @@
       tab_np: "Now Playing",
       tab_prof: "Artist Profiles",
       tab_eq: "10-Band EQ",
-      feat1_t: "High-Quality Audio & Partial Go+",
+      feat1_t: "Discover Charts, Radio & Go+ Audio",
       feat1_p:
-        "Supports MP3, pure-Rust Opus, AES-128-CBC HLS, and non-DRM Go+ HQ (256kbps/160kbps AAC) permitted by your account. Widevine/PlayReady CENC DRM tracks play SoundCloud's 30s official preview with a PREVIEW 30S badge.",
-      feat2_t: "Zero-Deadlock Instant Seek",
+        "Browse Trending / Top 50 charts across 11 genres, spin Related Tracks Radio, and play MP3, pure-Rust Opus, AES-128 HLS, and non-DRM Go+ HQ (256kbps AAC). Widevine DRM tracks play official 30s previews with a PREVIEW 30S badge.",
+      feat2_t: "Zero-Deadlock Seek, Speed & Pitch DSP",
       feat2_p:
-        "Pre-append decoder seeking backed by 64 KB disk cache buffers, HTTP 206 ranges, and #EXTINF segment jumps avoids mute bugs and recovers seamlessly on WASAPI device changes.",
-      feat3_t: "Flexible Sign-In Options",
+        "Pre-append decoder seeking backed by 64 KB disk buffers and HTTP 206 ranges recovers seamlessly across WASAPI swaps, paired with independent playback Speed (0.50x\u20132.00x) and Pitch Shift (-12 to +12 semitones).",
+      feat3_t: "Playlist Importer & Flexible Auth",
       feat3_p:
-        "Use 1-click Browser OAuth via motlysuana.org, automatic Firefox/Zen/LibreWolf cookie import, smart cURL/Cookie paste, or manual oauth_token \u2014 no passwords ever collected.",
-      feat4_t: "10-Band RBJ Equalizer",
+        "Import public playlists from Spotify, Apple Music, Deezer, Tidal, Amazon Music, Resso or CSV with SSRF-guarded redirects; sign in via 1-click Browser OAuth, Firefox/Zen cookie import, or manual oauth_token.",
+      feat4_t: "10-Band EQ & 6 Themes (OLED Black)",
       feat4_p:
-        "Real-time 31 Hz \u2013 16 kHz graphic EQ with click-free gain gliding, Auto-Headroom anti-clip protection, 8 built-in presets + user custom presets, and live speed control (0.50x to 2.00x).",
-      feat5_t: "Artist Profiles & Global Media Keys",
+        "Real-time 31 Hz\u201316 kHz RBJ biquad equalizer with Auto-Headroom and custom saved presets, paired with Liquid Glass, OLED Pitch Black, Midnight Navy, Nord Arctic, Ros\u00e9 Pine, and Flat Minimal themes.",
+      feat5_t: "Synced Lyrics, Miniplayer & Profiles",
       feat5_p:
-        "Inspect any creator profile (Popular, Tracks, Playlists, Likes, Follow), search Tracks or Artists, and control playback from Windows SMTC or Linux MPRIS D-Bus keys.",
-      feat6_t: "Zero-Spin System Tray",
+        "Click-to-seek synced LRCLib lyrics, always-on-top Floating Miniplayer (Ctrl+M), responsive 620\u00d7400 compact layouts, full Artist Profiles, and global Windows SMTC / Linux MPRIS D-Bus media keys.",
+      feat6_t: "Zero-Spin Tray & Lazy Font Loading",
       feat6_p:
-        "Pure ControlFlow::Wait event loop parks redraws completely when hidden, frees GPU artwork/backdrop textures, and keeps background playback crisp at 0% CPU.",
+        "Pure ControlFlow::Wait parks redraws when minimized, releases GPU textures and on-demand ~50 MB CJK font fallbacks, and trims Windows working set down to 5.2 MB RAM at 0% CPU.",
       arch_eyebrow: "Under the Hood",
       arch_title: "What is motlysuana.org?",
       arch_lede:
@@ -107,10 +107,13 @@
         "Built in the open under GPL-3.0. Every merged pull request keeps full author commit attribution and is credited here alongside our GitHub Contributors graph.",
       contrib_role_owner: "Creator & Maintainer",
       contrib_owner_p:
-        "Designed and architected MotlySCL's zero-spin OpenGL engine, audio seek/HLS decoder pipeline, Windows DPAPI hardening, and the open-source Go OAuth 2.1 gateway (motly-auth-api).",
+        "Designed and architected MotlySCL's zero-spin OpenGL engine, audio seek/HLS decoder pipeline, Windows DPAPI hardening, on-demand font/memory optimization, and the open-source Go OAuth 2.1 gateway (motly-auth-api).",
       contrib_role_core: "Contributor \u00b7 v1.7.5",
       contrib_bnh_p:
         "Ported MotlySCL to native Linux x86_64 AppImage (MPRIS D-Bus, ksni tray, Secret Service credential slots, embedded Noto Sans), added custom EQ presets, and resolved 20 audio, queue, config, and security audit findings.",
+      contrib_role_pr2: "Contributor \u00b7 PR #2",
+      contrib_dusk_p:
+        "Contributed Discover charts & Related Radio, 6 themes (OLED Pitch Black), Speed & Pitch Shift DSP, Synced LRCLib lyrics, Floating Miniplayer, 3rd-party Playlist Importer, and 8-way Win32 resize controls.",
       faq_title: "Frequently asked questions.",
       q1_t: "Why does motlysuana.org exist?",
       q1_b:
@@ -123,13 +126,13 @@
         "No. You can play public SoundCloud tracks right away without signing in. Signing in syncs your library and supports non-DRM Go+ HQ streams (256kbps/160kbps AAC). However, Go+ catalog locked with Widevine/PlayReady CENC DRM requires a browser CDM, so MotlySCL plays SoundCloud's 30s official preview with a PREVIEW 30S badge.",
       q4_t: "Why is RAM usage under 80 MB (5.2 MB in tray)?",
       q4_b:
-        "Instead of shipping Chromium or WebView2, MotlySCL renders directly via Rust OpenGL (egui_glow), streams audio with rodio/symphonia, releases GPU textures on minimize, and calls Windows K32EmptyWorkingSet when parked in the tray.",
+        "Instead of shipping Chromium or WebView2, MotlySCL renders directly via Rust OpenGL (egui_glow), streams audio with rodio/symphonia, loads heavy CJK/Emoji fallback fonts lazily only on demand, releases GPU textures and optional fonts on minimize, and calls Windows K32EmptyWorkingSet when parked in the tray.",
       q5_t: "Does motlysuana.org log or read my token? What about Privacy & Security?",
       q5_b:
-        "No. motly-auth-api is 100% open source (GPL-3.0): it never logs tokens or query strings, seals refresh tokens at rest with AES-256-GCM, deletes sessions server-side on POST /auth/logout, and returns HTTP 302 directly to SoundCloud CDNs. For zero-intermediary mode, use Firefox auto-import (O_EXCL/0600 temp DB) or manual F12 oauth_token to bypass motlysuana.org completely. Local secrets are protected via Windows DPAPI on Windows and Secret Service on Linux, audio streams strictly from official SoundCloud CDNs, and releases are built with committed Cargo.lock (--locked).",
+        "No. motly-auth-api is 100% open source (GPL-3.0): it never logs tokens or query strings, seals refresh tokens at rest with AES-256-GCM, deletes sessions server-side on POST /auth/logout, and returns HTTP 302 directly to SoundCloud CDNs. For zero-intermediary mode, use Firefox auto-import (O_EXCL/0600 temp DB) or manual F12 oauth_token. Optional Synced Lyrics (https://lrclib.net) and the HTTPS-allowlisted Playlist Importer (hop-by-hop redirect guard, 15s timeout, 2 MiB cap) send zero SoundCloud tokens or Origin/Referer headers, local secrets use Windows DPAPI or Linux Secret Service (cleared on sign-out), and builds enforce committed Cargo.lock (--locked).",
       q6_t: "What is planned next on the Roadmap to v2.0?",
       q6_b:
-        "Windows DPAPI, native MSVC builds, PREVIEW 30S handling, and native Linux x86_64 AppImage support (MPRIS, ksni tray, Secret Service, custom EQ presets) have shipped in v1.7.5; upcoming updates add Discord Rich Presence, Last.fm/ListenBrainz scrobbling, and a Mini Player; v1.8 brings .deb/.rpm Linux packages and macOS; v1.9 adds gapless playback, crossfade, ReplayGain, and synced LRCLib lyrics; v2.0 adds discovery charts, playlist import, and custom themes.",
+        "Windows DPAPI, native MSVC builds, PREVIEW 30S handling, and native Linux x86_64 AppImage support shipped in v1.7.5; Discover charts & Radio, 6 built-in themes (OLED Pitch Black), Speed & Pitch Shift DSP, synced LRCLib lyrics, Floating Miniplayer (Ctrl+M), and the 3rd-party Playlist Importer have now landed on main; remaining roadmap work covers Discord Rich Presence, Last.fm/ListenBrainz scrobbling, .deb/.rpm packages, macOS, gapless/crossfade/ReplayGain, and custom theme.conf / audio visualizer.",
       footer_tag: "Pure Rust SoundCloud client & OAuth gateway",
       footer_fine:
         "Independent open-source software by Motlysuana; not affiliated with, endorsed, or sponsored by SoundCloud Global Limited & Co. KG. \"SoundCloud\" is used strictly to describe service compatibility. Bundled Rust dependency notices & LazerProOk1/soundcloud_mod attribution are in THIRD_PARTY_NOTICES.md.",
@@ -201,24 +204,24 @@
       tab_np: "Now Playing",
       tab_prof: "H\u1ed3 s\u01a1 Ngh\u1ec7 s\u0129",
       tab_eq: "Equalizer 10 d\u1ea3i",
-      feat1_t: "\u00c2m thanh ch\u1ea5t l\u01b0\u1ee3ng cao & H\u1ed7 tr\u1ee3 1 ph\u1ea7n Go+",
+      feat1_t: "Kh\u00e1m ph\u00e1, Radio & \u00c2m thanh Go+",
       feat1_p:
-        "Ph\u00e1t \u0111\u1ea7y \u0111\u1ee7 MP3, Opus, AES-128-CBC HLS v\u00e0 Go+ HQ (256kbps/160kbps AAC) cho b\u00e0i kh\u00f4ng kh\u00f3a DRM. B\u00e0i kh\u00f3a Widevine/PlayReady CENC t\u1ef1 ph\u00e1t b\u1ea3n nghe th\u1eed 30s ch\u00ednh ch\u1ee7 k\u00e8m nh\u00e3n PREVIEW 30S.",
-      feat2_t: "Tua t\u1ee9c th\u00ec ch\u1ed1ng m\u1ea5t ti\u1ebfng",
+        "Xem b\u1ea3ng x\u1ebfp h\u1ea1ng Th\u1ecbnh h\u00e0nh / Top 50 theo 11 th\u1ec3 lo\u1ea1i, b\u1eadt Radio b\u00e0i t\u01b0\u01a1ng t\u1ef1 v\u00e0 nghe MP3, Opus, AES-128 HLS c\u00f9ng Go+ HQ 256kbps AAC kh\u00f4ng DRM (b\u00e0i kh\u00f3a Widevine ph\u00e1t th\u1eed 30s k\u00e8m nh\u00e3n PREVIEW 30S).",
+      feat2_t: "Tua t\u1ee9c th\u00ec, T\u1ed1c \u0111\u1ed9 & Cao \u0111\u1ed9 DSP",
       feat2_p:
-        "C\u01a1 ch\u1ebf tua tr\u01b0\u1edbc khi n\u1ea1p sink k\u1ebft h\u1ee3p b\u1ed9 \u0111\u1ec7m 64 KB, HTTP 206 Range v\u00e0 nh\u1ea3y #EXTINF HLS gi\u00fap kh\u00f4ng bao gi\u1edd b\u1ecb k\u1eb9t ti\u1ebfng hay l\u1ed7i khi \u0111\u1ed5i loa.",
-      feat3_t: "\u0110a ph\u01b0\u01a1ng th\u1ee9c \u0111\u0103ng nh\u1eadp",
+        "Tua tr\u01b0\u1edbc khi n\u1ea1p sink qua \u0111\u1ec7m \u0111\u0129a 64 KB v\u00e0 HTTP 206 Range t\u1ef1 n\u1ed1i l\u1ea1i khi \u0111\u1ed5i loa WASAPI, k\u00e8m ch\u1ec9nh T\u1ed1c \u0111\u1ed9 (0.50x\u20132.00x) v\u00e0 Cao \u0111\u1ed9 (-12 \u0111\u1ebfn +12 b\u00e1n cung).",
+      feat3_t: "Nh\u1eadp Playlist & \u0110a \u0111\u0103ng nh\u1eadp",
       feat3_p:
-        "H\u1ed7 tr\u1ee3 OAuth 1-click qua motlysuana.org, t\u1ef1 \u0111\u1ed9ng l\u1ea5y cookie Firefox/Zen/LibreWolf, d\u00e1n th\u00f4ng minh Cookie/cURL ho\u1eb7c nh\u1eadp oauth_token th\u1ee7 c\u00f4ng.",
-      feat4_t: "Equalizer RBJ 10 d\u1ea3i",
+        "Nh\u1eadp playlist c\u00f4ng khai t\u1eeb Spotify, Apple Music, Deezer, Tidal, Amazon Music, Resso ho\u1eb7c CSV c\u00f3 ch\u1eb7n redirect SSRF; \u0111\u0103ng nh\u1eadp OAuth 1-click, cookie Firefox/Zen hay oauth_token.",
+      feat4_t: "Equalizer 10 d\u1ea3i & 6 Theme (OLED \u0110en)",
       feat4_p:
-        "B\u1ed9 l\u1ecdc 31 Hz \u2013 16 kHz \u00e1p d\u1ee5ng tr\u1ef1c ti\u1ebfp kh\u00f4ng ng\u1eaft nh\u1ea1c, Auto-Headroom ch\u1ed1ng r\u00e8 ti\u1ebfng, 8 preset c\u00f3 s\u1eb5n + preset ng\u01b0\u1eddi d\u00f9ng t\u1ef1 t\u1ea1o v\u00e0 ch\u1ec9nh t\u1ed1c \u0111\u1ed9 ph\u00e1t (0.50x \u0111\u1ebfn 2.00x).",
-      feat5_t: "H\u1ed3 s\u01a1 Ngh\u1ec7 s\u0129 & Ph\u00edm Media",
+        "B\u1ed9 l\u1ecdc RBJ 31 Hz\u201316 kHz c\u00f3 Auto-Headroom ch\u1ed1ng r\u00e8 v\u00e0 preset t\u1ef1 l\u01b0u, c\u00f9ng 6 b\u1ed9 giao di\u1ec7n g\u1ed3m Liquid Glass, OLED Pitch Black, Midnight Navy, Nord Arctic, Ros\u00e9 Pine v\u00e0 Flat Minimal.",
+      feat5_t: "Lyrics \u0111\u1ed3ng b\u1ed9, Miniplayer & Profile",
       feat5_p:
-        "Xem \u0111\u1ea7y \u0111\u1ee7 trang Profile c\u1ee7a b\u1ea5t k\u1ef3 ngh\u1ec7 s\u0129 n\u00e0o (Popular, Tracks, Playlists, Likes, Follow) v\u00e0 \u0111i\u1ec1u khi\u1ec3n qua ph\u00edm Media Windows SMTC ho\u1eb7c Linux MPRIS D-Bus.",
-      feat6_t: "System Tray 0% CPU",
+        "L\u1eddi b\u00e0i h\u00e1t LRCLib \u0111\u1ed3ng b\u1ed9 b\u1ea5m \u0111\u1ec3 tua, Miniplayer n\u1ed5i (Ctrl+M), t\u01b0\u01a1ng th\u00edch c\u1eeda s\u1ed5 h\u1eb9p 620\u00d7400, trang H\u1ed3 s\u01a1 Ngh\u1ec7 s\u0129 v\u00e0 ph\u00edm Media Windows SMTC / Linux MPRIS D-Bus.",
+      feat6_t: "System Tray 0% CPU & N\u1ea1p font th\u00f4ng minh",
       feat6_p:
-        "V\u00f2ng l\u1eb7p ControlFlow::Wait d\u1eebng v\u1ebd GPU ho\u00e0n to\u00e0n khi \u1ea9n c\u1eeda s\u1ed5, gi\u1ea3i ph\u00f3ng texture t\u1ea1m nh\u01b0ng v\u1eabn ch\u01a1i nh\u1ea1c n\u1ec1n li\u1ec1n m\u1ea1ch \u1edf 0% CPU.",
+        "V\u00f2ng l\u1eb7p ControlFlow::Wait d\u1eebng v\u1ebd GPU khi thu khay, ch\u1ec9 n\u1ea1p g\u00f3i font CJK (~50 MB) theo nhu c\u1ea7u v\u00e0 thu h\u1ed3i working set xu\u1ed1ng 5.2 MB RAM \u1edf 0% CPU.",
       arch_eyebrow: "C\u01a1 ch\u1ebf ho\u1ea1t \u0111\u1ed9ng",
       arch_title: "motlysuana.org l\u00e0 trang g\u00ec?",
       arch_lede:
@@ -243,10 +246,13 @@
         "Ph\u00e1t tri\u1ec3n c\u00f4ng khai theo gi\u1ea5y ph\u00e9p GPL-3.0. M\u1ecdi Pull Request \u0111\u01b0\u1ee3c g\u1ed9p \u0111\u1ec1u gi\u1eef nguy\u00ean t\u00e1c gi\u1ea3 commit v\u00e0 \u0111\u01b0\u1ee3c ghi nh\u1eadn tr\u1ef1c ti\u1ebfp t\u1ea1i \u0111\u00e2y c\u00f9ng bi\u1ec3u \u0111\u1ed3 GitHub Contributors.",
       contrib_role_owner: "T\u00e1c gi\u1ea3 & Duy tr\u00ec ch\u00ednh",
       contrib_owner_p:
-        "Thi\u1ebft k\u1ebf v\u00e0 x\u00e2y d\u1ef1ng engine OpenGL kh\u00f4ng quay v\u00f2ng CPU, lu\u1ed3ng decode/tua HLS, m\u00e3 h\u00f3a Windows DPAPI v\u00e0 c\u1ed5ng OAuth 2.1 Go m\u00e3 ngu\u1ed3n m\u1edf (motly-auth-api).",
+        "Thi\u1ebft k\u1ebf v\u00e0 x\u00e2y d\u1ef1ng engine OpenGL kh\u00f4ng quay v\u00f2ng CPU, lu\u1ed3ng decode/tua HLS, m\u00e3 h\u00f3a Windows DPAPI, t\u1ed1i \u01b0u RAM/font theo nhu c\u1ea7u v\u00e0 c\u1ed5ng OAuth 2.1 Go (motly-auth-api).",
       contrib_role_core: "Ng\u01b0\u1eddi \u0111\u00f3ng g\u00f3p \u00b7 v1.7.5",
       contrib_bnh_p:
         "\u0110\u01b0a MotlySCL l\u00ean Linux x86_64 AppImage (MPRIS D-Bus, khay ksni, l\u01b0u Secret Service theo slot, nh\u00fang Noto Sans), th\u00eam custom EQ presets v\u00e0 x\u1eed l\u00fd 20 l\u1ed7i audio, h\u00e0ng \u0111\u1ee3i, c\u1ea5u h\u00ecnh v\u00e0 b\u1ea3o m\u1eadt.",
+      contrib_role_pr2: "Ng\u01b0\u1eddi \u0111\u00f3ng g\u00f3p \u00b7 PR #2",
+      contrib_dusk_p:
+        "\u0110\u00f3ng g\u00f3p trang Kh\u00e1m ph\u00e1 & Radio, 6 Theme (OLED \u0110en s\u00e2u), Speed & Pitch DSP, L\u1eddi b\u00e0i h\u00e1t LRCLib, Miniplayer n\u1ed5i, Nh\u1eadp Playlist \u0111a n\u1ec1n t\u1ea3ng v\u00e0 resize c\u1eeda s\u1ed5 Win32 8 h\u01b0\u1edbng.",
       faq_title: "C\u00e2u h\u1ecfi th\u01b0\u1eddng g\u1eb7p.",
       q1_t: "T\u1ea1i sao l\u1ea1i c\u00f3 t\u00ean mi\u1ec1n motlysuana.org?",
       q1_b:
@@ -259,13 +265,13 @@
         "\u0110\u01b0\u1ee3c. B\u1ea1n t\u00ecm v\u00e0 nghe nh\u1ea1c c\u00f4ng khai tho\u1ea3i m\u00e1i kh\u00f4ng c\u1ea7n \u0111\u0103ng nh\u1eadp. Khi \u0111\u0103ng nh\u1eadp, app h\u1ed7 tr\u1ee3 \u0111\u1ed3ng b\u1ed9 th\u01b0 vi\u1ec7n v\u00e0 ph\u00e1t Go+ HQ (256kbps/160kbps) cho b\u00e0i kh\u00f4ng kh\u00f3a DRM; b\u00e0i kh\u00f3a Widevine/PlayReady CENC s\u1ebd ph\u00e1t th\u1eed 30s k\u00e8m nh\u00e3n PREVIEW 30S v\u00ec app thu\u1ea7n Rust kh\u00f4ng nh\u00fang CDM tr\u00ecnh duy\u1ec7t.",
       q4_t: "V\u00ec sao RAM khi m\u1edf c\u1eeda s\u1ed5 ch\u1ec9 d\u01b0\u1edbi 80 MB (5.2 MB \u1ea9n tray)?",
       q4_b:
-        "Thay v\u00ec nh\u00fang nguy\u00ean tr\u00ecnh duy\u1ec7t Chromium hay WebView2, app v\u1ebd tr\u1ef1c ti\u1ebfp qua Rust OpenGL (egui_glow), ph\u00e1t nh\u1ea1c b\u1eb1ng rodio/symphonia, gi\u1ea3i ph\u00f3ng texture GPU v\u00e0 g\u1ecdi K32EmptyWorkingSet khi thu xu\u1ed1ng tray.",
+        "Thay v\u00ec nh\u00fang nguy\u00ean tr\u00ecnh duy\u1ec7t Chromium hay WebView2, app v\u1ebd tr\u1ef1c ti\u1ebfp qua Rust OpenGL (egui_glow), ph\u00e1t nh\u1ea1c b\u1eb1ng rodio/symphonia, ch\u1ec9 n\u1ea1p font CJK/Emoji theo nhu c\u1ea7u, gi\u1ea3i ph\u00f3ng texture GPU & font ph\u1ee5 khi \u1ea9n v\u00e0 g\u1ecdi K32EmptyWorkingSet khi thu xu\u1ed1ng tray.",
       q5_t: "motlysuana.org c\u00f3 ghi log hay \u0111\u1ecdc tr\u1ed9m token kh\u00f4ng?",
       q5_b:
-        "Kh\u00f4ng. motly-auth-api m\u1edf ngu\u1ed3n 100% (GPL-3.0): kh\u00f4ng ghi log token hay query string, m\u00e3 h\u00f3a token b\u1eb1ng AES-256-GCM, x\u00f3a phi\u00ean ngay qua POST /auth/logout v\u00e0 tr\u1ea3 302 th\u1eb3ng t\u1edbi CDN SoundCloud. N\u1ebfu mu\u1ed1n kh\u00f4ng qua b\u1ea5t k\u1ef3 gateway n\u00e0o, h\u00e3y nh\u1eadp cookie Firefox (t\u1ec7p t\u1ea1m O_EXCL/0600) ho\u1eb7c d\u00e1n oauth_token (F12). Token c\u1ee5c b\u1ed9 \u0111\u01b0\u1ee3c m\u00e3 h\u00f3a b\u1eb1ng Windows DPAPI tr\u00ean Windows v\u00e0 Secret Service tr\u00ean Linux, \u00e2m thanh k\u1ebft n\u1ed1i th\u1eb3ng CDN ch\u00ednh th\u1ee9c c\u1ee7a SoundCloud v\u00e0 build b\u1eb1ng Cargo.lock (--locked).",
+        "Kh\u00f4ng. motly-auth-api m\u1edf ngu\u1ed3n 100% (GPL-3.0): kh\u00f4ng ghi log token hay query string, m\u00e3 h\u00f3a token b\u1eb1ng AES-256-GCM, x\u00f3a phi\u00ean ngay qua POST /auth/logout v\u00e0 tr\u1ea3 302 th\u1eb3ng CDN SoundCloud. B\u1ea1n c\u0169ng c\u00f3 th\u1ec3 nh\u1eadp cookie Firefox (O_EXCL/0600) ho\u1eb7c d\u00e1n oauth_token (F12). L\u1eddi b\u00e0i h\u00e1t (https://lrclib.net) v\u00e0 Nh\u1eadp Playlist (allowlist HTTPS, ki\u1ec3m tra redirect t\u1eebng ch\u1eb7ng, timeout 15s, t\u1ed1i \u0111a 2 MiB) ch\u1ea1y qua HTTP client t\u00e1ch bi\u1ec7t kh\u00f4ng g\u1eedi token hay Origin/Referer SoundCloud; m\u1eadt kh\u1ea9u c\u1ee5c b\u1ed9 \u0111\u01b0\u1ee3c x\u00f3a kh\u1ecfi Secret Service khi \u0111\u0103ng xu\u1ea5t v\u00e0 build kh\u00f3a ch\u1eb7t qua Cargo.lock (--locked).",
       q6_t: "L\u1ed9 tr\u00ecnh ph\u00e1t tri\u1ec3n t\u1edbi v2.0 c\u00f3 g\u00ec?",
       q6_b:
-        "M\u00e3 h\u00f3a Windows DPAPI, build Windows MSVC, x\u1eed l\u00fd PREVIEW 30S v\u00e0 b\u1ea3n Linux x86_64 AppImage (MPRIS, khay ksni, Secret Service, custom EQ presets) \u0111\u00e3 ph\u00e1t h\u00e0nh t\u1ea1i v1.7.5; c\u00e1c b\u1ea3n s\u1eafp t\u1edbi th\u00eam Discord Rich Presence, Last.fm/ListenBrainz v\u00e0 Mini Player; v1.8 b\u1ed5 sung g\u00f3i .deb/.rpm v\u00e0 macOS; v1.9 th\u00eam Gapless, Crossfade, ReplayGain v\u00e0 l\u1eddi b\u00e0i h\u00e1t LRCLib; v2.0 b\u1ed5 sung Charts/Discovery, nh\u1eadp Playlist v\u00e0 Theme t\u00f9y ch\u1ec9nh.",
+        "M\u00e3 h\u00f3a Windows DPAPI, build MSVC, PREVIEW 30S v\u00e0 Linux x86_64 AppImage \u0111\u00e3 c\u00f3 \u1edf v1.7.5; c\u00e1c t\u00ednh n\u0103ng Discover & Radio, 6 Theme (g\u1ed3m OLED \u0110en s\u00e2u), Speed/Pitch DSP, l\u1eddi b\u00e0i h\u00e1t \u0111\u1ed3ng b\u1ed9 LRCLib, Floating Miniplayer (Ctrl+M) v\u00e0 Nh\u1eadp Playlist \u0111\u00e3 \u0111\u01b0\u1ee3c g\u1ed9p l\u00ean nh\u00e1nh main; c\u00e1c b\u1ea3n ti\u1ebfp theo s\u1ebd b\u1ed5 sung Discord Rich Presence, Last.fm/ListenBrainz, g\u00f3i .deb/.rpm, macOS, Gapless/Crossfade/ReplayGain v\u00e0 Visualizer.",
       footer_tag: "Tr\u00ecnh nghe nh\u1ea1c SoundCloud thu\u1ea7n Rust & C\u1ed5ng OAuth",
       footer_fine:
         "Ph\u1ea7n m\u1ec1m m\u00e3 ngu\u1ed3n m\u1edf \u0111\u1ed9c l\u1eadp b\u1edfi Motlysuana; kh\u00f4ng li\u00ean k\u1ebft, kh\u00f4ng \u0111\u01b0\u1ee3c t\u00e0i tr\u1ee3 hay ch\u1ee9ng th\u1ef1c b\u1edfi SoundCloud Global Limited & Co. KG. T\u00ean \"SoundCloud\" ch\u1ec9 d\u00f9ng \u0111\u1ec3 ch\u1ec9 \u0111\u1ecbnh kh\u1ea3 n\u0103ng t\u01b0\u01a1ng th\u00edch d\u1ecbch v\u1ee5. Th\u00f4ng b\u00e1o b\u1ea3n quy\u1ec1n c\u00e1c crate Rust & LazerProOk1/soundcloud_mod \u0111\u01b0\u1ee3c l\u01b0u t\u1ea1i THIRD_PARTY_NOTICES.md.",

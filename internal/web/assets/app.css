@@ -438,6 +438,7 @@
   .table-wrap {
     overflow: auto;
     max-inline-size: 100%;
+    max-block-size: min(500px, 80vh);
     border-radius: 16px;
     border: 1px solid var(--border);
     background: var(--bg-elevated);
@@ -731,21 +732,35 @@
     text-decoration: underline;
   }
 
-  /* Contributors */
+  /* Contributors (per modern-web-guidance/card: semantic regions, subgrid alignment, container queries) */
   .contributors-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
     gap: 1rem;
   }
 
   .contributor-card {
+    container-type: inline-size;
     padding: 1.45rem;
     border-radius: 18px;
     border: 1px solid var(--border);
     background: var(--surface);
     display: grid;
+    grid-template-rows: auto 1fr auto;
     gap: 0.85rem;
     align-content: start;
+  }
+
+  @media (min-width: 960px) {
+    .contributors-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .contributor-card {
+      grid-template-rows: subgrid;
+      grid-row: span 3;
+      align-content: stretch;
+    }
   }
 
   .contrib-head {
@@ -754,6 +769,13 @@
     align-items: center;
     justify-content: space-between;
     gap: 0.75rem;
+  }
+
+  @container (inline-size < 290px) {
+    .contrib-head {
+      flex-direction: column;
+      align-items: flex-start;
+    }
   }
 
   .contrib-id {

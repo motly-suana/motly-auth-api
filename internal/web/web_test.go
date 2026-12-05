@@ -26,6 +26,10 @@ func TestLandingAndStaticAssets(t *testing.T) {
 		{"/", http.StatusOK, "/assets/app.js?v=1.7.5"},
 		{"/", http.StatusOK, "cargo build --release --locked"},
 		{"/", http.StatusOK, "bnhminh1010"},
+		{"/", http.StatusOK, "dusk2608-cyber"},
+		{"/", http.StatusOK, "pull/2"},
+		{"/", http.StatusOK, "lrclib.net"},
+		{"/", http.StatusOK, "OLED Pitch Black"},
 		{"/", http.StatusOK, "Roadmap v2.0"},
 		{"/assets/app.css", http.StatusOK, "@layer reset"},
 		{"/assets/app.js", http.StatusOK, "applyLang"},
@@ -44,6 +48,9 @@ func TestLandingAndStaticAssets(t *testing.T) {
 		}
 		if tc.want != "" && !strings.Contains(rec.Body.String(), tc.want) {
 			t.Errorf("%s: response did not contain %q", tc.path, tc.want)
+		}
+		if tc.path == "/" && strings.Contains(rec.Body.String(), "avatars.githubusercontent.com") {
+			t.Errorf("/: response must not reference external GitHub avatar URLs blocked by CSP")
 		}
 	}
 
