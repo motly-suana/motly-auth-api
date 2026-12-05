@@ -41,6 +41,7 @@ func TestLandingAndStaticAssets(t *testing.T) {
 		{"/assets/preview-lyrics.webp", http.StatusOK, "WEBP"},
 		{"/", http.StatusOK, "10.99 MiB"},
 		{"/", http.StatusOK, "9.46 MiB"},
+		{"/", http.StatusOK, "cbe22a7c36f0931fc71c7e6cc17fc81e3dba7f89e1634f232a03932e1b361843"},
 		{"/", http.StatusOK, "SHA256SUMS.txt"},
 		{"/assets/ram-tray.png", http.StatusOK, "PNG"},
 		{"/favicon.ico", http.StatusOK, "PNG"},
