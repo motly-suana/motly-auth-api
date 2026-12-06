@@ -18,7 +18,7 @@ Lightweight, zero-dependency pure Go (`net/http`) SoundCloud OAuth 2.1 (PKCE) & 
 
 | Endpoint | Method | Auth | Description |
 | :--- | :--- | :--- | :--- |
-| `/` | `GET` | None | Embedded showcase portal for **MotlySCL `v1.7.10`** ([`motlysuana.org`](https://motlysuana.org)) &amp; gateway status |
+| `/` | `GET` | None | Embedded showcase portal for **MotlySCL `v1.8.0`** ([`motlysuana.org`](https://motlysuana.org)) &amp; gateway status |
 | `/privacy`, `/terms` | `GET` | None | Bilingual **Privacy Policy** &amp; **Terms of Use** pages ([`motlysuana.org/privacy`](https://motlysuana.org/privacy), [`motlysuana.org/terms`](https://motlysuana.org/terms)) |
 | `/healthz` | `GET` | None | Health & live session/login counts |
 | `/auth/login` | `GET` | IP Limit | Returns `{ url, loginRequestId }` for browser consent |
