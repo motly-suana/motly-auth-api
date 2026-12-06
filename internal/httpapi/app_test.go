@@ -777,6 +777,14 @@ func TestRootLandingPageAndCSPPolicies(t *testing.T) {
 		t.Fatalf("healthz headers = %d cc=%q csp=%q", code, hdr.Get("Cache-Control"), hdr.Get("Content-Security-Policy"))
 	}
 
+	if code, body, hdr := h.do("GET", "/privacy", ""); code != 200 || !strings.Contains(string(body), "Privacy Policy") || !strings.Contains(hdr.Get("Content-Security-Policy"), "script-src 'self'") {
+		t.Fatalf("privacy page = %d csp=%q", code, hdr.Get("Content-Security-Policy"))
+	}
+
+	if code, body, hdr := h.do("GET", "/terms", ""); code != 200 || !strings.Contains(string(body), "Terms of Use") || !strings.Contains(hdr.Get("Content-Security-Policy"), "script-src 'self'") {
+		t.Fatalf("terms page = %d csp=%q", code, hdr.Get("Content-Security-Policy"))
+	}
+
 	if code, _, _ := h.do("GET", "/random-404-path", ""); code != 404 {
 		t.Fatalf("unknown path = %d, want 404", code)
 	}

@@ -8,7 +8,7 @@ import (
 	"strings"
 )
 
-//go:embed index.html all:assets
+//go:embed index.html privacy.html terms.html all:assets
 var files embed.FS
 
 // RegisterRoutes attaches the root showcase page, static assets, favicon, and robots.txt
@@ -23,6 +23,16 @@ func RegisterRoutes(mux *http.ServeMux) {
 	mux.HandleFunc("GET /{$}", func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Cache-Control", "no-cache")
 		http.ServeFileFS(w, r, files, "index.html")
+	})
+
+	mux.HandleFunc("GET /privacy", func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Cache-Control", "no-cache")
+		http.ServeFileFS(w, r, files, "privacy.html")
+	})
+
+	mux.HandleFunc("GET /terms", func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Cache-Control", "no-cache")
+		http.ServeFileFS(w, r, files, "terms.html")
 	})
 
 	mux.Handle("GET /assets/", http.StripPrefix("/assets/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
@@ -43,6 +53,6 @@ func RegisterRoutes(mux *http.ServeMux) {
 	mux.HandleFunc("GET /robots.txt", func(w http.ResponseWriter, _ *http.Request) {
 		w.Header().Set("Content-Type", "text/plain; charset=utf-8")
 		w.Header().Set("Cache-Control", "public, max-age=3600")
-		_, _ = w.Write([]byte("User-agent: *\nAllow: /$\nDisallow: /auth/\nDisallow: /me\nDisallow: /tracks\nDisallow: /likes\nDisallow: /users\n"))
+		_, _ = w.Write([]byte("User-agent: *\nAllow: /$\nAllow: /privacy\nAllow: /terms\nDisallow: /auth/\nDisallow: /me\nDisallow: /tracks\nDisallow: /likes\nDisallow: /users\n"))
 	})
 }

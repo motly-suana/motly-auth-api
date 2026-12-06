@@ -2,7 +2,7 @@
 
 Lightweight, zero-dependency pure Go (`net/http`) SoundCloud OAuth 2.1 (PKCE) & API gateway compatible with desktop clients such as MotlySCL.
 
-[English](README.md) · [Tiếng Việt](README.vi.md) · [Website](https://motlysuana.org) · [MotlySCL App](https://github.com/motly-suana/MotlySCL) · [Security Policy](https://github.com/motly-suana/MotlySCL/blob/main/SECURITY.md)
+[English](README.md) · [Tiếng Việt](README.vi.md) · [Website](https://motlysuana.org) · [Privacy Policy](PRIVACY.md) · [Terms of Service](TERMS.md) · [MotlySCL App](https://github.com/motly-suana/MotlySCL) · [Security Policy](https://github.com/motly-suana/MotlySCL/blob/main/SECURITY.md)
 
 [![As seen on Open Source Alternatives](https://www.opensourcealternatives.to/badge-osa.svg)](https://www.opensourcealternatives.to)
 
@@ -18,7 +18,8 @@ Lightweight, zero-dependency pure Go (`net/http`) SoundCloud OAuth 2.1 (PKCE) & 
 
 | Endpoint | Method | Auth | Description |
 | :--- | :--- | :--- | :--- |
-| `/` | `GET` | None | Embedded showcase portal for **MotlySCL `v1.7.9`** ([`motlysuana.org`](https://motlysuana.org)) &amp; gateway status |
+| `/` | `GET` | None | Embedded showcase portal for **MotlySCL `v1.7.10`** ([`motlysuana.org`](https://motlysuana.org)) &amp; gateway status |
+| `/privacy`, `/terms` | `GET` | None | Bilingual **Privacy Policy** &amp; **Terms of Use** pages ([`motlysuana.org/privacy`](https://motlysuana.org/privacy), [`motlysuana.org/terms`](https://motlysuana.org/terms)) |
 | `/healthz` | `GET` | None | Health & live session/login counts |
 | `/auth/login` | `GET` | IP Limit | Returns `{ url, loginRequestId }` for browser consent |
 | `/auth/callback` | `GET` | PKCE State | Exchanges `code` + `code_verifier` for tokens |
@@ -84,6 +85,6 @@ go test -race -count=1 ./...
 CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o motly-auth-api ./cmd/server
 ```
 
-## License
+## License & Legal
 
-`motly-auth-api` (`Copyright (C) 2026 Motlysuana`) is released under the **[GNU General Public License v3.0 (GPLv3)](LICENSE)**.
+`motly-auth-api` (`Copyright (C) 2026 Motlysuana`) is released under the **[GNU General Public License v3.0 (GPLv3)](LICENSE)**. See also **[Privacy Policy (`PRIVACY.md`)](PRIVACY.md)** and **[Terms of Service (`TERMS.md`)](TERMS.md)**.

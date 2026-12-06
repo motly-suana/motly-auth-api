@@ -11,8 +11,8 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/icon-32.png">
   <link rel="apple-touch-icon" href="/assets/icon-192.png">
   <link rel="preload" as="image" href="/assets/showcase-hero-1600.webp" imagesrcset="/assets/showcase-hero-800.webp 800w, /assets/showcase-hero-1600.webp 1600w" imagesizes="(max-width: 900px) 94vw, 1120px" fetchpriority="high">
-  <link rel="stylesheet" href="/assets/app.css?v=1.7.9">
-  <script src="/assets/app.js?v=1.7.9" defer></script>
+  <link rel="stylesheet" href="/assets/app.css?v=1.7.10">
+  <script src="/assets/app.js?v=1.7.10" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#hero-title" data-i18n="skip">Skip to content</a>
@@ -44,7 +44,7 @@
           <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
           <span>motly-suana</span>
         </a>
-        <a class="btn btn-sm btn-primary" href="#download" data-i18n="nav_cta">Get v1.7.9</a>
+        <a class="btn btn-sm btn-primary" href="#download" data-i18n="nav_cta">Get v1.7.10</a>
       </div>
     </div>
   </header>
@@ -52,9 +52,9 @@
   <main id="main">
     <section class="hero" id="top">
       <div class="container hero-copy">
-        <a class="release-chip" href="https://github.com/motly-suana/MotlySCL/releases/tag/v1.7.9" rel="noopener noreferrer" target="_blank">
+        <a class="release-chip" href="https://github.com/motly-suana/MotlySCL/releases/tag/v1.7.10" rel="noopener noreferrer" target="_blank">
           <span class="chip-dot" aria-hidden="true"></span>
-          <span data-i18n="hero_chip">MotlySCL v1.7.9 (Windows &amp; Linux) live</span>
+          <span data-i18n="hero_chip">MotlySCL v1.7.10 (Windows &amp; Linux) live</span>
           <span class="chip-arrow" aria-hidden="true">&rarr;</span>
         </a>
 
@@ -119,7 +119,7 @@
           </article>
         </div>
         <p class="stats-note" data-i18n="stats_note">
-          RAM &amp; CPU captured via Windows Task Manager on a Windows 11 Pro PC (v1.6.0 captures); official v1.7.9 builds measure 11.54 MiB (motly-scl.exe) and 9.62 MiB (Linux x86_64 AppImage, GLIBC 2.30+ with bundled X11/XKB/ALSA libs) with published SHA256SUMS.txt.
+          RAM &amp; CPU captured via Windows Task Manager on a Windows 11 Pro PC (v1.6.0 captures); v1.7.10 builds ship Windows MSVC .exe + PipeWire-safe Linux x86_64 AppImage (GLIBC 2.30+) with published SHA256SUMS.txt.
         </p>
       </div>
     </section>
@@ -140,7 +140,7 @@
             <thead>
               <tr>
                 <th scope="col" data-i18n="col_metric">Metric</th>
-                <th scope="col" data-i18n="col_motly">MotlySCL (v1.7.9)</th>
+                <th scope="col" data-i18n="col_motly">MotlySCL (v1.7.10)</th>
                 <th scope="col" data-i18n="col_web">SoundCloud Web (Browser Tab)</th>
                 <th scope="col" data-i18n="col_electron">Electron / WebView2 Wrappers</th>
               </tr>
@@ -308,6 +308,8 @@
             <div class="arch-links">
               <a class="inline-link" href="https://github.com/motly-suana/MotlySCL" rel="noopener noreferrer" target="_blank">github.com/motly-suana/MotlySCL &rarr;</a>
               <a class="inline-link" href="https://github.com/motly-suana/MotlySCL/blob/main/SECURITY.md" rel="noopener noreferrer" target="_blank" data-i18n="arch_sec_link">Read Security Policy (SECURITY.md) &rarr;</a>
+              <a class="inline-link" href="/privacy" data-i18n="arch_privacy_link">Privacy Policy &rarr;</a>
+              <a class="inline-link" href="/terms" data-i18n="arch_terms_link">Terms of Use &rarr;</a>
             </div>
           </article>
 
@@ -329,8 +331,8 @@
       <div class="container">
         <div class="dl-card">
           <img class="dl-icon" src="/assets/icon-192.png" alt="" width="76" height="76" loading="lazy" decoding="async">
-          <h2 id="dl-title" data-i18n="dl_title">Download MotlySCL v1.7.9</h2>
-          <p class="dl-sub" data-i18n="dl_sub">Portable Windows x64 MSVC (.exe &middot; 11.54 MiB) &amp; Linux x86_64 AppImage (9.62 MiB &middot; GLIBC 2.30+) &middot; No installer required</p>
+          <h2 id="dl-title" data-i18n="dl_title">Download MotlySCL v1.7.10</h2>
+          <p class="dl-sub" data-i18n="dl_sub">Portable Windows x64 MSVC (.exe) &amp; Linux x86_64 AppImage (GLIBC 2.30+ &middot; PipeWire/ALSA safe) &middot; No installer required</p>
 
           <div class="hero-actions">
             <a class="btn btn-lg btn-primary" href="https://github.com/motly-suana/MotlySCL/releases/latest" rel="noopener noreferrer" target="_blank" data-i18n="dl_btn">
@@ -344,6 +346,12 @@
             </a>
             <a class="btn btn-lg btn-ghost" href="https://github.com/motly-suana/MotlySCL/blob/main/SECURITY.md" rel="noopener noreferrer" target="_blank" data-i18n="dl_sec">
               Security Policy
+            </a>
+            <a class="btn btn-lg btn-ghost" href="/privacy" data-i18n="nav_privacy">
+              Privacy Policy
+            </a>
+            <a class="btn btn-lg btn-ghost" href="/terms" data-i18n="nav_terms">
+              Terms of Use
             </a>
           </div>
 
@@ -434,6 +442,26 @@ cargo build --release --locked --target x86_64-pc-windows-gnu</code></pre>
               <a class="inline-link" href="https://github.com/motly-suana/MotlySCL/pull/2" rel="noopener noreferrer" target="_blank">PR #2 &rarr;</a>
             </footer>
           </article>
+
+          <article class="contributor-card">
+            <header class="contrib-head">
+              <div class="contrib-id">
+                <div class="contrib-avatar" aria-hidden="true">R8</div>
+                <div>
+                  <h3 class="contrib-name">ra1n08</h3>
+                  <span class="contrib-handle">@ra1n08</span>
+                </div>
+              </div>
+              <span class="badge-chip" data-i18n="contrib_role_i4">Contributor &middot; Issue #4</span>
+            </header>
+            <p data-i18n="contrib_ra1n_p">
+              Reported &amp; isolated Linux Fedora 45 PipeWire master-volume routing, Chrome audio contention recovery, and duplicate instance/tray window fixes shipped in v1.7.10.
+            </p>
+            <footer class="arch-links">
+              <a class="inline-link" href="https://github.com/ra1n08" rel="noopener noreferrer" target="_blank">@ra1n08 &rarr;</a>
+              <a class="inline-link" href="https://github.com/motly-suana/MotlySCL/issues/4" rel="noopener noreferrer" target="_blank">Issue #4 &rarr;</a>
+            </footer>
+          </article>
         </div>
       </div>
     </section>
@@ -479,7 +507,7 @@ cargo build --release --locked --target x86_64-pc-windows-gnu</code></pre>
           <details>
             <summary data-i18n="q6_t">What is planned next on the Roadmap to v2.0?</summary>
             <div class="faq-body">
-              <p data-i18n="q6_b">v1.7.5 shipped Windows DPAPI, MSVC builds, PREVIEW 30S, and Linux AppImage; v1.7.6 added Discover/Radio, 6 themes, Speed/Pitch, LRCLib lyrics, Miniplayer, Importer, and Ultra-Lite; v1.7.7 introduced AutoMix Beat-Sync &amp; Crossfade, Normalization, Sleep Timer, A–B Loop, and Overlays; v1.7.8 upgraded to glitch-free WSOLA Speed, live Ogg Opus pitch shifting, and GLIBC 2.30+ AppImage bundling; v1.7.9 adds zero-RAM-idle Wi-Fi Speakers (Google Cast &amp; DLNA/UPnP), 13 granular Performance toggles with legacy migration, smooth 60 FPS spinner pacing, Search Tracks/Artists sync + RAM clear, and ArtworkCache/background memory leak fixes. Remaining roadmap items cover Discord Rich Presence, Last.fm/ListenBrainz scrobbling, .deb/.rpm, macOS, drag-and-drop playlist organization, and custom themes/visualizer.</p>
+              <p data-i18n="q6_b">v1.7.5 shipped Windows DPAPI, MSVC builds, PREVIEW 30S, and Linux AppImage; v1.7.6–v1.7.8 added Discover/Radio, 6 themes, WSOLA Speed/Pitch DSP, LRCLib lyrics, Miniplayer, Importer, and AutoMix; v1.7.9 added zero-RAM-idle Wi-Fi Speakers &amp; 13 Performance toggles; v1.7.10 fixes Fedora 45 PipeWire-ALSA master volume routing, cross-app audio contention recovery without idle polling leaks, WASAPI friendly endpoint names, and cross-platform single-instance activation. Remaining v1.8–v2.0 items cover macOS .app, Discord Rich Presence, scrobbling, .deb/.rpm, and visualizer.</p>
             </div>
           </details>
         </div>
@@ -504,6 +532,8 @@ cargo build --release --locked --target x86_64-pc-windows-gnu</code></pre>
         <a href="https://github.com/motly-suana/MotlySCL/releases" rel="noopener noreferrer" target="_blank">Releases</a>
         <a href="#contributors" data-i18n="nav_contrib">Contributors</a>
         <a href="https://github.com/motly-suana/MotlySCL/blob/main/SECURITY.md" rel="noopener noreferrer" target="_blank">Security Policy</a>
+        <a href="/privacy" data-i18n="nav_privacy">Privacy Policy</a>
+        <a href="/terms" data-i18n="nav_terms">Terms of Use</a>
         <a href="https://github.com/motly-suana/MotlySCL#roadmap-to-v20" rel="noopener noreferrer" target="_blank">Roadmap v2.0</a>
         <a href="https://github.com/motly-suana/MotlySCL/blob/main/LICENSE" rel="noopener noreferrer" target="_blank">GPL-3.0</a>
         <a href="https://github.com/motly-suana/MotlySCL/blob/main/THIRD_PARTY_NOTICES.md" rel="noopener noreferrer" target="_blank">Third-Party Notices</a>
