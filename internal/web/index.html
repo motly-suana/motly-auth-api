@@ -61,7 +61,7 @@
         <h1 id="hero-title" tabindex="-1" data-i18n="hero_title">SoundCloud, without the browser.</h1>
 
         <p class="hero-lead" data-i18n="hero_lead">
-          MotlySCL is a pure Native Rust SoundCloud desktop app for Windows, Linux &amp; macOS — featuring Wi-Fi Speakers (Google Cast &amp; DLNA), 13 modular performance toggles, non-DRM Go+ HQ (256kbps AAC/Opus/AES-128 HLS) streaming, 30s official previews for Widevine CENC tracks, 10-band EQ, DPAPI / Secret Service / ChaCha20-Poly1305 credential protection, and a 2.0–8 MB tray footprint.
+          MotlySCL is a pure Native Rust SoundCloud desktop app for Windows, Linux &amp; macOS — featuring Wi-Fi Speakers (Google Cast &amp; DLNA), Discord Rich Presence, 14 modular performance toggles, non-DRM Go+ HQ (256kbps AAC/Opus/AES-128 HLS) streaming, 30s official previews for Widevine CENC tracks, 10-band EQ, DPAPI / Secret Service / ChaCha20-Poly1305 credential protection, and a 2.0–8 MB tray footprint.
         </p>
 
         <div class="hero-actions">
@@ -279,8 +279,8 @@
             <p data-i18n="feat5_p">Quick Audio Popover, Slide-Out Queue &amp; Recently Played Drawer (50 tracks locally), right-click Play Next / reorder, Direct SoundCloud URL paste (Ctrl+V), 72-bar waveform seekbar, Shortcuts modal (?), LRCLib lyrics &amp; Miniplayer (Ctrl+M).</p>
           </article>
           <article class="bento-card">
-            <h3 data-i18n="feat6_t">Zero-Spin Tray &amp; 13 Modular Performance Toggles</h3>
-            <p data-i18n="feat6_p">ControlFlow::Wait keeps tray idle at 2.0–8 MB RAM (0% CPU) with idle sink auto-suspend, Condvar playback watcher, minimize deep sleep, 1-shot 0-byte HEAD release check, and 13 independent Ultra-Lite switches (separating EQ, Speed/Pitch, AutoMix, Discover, Radio, Cast, and more).</p>
+            <h3 data-i18n="feat6_t">Zero-Spin Tray &amp; 14 Modular Performance Toggles</h3>
+            <p data-i18n="feat6_p">ControlFlow::Wait keeps tray idle at 2.0–8 MB RAM (0% CPU) with idle sink auto-suspend, Condvar playback watcher, minimize deep sleep, 1-shot 0-byte HEAD release check, and 14 independent Ultra-Lite switches (separating EQ, Speed/Pitch, AutoMix, Discover, Radio, Cast, Discord Rich Presence, and more).</p>
           </article>
         </div>
       </div>
@@ -515,19 +515,19 @@ cargo build --release --locked --target x86_64-pc-windows-gnu</code></pre>
           <details>
             <summary data-i18n="q4_t">Why is RAM usage under 90 MB (2.0–8 MB in tray)?</summary>
             <div class="faq-body">
-              <p data-i18n="q4_b">Instead of shipping Chromium or WebView2, MotlySCL renders directly via Rust OpenGL (egui_glow), streams audio with rodio/symphonia, loads heavy CJK/Emoji fallback fonts lazily only on demand, releases GPU textures, artwork channels, search/discover lists, and optional fonts on minimize, skips swap buffers when occluded, and trims OS memory (Win32 K32EmptyWorkingSet, Linux malloc_trim, macOS malloc_zone_pressure_relief) when parked in the tray/menu bar. Settings -&gt; Performance provides Ultra-Lite Mode plus 13 independent switches (Backdrop, Artwork mode, CJK fonts, EQ, Speed/Pitch, Crossfade/AutoMix, Normalization, Discover, Radio, Lyrics, Miniplayer, Importer, and Wi-Fi Speakers) so disabled modules run zero background tasks and hold zero buffers.</p>
+              <p data-i18n="q4_b">Instead of shipping Chromium or WebView2, MotlySCL renders directly via Rust OpenGL (egui_glow), streams audio with rodio/symphonia, loads heavy CJK/Emoji fallback fonts lazily only on demand, releases GPU textures, artwork channels, search/discover lists, and optional fonts on minimize, skips swap buffers when occluded, and trims OS memory (Win32 K32EmptyWorkingSet, Linux malloc_trim, macOS malloc_zone_pressure_relief) when parked in the tray/menu bar. Settings -&gt; Performance provides Ultra-Lite Mode plus 14 independent switches (Backdrop, Artwork mode, CJK fonts, EQ, Speed/Pitch, Crossfade/AutoMix, Normalization, Discover, Radio, Lyrics, Miniplayer, Importer, Wi-Fi Speakers, and Discord Rich Presence) so disabled modules run zero background tasks and hold zero buffers.</p>
             </div>
           </details>
           <details>
             <summary data-i18n="q5_t">Does motlysuana.org log or read my token? What about Privacy &amp; Security?</summary>
             <div class="faq-body">
-              <p data-i18n="q5_b">No. motly-auth-api is 100% open source (GPL-3.0): it never logs tokens or query strings, seals refresh tokens at rest with AES-256-GCM, deletes sessions server-side on POST /auth/logout, and returns HTTP 302 directly to SoundCloud CDNs. Optional Synced Lyrics (https://lrclib.net), Playlist Importer (SSRF-guarded hosts, 2 MiB cap), 1-shot HEAD update check, and LAN-only Wi-Fi Speakers (mDNS/SSDP only when opened, RFC1918 LAN speakers only, 128-bit token HTTP relay, 0 SoundCloud auth headers sent to speakers) maintain strict isolation; history stays local, secrets use Windows DPAPI, Linux Secret Service, or macOS ChaCha20-Poly1305 (0600 secrets.key), and builds enforce Cargo.lock (--locked).</p>
+              <p data-i18n="q5_b">No. motly-auth-api is 100% open source (GPL-3.0): it never logs tokens or query strings, seals refresh tokens at rest with AES-256-GCM, deletes sessions server-side on POST /auth/logout, and returns HTTP 302 directly to SoundCloud CDNs. Optional Synced Lyrics (https://lrclib.net), Playlist Importer (SSRF-guarded hosts, 2 MiB cap), 1-shot HEAD update check, Discord Rich Presence (local IPC only, zero sockets when disabled), and LAN-only Wi-Fi Speakers (mDNS/SSDP only when opened, RFC1918 LAN speakers only, 128-bit token HTTP relay, 0 SoundCloud auth headers sent to speakers) maintain strict isolation; history stays local, secrets use Windows DPAPI, Linux Secret Service, or macOS ChaCha20-Poly1305 (0600 secrets.key), and builds enforce Cargo.lock (--locked).</p>
             </div>
           </details>
           <details>
             <summary data-i18n="q6_t">What is planned next on the Roadmap to v2.0?</summary>
             <div class="faq-body">
-              <p data-i18n="q6_b">v1.7.5 shipped Windows DPAPI, MSVC builds, PREVIEW 30S, and Linux AppImage; v1.7.6–v1.7.8 added Discover/Radio, 6 themes, WSOLA Speed/Pitch DSP, LRCLib lyrics, Miniplayer, Importer, and AutoMix; v1.7.9 added zero-RAM-idle Wi-Fi Speakers &amp; 13 Performance toggles; v1.7.10 fixes Fedora 45 PipeWire-ALSA master volume routing, cross-app audio contention recovery, WASAPI friendly endpoint names, and cross-platform single-instance activation. Native macOS universal .app source support is now merged on main (PR #5), with prebuilt .dmg releases planned for v1.8.0 alongside Discord Rich Presence, scrobbling, .deb/.rpm, and visualizer.</p>
+              <p data-i18n="q6_b">v1.7.5 shipped Windows DPAPI, MSVC builds, PREVIEW 30S, and Linux AppImage; v1.7.6–v1.7.8 added Discover/Radio, 6 themes, WSOLA Speed/Pitch DSP, LRCLib lyrics, Miniplayer, Importer, and AutoMix; v1.7.9–v1.7.10+ added zero-RAM-idle Wi-Fi Speakers, Discord Rich Presence &amp; 14 Performance toggles, Fedora 45 PipeWire-ALSA master volume routing, cross-app audio contention recovery, WASAPI friendly endpoint names, and cross-platform single-instance activation. Native macOS universal .app source support is now merged on main (PR #5), with prebuilt .dmg releases planned for v1.8.0 alongside .deb/.rpm and an optional GPU visualizer.</p>
             </div>
           </details>
         </div>
