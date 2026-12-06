@@ -54,7 +54,7 @@
         <section class="legal-sec">
           <h2>1. Overview &amp; Zero-Telemetry Commitment</h2>
           <p>
-            <strong>MotlySCL</strong> (Windows &amp; Linux desktop client) and <strong>motlysuana.org</strong> (powered by open-source Go server <code>motly-auth-api</code>) are independent GPL-3.0 projects maintained by Motlysuana, not affiliated with SoundCloud Global Limited &amp; Co. KG. Both are designed around strict data minimization:
+            <strong>MotlySCL</strong> (Windows, Linux &amp; macOS desktop client) and <strong>motlysuana.org</strong> (powered by open-source Go server <code>motly-auth-api</code>) are independent GPL-3.0 projects maintained by Motlysuana, not affiliated with SoundCloud Global Limited &amp; Co. KG. Both are designed around strict data minimization:
           </p>
           <ul class="legal-list">
             <li><strong>Zero telemetry or analytics:</strong> No advertising SDKs, behavioral trackers, usage telemetry, or hidden background crash uploaders.</li>
@@ -77,7 +77,7 @@
         <section class="legal-sec">
           <h2>3. Local Storage on Your Device</h2>
           <ul class="legal-list">
-            <li><strong>Credential Protection:</strong> Windows seals tokens in <code>config.json</code> with <strong>Windows DPAPI</strong> (<code>CryptProtectData</code>); Linux stores credentials in desktop <strong>Secret Service</strong> (GNOME Keyring / KWallet under <code>org.motlysuana.MotlySCL</code>) and keeps tokens in session RAM only rather than writing plaintext if Secret Service is unavailable.</li>
+            <li><strong>Credential Protection:</strong> Windows seals tokens in <code>config.json</code> with <strong>Windows DPAPI</strong> (<code>CryptProtectData</code>); Linux stores credentials in desktop <strong>Secret Service</strong> (GNOME Keyring / KWallet under <code>org.motlysuana.MotlySCL</code>) and keeps tokens in session RAM only rather than writing plaintext if Secret Service is unavailable; macOS seals tokens in <code>~/Library/Application Support/org.motlysuana.MotlySCL/config.json</code> using <strong>ChaCha20-Poly1305</strong> (<code>ring</code>, <code>local:v1:</code> format) with a <code>0o600</code> CSPRNG <code>secrets.key</code> (volatile-zeroized in memory; login Keychain is deliberately skipped so ad-hoc builds never loop authorization prompts).</li>
             <li><strong>Playback &amp; App Files:</strong> Audio cache (default 250 MB LRU cap; 30-second CENC DRM previews never cached permanently), playback history (<code>recent_history.json</code>, capped at 50 tracks), and <code>crash.log</code> stay strictly local on your machine.</li>
           </ul>
         </section>
@@ -96,7 +96,7 @@
         <section class="legal-sec">
           <h2>1. Tổng quan &amp; Cam kết Không Telemetry</h2>
           <p>
-            <strong>MotlySCL</strong> (ứng dụng desktop Windows &amp; Linux) và <strong>motlysuana.org</strong> (cổng Go mã nguồn mở <code>motly-auth-api</code>) là các dự án mã nguồn mở GPL-3.0 độc lập của Motlysuana, không trực thuộc SoundCloud Global Limited &amp; Co. KG. Hệ thống tuân thủ nguyên tắc tối giản dữ liệu:
+            <strong>MotlySCL</strong> (ứng dụng desktop Windows, Linux &amp; macOS) và <strong>motlysuana.org</strong> (cổng Go mã nguồn mở <code>motly-auth-api</code>) là các dự án mã nguồn mở GPL-3.0 độc lập của Motlysuana, không trực thuộc SoundCloud Global Limited &amp; Co. KG. Hệ thống tuân thủ nguyên tắc tối giản dữ liệu:
           </p>
           <ul class="legal-list">
             <li><strong>Không telemetry hay analytics:</strong> Không chứa SDK quảng cáo, không theo dõi thói quen nghe nhạc, không tự động tải báo cáo lỗi về máy chủ.</li>
@@ -119,7 +119,7 @@
         <section class="legal-sec">
           <h2>3. Lưu trữ cục bộ trên thiết bị</h2>
           <ul class="legal-list">
-            <li><strong>Bảo vệ thông tin đăng nhập:</strong> Windows mã hóa token trong <code>config.json</code> bằng <strong>Windows DPAPI</strong> (<code>CryptProtectData</code>); Linux lưu trong <strong>Secret Service</strong> (GNOME Keyring / KWallet tại <code>org.motlysuana.MotlySCL</code>) và chỉ giữ trong RAM phiên chạy nếu chưa có Secret Service chứ không ghi plaintext ra ổ đĩa.</li>
+            <li><strong>Bảo vệ thông tin đăng nhập:</strong> Windows mã hóa token trong <code>config.json</code> bằng <strong>Windows DPAPI</strong> (<code>CryptProtectData</code>); Linux lưu trong <strong>Secret Service</strong> (GNOME Keyring / KWallet tại <code>org.motlysuana.MotlySCL</code>) và chỉ giữ trong RAM phiên chạy nếu chưa có Secret Service chứ không ghi plaintext ra ổ đĩa; macOS mã hóa <strong>ChaCha20-Poly1305</strong> (<code>ring</code>, <code>local:v1:</code>) trong <code>~/Library/Application Support/org.motlysuana.MotlySCL/config.json</code> kèm file khóa <code>secrets.key</code> quyền <code>0o600</code> (tự xóa vùng nhớ nhạy cảm sau khi dùng và bỏ qua Keychain để tránh pop-up lặp lại trên bản ký ad-hoc).</li>
             <li><strong>Cache &amp; Lịch sử cục bộ:</strong> Bộ nhớ đệm âm thanh (giới hạn LRU mặc định 250 MB; bản nghe thử DRM 30s không lưu vĩnh viễn), 50 bài gần đây (<code>recent_history.json</code>) và <code>crash.log</code> chỉ lưu tại máy bạn.</li>
           </ul>
         </section>
