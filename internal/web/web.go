@@ -8,7 +8,7 @@ import (
 	"strings"
 )
 
-//go:embed index.html privacy.html terms.html all:assets
+//go:embed index.html privacy.html terms.html install.sh install.ps1 all:assets
 var files embed.FS
 
 // RegisterRoutes attaches the root showcase page, static assets, favicon, and robots.txt
@@ -33,6 +33,18 @@ func RegisterRoutes(mux *http.ServeMux) {
 	mux.HandleFunc("GET /terms", func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Cache-Control", "no-cache")
 		http.ServeFileFS(w, r, files, "terms.html")
+	})
+
+	mux.HandleFunc("GET /install.sh", func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "text/plain; charset=utf-8")
+		w.Header().Set("Cache-Control", "no-cache")
+		http.ServeFileFS(w, r, files, "install.sh")
+	})
+
+	mux.HandleFunc("GET /install.ps1", func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "text/plain; charset=utf-8")
+		w.Header().Set("Cache-Control", "no-cache")
+		http.ServeFileFS(w, r, files, "install.ps1")
 	})
 
 	mux.Handle("GET /assets/", http.StripPrefix("/assets/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {

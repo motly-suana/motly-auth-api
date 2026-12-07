@@ -363,6 +363,18 @@
 
           <div class="code-box">
             <div class="code-head">
+              <span id="cli-caption" data-i18n="cli_cap">Install via CLI (Downloads official GitHub release &amp; verifies SHA-256)</span>
+              <button type="button" class="copy-btn" data-copy="curl -fsSL https://motlysuana.org/install.sh | sh" data-i18n="copy_btn">Copy</button>
+            </div>
+            <pre role="region" aria-labelledby="cli-caption" tabindex="0"><code># Linux / macOS (installs to ~/.local/bin/motly-scl or /Applications/MotlySCL.app)
+curl -fsSL https://motlysuana.org/install.sh | sh
+
+# Windows PowerShell (installs to %LOCALAPPDATA%\Programs\MotlySCL\motly-scl.exe)
+irm https://motlysuana.org/install.ps1 | iex</code></pre>
+          </div>
+
+          <div class="code-box">
+            <div class="code-head">
               <span id="build-caption" data-i18n="build_cap">Build natively on Windows (MSVC), Linux, or macOS</span>
               <button type="button" class="copy-btn" id="copy-build-btn" data-copy="cargo build --release --locked" data-i18n="copy_btn">Copy</button>
             </div>

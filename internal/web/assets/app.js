@@ -115,6 +115,7 @@
       privacy_h1: "Privacy Policy",
       terms_h1: "Terms of Use & Service",
       legal_updated: "Last Updated: December 6, 2026 \u00b7 Applies to MotlySCL & motlysuana.org (motly-auth-api)",
+      cli_cap: "Install via CLI (Downloads official GitHub release & verifies SHA-256)",
       build_cap: "Build natively on Windows (MSVC), Linux, or macOS",
       copy_btn: "Copy",
       copied: "Copied command to clipboard.",
@@ -277,6 +278,7 @@
       privacy_h1: "Ch\u00ednh s\u00e1ch Quy\u1ec1n ri\u00eang t\u01b0",
       terms_h1: "\u0110i\u1ec1u kho\u1ea3n S\u1eed d\u1ee5ng & D\u1ecbch v\u1ee5",
       legal_updated: "C\u1eadp nh\u1eadt: 06/12/2026 \u00b7 \u00c1p d\u1ee5ng cho MotlySCL & motlysuana.org (motly-auth-api)",
+      cli_cap: "C\u00e0i nhanh qua CLI (T\u1ea3i t\u1eeb GitHub Release ch\u00ednh th\u1ee9c & t\u1ef1 ki\u1ec3m tra SHA-256)",
       build_cap: "Bi\u00ean d\u1ecbch tr\u1ef1c ti\u1ebfp tr\u00ean Windows (MSVC), Linux ho\u1eb7c macOS",
       copy_btn: "Sao ch\u00e9p",
       copied: "\u0110\u00e3 sao ch\u00e9p l\u1ec7nh.",
@@ -436,25 +438,24 @@
     applyLang("vi", false);
   }
 
-  // Copy build command
-  const copyBtn = document.getElementById("copy-build-btn");
+  // Copy commands
   const feedback = document.getElementById("copy-feedback");
-  if (copyBtn) {
-    copyBtn.addEventListener("click", async () => {
-      const text = copyBtn.getAttribute("data-copy") || "";
+  document.querySelectorAll(".copy-btn").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const text = btn.getAttribute("data-copy") || "";
       try {
         await navigator.clipboard.writeText(text);
         if (feedback) feedback.textContent = dict[curLang].copied;
         const orig = dict[curLang].copy_btn;
-        copyBtn.textContent = "\u2713";
+        btn.textContent = "\u2713";
         setTimeout(() => {
-          copyBtn.textContent = dict[curLang].copy_btn || orig;
+          btn.textContent = dict[curLang].copy_btn || orig;
         }, 1600);
       } catch {
         if (feedback) feedback.textContent = "";
       }
     });
-  }
+  });
 
   // Same-origin /healthz live indicator
   fetch("/healthz", { cache: "no-store" })
