@@ -149,6 +149,9 @@
       contrib_role_i4: "Contributor \u00b7 Issue #4",
       contrib_ra1n_p:
         "Reported & isolated Linux Fedora 45 PipeWire master-volume routing, Chrome audio contention recovery, and duplicate instance/tray window fixes shipped in v1.7.10.",
+      contrib_role_pr10: "Contributor \u00b7 PR #10",
+      contrib_taha_p:
+        "Implemented contextual Arabic text shaping & Unicode bidirectional (RTL/mixed-script) layout across desktop labels, lyrics copy preservation, and a bundled Arabic-only Noto Sans Arabic subset.",
       faq_title: "Frequently asked questions.",
       q1_t: "Why does motlysuana.org exist?",
       q1_b:
@@ -323,6 +326,9 @@
       contrib_role_i4: "Ng\u01b0\u1eddi \u0111\u00f3ng g\u00f3p \u00b7 Issue #4",
       contrib_ra1n_p:
         "B\u00e1o c\u00e1o & khoanh v\u00f9ng l\u1ed7i \u00e2m l\u01b0\u1ee3ng t\u1ed5ng PipeWire tr\u00ean Fedora 45, xung \u0111\u1ed9t audio Chrome/YouTube v\u00e0 m\u1edf tr\u00f9ng c\u1eeda s\u1ed5/khay h\u1ec7 th\u1ed1ng \u0111\u01b0\u1ee3c x\u1eed l\u00fd trong v1.7.10.",
+      contrib_role_pr10: "Ng\u01b0\u1eddi \u0111\u00f3ng g\u00f3p \u00b7 PR #10",
+      contrib_taha_p:
+        "S\u1eeda hi\u1ec3n th\u1ecb ch\u1eef \u1ea2 R\u1eadp (n\u1ed1i n\u00e9t ng\u1eef c\u1ea3nh & b\u1ed1 c\u1ee5c 2 chi\u1ec1u Unicode Bidi RTL/LTR) tr\u00ean to\u00e0n b\u1ed9 nh\u00e3n giao di\u1ec7n, gi\u1eef nguy\u00ean th\u1ee9 t\u1ef1 g\u1ed1c khi sao ch\u00e9p l\u1eddi b\u00e0i h\u00e1t v\u00e0 nh\u00fang font subset Noto Sans Arabic.",
       faq_title: "C\u00e2u h\u1ecfi th\u01b0\u1eddng g\u1eb7p.",
       q1_t: "T\u1ea1i sao l\u1ea1i c\u00f3 t\u00ean mi\u1ec1n motlysuana.org?",
       q1_b:
