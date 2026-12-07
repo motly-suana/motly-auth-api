@@ -65,5 +65,5 @@ func (a *App) Routes() http.Handler {
 	mux.HandleFunc("GET /tracks/{urn}", a.session(a.track))
 	mux.HandleFunc("GET /tracks/{urn}/stream", a.session(a.stream))
 
-	return a.chain(mux)
+	return a.chain(gzipMiddleware(mux))
 }

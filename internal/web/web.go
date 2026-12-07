@@ -19,6 +19,10 @@ func RegisterRoutes(mux *http.ServeMux) {
 		panic(err)
 	}
 	assetServer := http.FileServerFS(assetsFS)
+	ghFeed := newGitHubFeed()
+
+	mux.HandleFunc("GET /api/github-stats", ghFeed.handleStats)
+	mux.HandleFunc("GET /assets/star-history.svg", ghFeed.handleStarHistorySVG)
 
 	mux.HandleFunc("GET /{$}", func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Cache-Control", "no-cache")

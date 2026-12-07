@@ -124,10 +124,16 @@
       copied_short: "Copied",
       copy_failed: "Copy failed",
       copied: "Copied command to clipboard.",
-      contrib_eyebrow: "Open Source Team",
-      contrib_title: "Contributors",
+      contrib_eyebrow: "Open Source Community",
+      contrib_title: "Star History & Contributors",
       contrib_lede:
-        "Built in the open under GPL-3.0. Every merged pull request keeps full author commit attribution and is credited here alongside our GitHub Contributors graph.",
+        "Built in the open under GPL-3.0. Every merged pull request keeps full author commit attribution and is credited here alongside our GitHub Star History and Contributors graph.",
+      themes_strip_label: "6 Native Themes:",
+      star_title: "GitHub Star History",
+      star_sub: "Live growth chart for motly-suana/MotlySCL — cached server-side with zero third-party browser tracking.",
+      star_label: "Stars",
+      fork_label: "Forks",
+      star_cta: "Star on GitHub →",
       contrib_role_owner: "Creator & Maintainer",
       contrib_owner_p:
         "Designed and architected MotlySCL's zero-spin OpenGL engine, audio seek/HLS decoder pipeline, Windows DPAPI hardening, on-demand font/memory optimization, and the open-source Go OAuth 2.1 gateway (motly-auth-api).",
@@ -292,10 +298,16 @@
       copied_short: "\u0110\u00e3 ch\u00e9p",
       copy_failed: "L\u1ed7i sao ch\u00e9p",
       copied: "\u0110\u00e3 sao ch\u00e9p l\u1ec7nh.",
-      contrib_eyebrow: "\u0110\u1ed9i ng\u0169 M\u00e3 ngu\u1ed3n m\u1edf",
-      contrib_title: "\u0110\u00f3ng g\u00f3p (Contributors)",
+      contrib_eyebrow: "C\u1ed9ng \u0111\u1ed3ng M\u00e3 ngu\u1ed3n m\u1edf",
+      contrib_title: "L\u1ecbch s\u1eed Sao & \u0110\u00f3ng g\u00f3p",
       contrib_lede:
-        "Ph\u00e1t tri\u1ec3n c\u00f4ng khai theo gi\u1ea5y ph\u00e9p GPL-3.0. M\u1ecdi Pull Request \u0111\u01b0\u1ee3c g\u1ed9p \u0111\u1ec1u gi\u1eef nguy\u00ean t\u00e1c gi\u1ea3 commit v\u00e0 \u0111\u01b0\u1ee3c ghi nh\u1eadn tr\u1ef1c ti\u1ebfp t\u1ea1i \u0111\u00e2y c\u00f9ng bi\u1ec3u \u0111\u1ed3 GitHub Contributors.",
+        "Ph\u00e1t tri\u1ec3n c\u00f4ng khai theo gi\u1ea5y ph\u00e9p GPL-3.0. M\u1ecdi Pull Request \u0111\u01b0\u1ee3c g\u1ed9p \u0111\u1ec1u gi\u1eef nguy\u00ean t\u00e1c gi\u1ea3 commit v\u00e0 \u0111\u01b0\u1ee3c ghi nh\u1eadn tr\u1ef1c ti\u1ebfp t\u1ea1i \u0111\u00e2y c\u00f9ng bi\u1ec3u \u0111\u1ed3 GitHub Star History v\u00e0 Contributors.",
+      themes_strip_label: "6 Giao di\u1ec7n g\u1ed1c:",
+      star_title: "Bi\u1ec3u \u0111\u1ed3 Sao GitHub (Star History)",
+      star_sub: "Bi\u1ec3u \u0111\u1ed3 t\u0103ng tr\u01b0\u1edfng c\u1ee7a motly-suana/MotlySCL \u2014 cache ngay t\u1ea1i server, kh\u00f4ng theo d\u00f5i b\u00ean th\u1ee9 ba tr\u00ean tr\u00ecnh duy\u1ec7t.",
+      star_label: "Sao",
+      fork_label: "Fork",
+      star_cta: "T\u1eb7ng sao GitHub \u2192",
       contrib_role_owner: "T\u00e1c gi\u1ea3 & Duy tr\u00ec ch\u00ednh",
       contrib_owner_p:
         "Thi\u1ebft k\u1ebf v\u00e0 x\u00e2y d\u1ef1ng engine OpenGL kh\u00f4ng quay v\u00f2ng CPU, lu\u1ed3ng decode/tua HLS, m\u00e3 h\u00f3a Windows DPAPI, t\u1ed1i \u01b0u RAM/font theo nhu c\u1ea7u v\u00e0 c\u1ed5ng OAuth 2.1 Go (motly-auth-api).",
@@ -586,4 +598,48 @@
       }
     })
     .catch(() => {});
+
+  // Same-origin /api/github-stats live Stars & Forks
+  fetch("/api/github-stats")
+    .then((r) => (r.ok ? r.json() : null))
+    .then((data) => {
+      if (!data) return;
+      if (typeof data.stars === "number" && data.stars > 0) {
+        document.querySelectorAll("[data-gh-stars]").forEach((el) => {
+          el.textContent = String(data.stars);
+        });
+      }
+      if (typeof data.forks === "number" && data.forks >= 0) {
+        document.querySelectorAll("[data-gh-forks]").forEach((el) => {
+          el.textContent = String(data.forks);
+        });
+      }
+    })
+    .catch(() => {});
+
+  // 6 Built-in Themes accent preview switcher
+  const themeButtons = Array.from(document.querySelectorAll("[data-theme-preview]"));
+  themeButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const theme = btn.getAttribute("data-theme-preview") || "liquid";
+      if (theme === "liquid") {
+        document.documentElement.removeAttribute("data-preview-theme");
+      } else {
+        document.documentElement.setAttribute("data-preview-theme", theme);
+      }
+      themeButtons.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle("is-active", active);
+        b.setAttribute("aria-pressed", String(active));
+      });
+    });
+  });
+
+  // Fallback header condense state for browsers without CSS scroll-driven animations
+  const siteHeader = document.querySelector(".site-header");
+  if (siteHeader && !CSS.supports("(animation-timeline: scroll()) and (animation-range: 0% 100%)")) {
+    const syncHeader = () => siteHeader.classList.toggle("is-scrolled", window.scrollY > 24);
+    syncHeader();
+    window.addEventListener("scroll", syncHeader, { passive: true });
+  }
 })();

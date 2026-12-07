@@ -53,7 +53,7 @@ func (r *statusRecorder) Unwrap() http.ResponseWriter {
 }
 
 func isPublicWebPath(path string) bool {
-	return path == "/" || path == "/privacy" || path == "/terms" || path == "/install.sh" || path == "/install.ps1" || path == "/favicon.ico" || path == "/robots.txt" || strings.HasPrefix(path, "/assets/")
+	return path == "/" || path == "/privacy" || path == "/terms" || path == "/install.sh" || path == "/install.ps1" || path == "/api/github-stats" || path == "/favicon.ico" || path == "/robots.txt" || strings.HasPrefix(path, "/assets/")
 }
 
 // chain applies panic recovery, security headers and access logging.

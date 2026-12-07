@@ -8,11 +8,33 @@
   <meta name="author" content="Motlysuana">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#0b090e">
+  <link rel="canonical" href="https://motlysuana.org/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MotlySCL">
+  <meta property="og:title" content="MotlySCL — SoundCloud, without the browser.">
+  <meta property="og:description" content="Pure Native Rust SoundCloud desktop app for Windows, Linux & macOS. 2.0–8 MB tray RAM, Wi-Fi Speakers, Discord Rich Presence, 10-band EQ, zero Electron.">
+  <meta property="og:url" content="https://motlysuana.org/">
+  <meta property="og:image" content="https://motlysuana.org/assets/showcase-hero-1600.webp">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/icon-32.png">
   <link rel="apple-touch-icon" href="/assets/icon-192.png">
-  <link rel="preload" as="image" href="/assets/showcase-hero-1600.webp" imagesrcset="/assets/showcase-hero-800.webp 800w, /assets/showcase-hero-1600.webp 1600w" imagesizes="(max-width: 900px) 94vw, 1120px" fetchpriority="high">
-  <link rel="stylesheet" href="/assets/app.css?v=1.8.0-cli2">
-  <script src="/assets/app.js?v=1.8.0-cli2" defer></script>
+  <link rel="preload" as="image" href="/assets/showcase-hero-1600.webp?v=1.7.7-3d" imagesrcset="/assets/showcase-hero-800.webp?v=1.7.7-3d 800w, /assets/showcase-hero-1600.webp?v=1.7.7-3d 1600w" imagesizes="(max-width: 900px) 94vw, 1120px" fetchpriority="high">
+  <link rel="stylesheet" href="/assets/app.css?v=1.8.1">
+  <script src="/assets/app.js?v=1.8.1" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "MotlySCL",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "Windows, Linux, macOS",
+    "softwareVersion": "1.8.0",
+    "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+    "isAccessibleForFree": true,
+    "url": "https://motlysuana.org/",
+    "downloadUrl": "https://github.com/motly-suana/MotlySCL/releases/latest"
+  }
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#hero-title" data-i18n="skip">Skip to content</a>
@@ -40,9 +62,9 @@
           <span aria-hidden="true">🌐</span>
           <span id="lang-label">VI</span>
         </button>
-        <a class="pill-link" href="https://github.com/motly-suana" rel="noopener noreferrer" target="_blank">
+        <a class="pill-link gh-star-pill" href="https://github.com/motly-suana/MotlySCL" rel="noopener noreferrer" target="_blank" aria-label="Star MotlySCL on GitHub">
           <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
-          <span>motly-suana</span>
+          <span class="gh-star-count"><span class="star-glyph" aria-hidden="true">&#9733;</span><span data-gh-stars>89</span></span>
         </a>
         <a class="btn btn-sm btn-primary" href="#download" data-i18n="nav_cta">Get v1.8.0</a>
       </div>
@@ -84,6 +106,11 @@
 
       <div class="container">
         <figure class="hero-stage">
+          <div class="stage-chrome" aria-hidden="true">
+            <span class="stage-dots"><i></i><i></i><i></i></span>
+            <span class="stage-title">MotlySCL v1.8.0 &middot; Rust OpenGL &middot; 0% Idle CPU</span>
+            <span class="stage-tag">2.0&ndash;8 MB tray</span>
+          </div>
           <img
             src="/assets/showcase-hero-1600.webp?v=1.7.7-3d"
             srcset="/assets/showcase-hero-800.webp?v=1.7.7-3d 800w, /assets/showcase-hero-1600.webp?v=1.7.7-3d 1600w"
@@ -91,7 +118,7 @@
             width="1600"
             height="900"
             fetchpriority="high"
-            alt="MotlySCL v1.7.9 3D multi-theme showcase featuring ILLENIUM Synced Lyrics, ODESZA Artist Profile, Playlist Importer, Discover Charts, and OLED Quick Audio Controls"
+            alt="MotlySCL v1.8.0 3D multi-theme showcase featuring ILLENIUM Synced Lyrics, ODESZA Artist Profile, Playlist Importer, Discover Charts, and OLED Quick Audio Controls"
           >
         </figure>
       </div>
@@ -124,7 +151,7 @@
       </div>
     </section>
 
-    <section class="section reveal" id="benchmarks" aria-labelledby="bench-title">
+    <section class="section deferred-section reveal" id="benchmarks" aria-labelledby="bench-title">
       <div class="container">
         <div class="section-head">
           <p class="eyebrow" data-i18n="bench_eyebrow">Benchmarks</p>
@@ -193,7 +220,7 @@
       </div>
     </section>
 
-    <section class="section reveal" id="showcase" aria-labelledby="showcase-title">
+    <section class="section deferred-section reveal" id="showcase" aria-labelledby="showcase-title">
       <div class="container">
         <div class="section-head">
           <p class="eyebrow" data-i18n="show_eyebrow">Interface &amp; Features</p>
@@ -257,6 +284,18 @@
           </div>
         </div>
 
+        <div class="theme-strip" aria-label="Built-in desktop themes">
+          <span class="theme-strip-label" data-i18n="themes_strip_label">6 Native Themes:</span>
+          <div class="theme-pills" role="group" aria-label="Preview theme accent">
+            <button type="button" class="theme-pill is-active" data-theme-preview="liquid" aria-pressed="true"><i class="swatch swatch--liquid" aria-hidden="true"></i><span>Liquid Glass</span></button>
+            <button type="button" class="theme-pill" data-theme-preview="oled" aria-pressed="false"><i class="swatch swatch--oled" aria-hidden="true"></i><span>OLED Pitch Black</span></button>
+            <button type="button" class="theme-pill" data-theme-preview="navy" aria-pressed="false"><i class="swatch swatch--navy" aria-hidden="true"></i><span>Midnight Navy</span></button>
+            <button type="button" class="theme-pill" data-theme-preview="nord" aria-pressed="false"><i class="swatch swatch--nord" aria-hidden="true"></i><span>Nord Arctic</span></button>
+            <button type="button" class="theme-pill" data-theme-preview="rose" aria-pressed="false"><i class="swatch swatch--rose" aria-hidden="true"></i><span>Ros&eacute; Pine</span></button>
+            <button type="button" class="theme-pill" data-theme-preview="flat" aria-pressed="false"><i class="swatch swatch--flat" aria-hidden="true"></i><span>Flat Minimal</span></button>
+          </div>
+        </div>
+
         <div class="bento-grid">
           <article class="bento-card">
             <h3 data-i18n="feat1_t">Discover Charts, Radio &amp; Go+ Audio</h3>
@@ -286,7 +325,7 @@
       </div>
     </section>
 
-    <section class="section reveal" id="architecture" aria-labelledby="arch-title">
+    <section class="section deferred-section reveal" id="architecture" aria-labelledby="arch-title">
       <div class="container">
         <div class="section-head">
           <p class="eyebrow" data-i18n="arch_eyebrow">Under the Hood</p>
@@ -327,7 +366,7 @@
       </div>
     </section>
 
-    <section class="section reveal" id="download" aria-labelledby="dl-title">
+    <section class="section deferred-section reveal" id="download" aria-labelledby="dl-title">
       <div class="container">
         <div class="dl-card">
           <img class="dl-icon" src="/assets/icon-192.png" alt="" width="76" height="76" loading="lazy" decoding="async">
@@ -335,29 +374,12 @@
           <p class="dl-sub" data-i18n="dl_sub">Portable Windows x64 MSVC (.exe), Linux x86_64 AppImage (GLIBC 2.30+ &middot; PipeWire/ALSA safe) &amp; macOS 11+ Universal (.dmg / .zip) &middot; Includes Discord Rich Presence &middot; No installer required</p>
 
           <div class="hero-actions">
-            <a class="btn btn-lg btn-primary" href="https://github.com/motly-suana/MotlySCL/releases/latest" rel="noopener noreferrer" target="_blank" data-i18n="dl_btn">
-              Download Latest Release
-            </a>
-            <a class="btn btn-lg btn-ghost" href="https://www.virustotal.com/gui/file/071b33c11633191af94687339f282f8dd8da033e9b394e6d15b08b50cc988ed3" rel="noopener noreferrer" target="_blank" data-i18n="dl_vt_win">
-              VirusTotal v1.8.0 (Windows .exe)
-            </a>
-            <a class="btn btn-lg btn-ghost" href="https://www.virustotal.com/gui/file/7226685a73de5926992d95ea9b508f83decbd6993c968de0c79c0678d88f4944?nocache=1" rel="noopener noreferrer" target="_blank" data-i18n="dl_vt_linux">
-              VirusTotal v1.8.0 (Linux AppImage)
-            </a>
-            <a class="btn btn-lg btn-ghost" href="https://www.virustotal.com/gui/file/566ad6e38dd6b3ab62c7ee7922b6c08017be6fe632812b95b44b9159069645f4?nocache=1" rel="noopener noreferrer" target="_blank" data-i18n="dl_vt_macos">
-              VirusTotal v1.8.0 (macOS .dmg)
+            <a class="btn btn-lg btn-primary" href="https://github.com/motly-suana/MotlySCL/releases/latest" rel="noopener noreferrer" target="_blank">
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 3v11.17l4.59-4.58L18 11l-6 6-6-6 1.41-1.41L11 14.17V3zM5 19h14v2H5z"/></svg>
+              <span data-i18n="dl_btn">Download Latest Release</span>
             </a>
             <a class="btn btn-lg btn-ghost" href="https://github.com/motly-suana/MotlySCL/releases" rel="noopener noreferrer" target="_blank" data-i18n="dl_all">
               View All Releases &amp; SHA256
-            </a>
-            <a class="btn btn-lg btn-ghost" href="https://github.com/motly-suana/MotlySCL/blob/main/SECURITY.md" rel="noopener noreferrer" target="_blank" data-i18n="dl_sec">
-              Security Policy
-            </a>
-            <a class="btn btn-lg btn-ghost" href="/privacy" data-i18n="nav_privacy">
-              Privacy Policy
-            </a>
-            <a class="btn btn-lg btn-ghost" href="/terms" data-i18n="nav_terms">
-              Terms of Use
             </a>
           </div>
 
@@ -497,26 +519,61 @@
               </div>
             </div>
           </details>
+
+          <div class="dl-meta-links" aria-label="Security scans and policies">
+            <a class="meta-pill meta-pill--ok" href="https://www.virustotal.com/gui/file/071b33c11633191af94687339f282f8dd8da033e9b394e6d15b08b50cc988ed3" rel="noopener noreferrer" target="_blank">
+              <span class="meta-dot" aria-hidden="true"></span>
+              <span data-i18n="dl_vt_win">VirusTotal v1.8.0 (Windows .exe)</span>
+            </a>
+            <a class="meta-pill meta-pill--ok" href="https://www.virustotal.com/gui/file/7226685a73de5926992d95ea9b508f83decbd6993c968de0c79c0678d88f4944?nocache=1" rel="noopener noreferrer" target="_blank">
+              <span class="meta-dot" aria-hidden="true"></span>
+              <span data-i18n="dl_vt_linux">VirusTotal v1.8.0 (Linux AppImage)</span>
+            </a>
+            <a class="meta-pill meta-pill--ok" href="https://www.virustotal.com/gui/file/566ad6e38dd6b3ab62c7ee7922b6c08017be6fe632812b95b44b9159069645f4?nocache=1" rel="noopener noreferrer" target="_blank">
+              <span class="meta-dot" aria-hidden="true"></span>
+              <span data-i18n="dl_vt_macos">VirusTotal v1.8.0 (macOS .dmg)</span>
+            </a>
+            <a class="meta-pill" href="https://github.com/motly-suana/MotlySCL/blob/main/SECURITY.md" rel="noopener noreferrer" target="_blank" data-i18n="dl_sec">Security Policy</a>
+            <a class="meta-pill" href="/privacy" data-i18n="nav_privacy">Privacy Policy</a>
+            <a class="meta-pill" href="/terms" data-i18n="nav_terms">Terms of Use</a>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="section reveal" id="contributors" aria-labelledby="contrib-title">
+    <section class="section deferred-section reveal" id="contributors" aria-labelledby="contrib-title">
       <div class="container">
         <div class="section-head">
-          <p class="eyebrow" data-i18n="contrib_eyebrow">Open Source Team</p>
-          <h2 id="contrib-title" data-i18n="contrib_title">Contributors</h2>
+          <p class="eyebrow" data-i18n="contrib_eyebrow">Open Source Community</p>
+          <h2 id="contrib-title" data-i18n="contrib_title">Star History &amp; Contributors</h2>
           <p class="section-lede" data-i18n="contrib_lede">
-            Built in the open under GPL-3.0. Every merged pull request keeps full author commit attribution and is credited here alongside our GitHub Contributors graph.
+            Built in the open under GPL-3.0. Every merged pull request keeps full author commit attribution and is credited here alongside our GitHub Star History and Contributors graph.
           </p>
         </div>
+
+        <article class="star-history-card" aria-labelledby="star-history-heading">
+          <header class="star-history-head">
+            <div>
+              <h3 id="star-history-heading" data-i18n="star_title">GitHub Star History</h3>
+              <p class="star-history-sub" data-i18n="star_sub">Live growth chart for motly-suana/MotlySCL — cached server-side with zero third-party browser tracking.</p>
+            </div>
+            <div class="star-metrics">
+              <span class="badge-chip badge-star"><span aria-hidden="true">&#9733;</span> <strong data-gh-stars>89</strong> <span data-i18n="star_label">Stars</span></span>
+              <span class="badge-chip"><strong data-gh-forks>13</strong> <span data-i18n="fork_label">Forks</span></span>
+              <a class="btn btn-sm btn-ghost" href="https://github.com/motly-suana/MotlySCL" rel="noopener noreferrer" target="_blank" data-i18n="star_cta">Star on GitHub &rarr;</a>
+            </div>
+          </header>
+          <a class="star-chart-frame" href="https://www.star-history.com/#motly-suana/MotlySCL&amp;Date" rel="noopener noreferrer" target="_blank" aria-label="Open interactive Star History chart for motly-suana/MotlySCL">
+            <img src="/assets/star-history.svg" width="800" height="533" loading="lazy" decoding="async" alt="GitHub Star History chart for motly-suana/MotlySCL">
+          </a>
+        </article>
 
         <div class="contributors-grid">
           <article class="contributor-card">
             <header class="contrib-head">
               <div class="contrib-id">
-                <div class="contrib-avatar" aria-hidden="true">
-                  <img src="/assets/icon-192.png" alt="" width="42" height="42" loading="lazy">
+                <div class="contrib-avatar">
+                  <img src="/assets/avatars/motly-suana.png" alt="Motlysuana GitHub avatar" width="44" height="44" loading="lazy" decoding="async">
                 </div>
                 <div>
                   <h3 class="contrib-name">Motlysuana</h3>
@@ -536,7 +593,9 @@
           <article class="contributor-card">
             <header class="contrib-head">
               <div class="contrib-id">
-                <div class="contrib-avatar" aria-hidden="true">BM</div>
+                <div class="contrib-avatar">
+                  <img src="/assets/avatars/bnhminh1010.jpg" alt="minh.sys GitHub avatar" width="44" height="44" loading="lazy" decoding="async">
+                </div>
                 <div>
                   <h3 class="contrib-name">minh.sys</h3>
                   <span class="contrib-handle">@bnhminh1010</span>
@@ -556,7 +615,9 @@
           <article class="contributor-card">
             <header class="contrib-head">
               <div class="contrib-id">
-                <div class="contrib-avatar" aria-hidden="true">BH</div>
+                <div class="contrib-avatar">
+                  <img src="/assets/avatars/dusk2608-cyber.png" alt="Bui Huy Hoang GitHub avatar" width="44" height="44" loading="lazy" decoding="async">
+                </div>
                 <div>
                   <h3 class="contrib-name">Bui Huy Hoang</h3>
                   <span class="contrib-handle">@dusk2608-cyber</span>
@@ -576,7 +637,9 @@
           <article class="contributor-card">
             <header class="contrib-head">
               <div class="contrib-id">
-                <div class="contrib-avatar" aria-hidden="true">JV</div>
+                <div class="contrib-avatar">
+                  <img src="/assets/avatars/jvneczko.png" alt="JVNECZKO GitHub avatar" width="44" height="44" loading="lazy" decoding="async">
+                </div>
                 <div>
                   <h3 class="contrib-name">JVNECZKO</h3>
                   <span class="contrib-handle">@JVNECZKO</span>
@@ -597,7 +660,9 @@
           <article class="contributor-card">
             <header class="contrib-head">
               <div class="contrib-id">
-                <div class="contrib-avatar" aria-hidden="true">R8</div>
+                <div class="contrib-avatar">
+                  <img src="/assets/avatars/ra1n08.jpg" alt="ra1n08 GitHub avatar" width="44" height="44" loading="lazy" decoding="async">
+                </div>
                 <div>
                   <h3 class="contrib-name">ra1n08</h3>
                   <span class="contrib-handle">@ra1n08</span>
@@ -617,7 +682,7 @@
       </div>
     </section>
 
-    <section class="section reveal" id="faq" aria-labelledby="faq-title">
+    <section class="section deferred-section reveal" id="faq" aria-labelledby="faq-title">
       <div class="container">
         <div class="section-head">
           <p class="eyebrow">FAQ</p>
