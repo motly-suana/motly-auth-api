@@ -361,57 +361,142 @@
             </a>
           </div>
 
-          <div class="cli-section">
-            <div class="cli-heading">
-              <span id="cli-caption" data-i18n="cli_cap">Install via CLI (Official GitHub Release &middot; Auto SHA-256 Verified)</span>
-              <span class="badge-chip" data-i18n="cli_badge">Zero rebuild &middot; Direct binary</span>
+          <div class="cli-installer tabs-shell" id="cli-installer" data-until-found>
+            <div class="cli-top">
+              <div class="os-tabs" role="tablist" aria-label="Choose operating system">
+                <button type="button" role="tab" class="os-tab" id="cli-tab-win" aria-selected="true" tabindex="0" data-tab="cli-panel-win">
+                  <img class="os-tab-icon" src="/assets/os-windows.svg" width="15" height="15" alt="">
+                  <span class="os-tab-label">Windows</span>
+                </button>
+                <button type="button" role="tab" class="os-tab" id="cli-tab-mac" aria-selected="false" tabindex="-1" data-tab="cli-panel-mac">
+                  <img class="os-tab-icon" src="/assets/os-macos.svg" width="15" height="15" alt="">
+                  <span class="os-tab-label">macOS</span>
+                </button>
+                <button type="button" role="tab" class="os-tab" id="cli-tab-linux" aria-selected="false" tabindex="-1" data-tab="cli-panel-linux">
+                  <img class="os-tab-icon" src="/assets/os-linux.svg" width="16" height="16" alt="">
+                  <span class="os-tab-label">Linux</span>
+                </button>
+              </div>
+              <span class="term-shell-badge" id="term-shell-label">PowerShell &middot; SHA-256</span>
             </div>
 
-            <div class="cli-grid">
-              <article class="cli-card cli-card--win">
-                <div class="cli-head">
-                  <span class="cli-os"><span class="os-dot os-dot--win" aria-hidden="true"></span>Windows &middot; PowerShell</span>
-                  <button type="button" class="copy-btn" data-copy="irm https://motlysuana.org/install.ps1 | iex" aria-label="Copy Windows PowerShell install command" data-i18n="copy_btn">Copy</button>
+            <div class="cli-panels">
+              <div class="term-panel" role="tabpanel" id="cli-panel-win" aria-labelledby="cli-tab-win">
+                <div class="term-panel-inner">
+                  <div class="cli-bar-row">
+                    <div class="terminal-box">
+                      <span class="term-prompt term-prompt--win" aria-hidden="true">PS&gt;</span>
+                      <pre tabindex="0" aria-label="Windows PowerShell install command"><code id="cli-cmd-win">irm https://motlysuana.org/install.ps1 | iex</code></pre>
+                    </div>
+                    <span class="copy-wrap">
+                      <button type="button" class="copy-btn side-copy-btn" command="--copy" commandfor="cli-cmd-win">
+                        <svg class="icon-copy" viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 0 1 0 1.5h-1.5a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-1.5a.75.75 0 0 1 1.5 0v1.5A1.75 1.75 0 0 1 9.25 16h-7.5A1.75 1.75 0 0 1 0 14.25Z"/><path fill="currentColor" d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0 1 14.25 11h-7.5A1.75 1.75 0 0 1 5 9.25Zm1.75-.25a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-7.5a.25.25 0 0 0-.25-.25Z"/></svg>
+                        <svg class="icon-check" viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M2.5 8.5 6.2 12.2 13.5 4.5"/></svg>
+                        <span class="copy-label" data-i18n="copy_btn">Copy</span>
+                      </button>
+                      <span class="copy-tip" role="status"></span>
+                    </span>
+                  </div>
+                  <p class="term-note" data-i18n="cli_win_note">Installs verified motly-scl.exe &rarr; %LOCALAPPDATA%\Programs\MotlySCL</p>
                 </div>
-                <pre tabindex="0" aria-label="Windows PowerShell install command"><code>irm https://motlysuana.org/install.ps1 | iex</code></pre>
-                <p class="cli-foot" data-i18n="cli_win_note">Installs verified motly-scl.exe to %LOCALAPPDATA%\Programs\MotlySCL</p>
-              </article>
+              </div>
 
-              <article class="cli-card cli-card--unix">
-                <div class="cli-head">
-                  <span class="cli-os"><span class="os-dot os-dot--unix" aria-hidden="true"></span>Linux &amp; macOS &middot; Terminal</span>
-                  <button type="button" class="copy-btn" data-copy="curl -fsSL https://motlysuana.org/install.sh | sh" aria-label="Copy Linux and macOS Terminal install command" data-i18n="copy_btn">Copy</button>
+              <div class="term-panel" role="tabpanel" id="cli-panel-mac" aria-labelledby="cli-tab-mac" hidden="until-found">
+                <div class="term-panel-inner">
+                  <div class="cli-bar-row">
+                    <div class="terminal-box">
+                      <span class="term-prompt term-prompt--unix" aria-hidden="true">$</span>
+                      <pre tabindex="0" aria-label="macOS Terminal install command"><code id="cli-cmd-mac">curl -fsSL https://motlysuana.org/install.sh | sh</code></pre>
+                    </div>
+                    <span class="copy-wrap">
+                      <button type="button" class="copy-btn side-copy-btn" command="--copy" commandfor="cli-cmd-mac">
+                        <svg class="icon-copy" viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 0 1 0 1.5h-1.5a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-1.5a.75.75 0 0 1 1.5 0v1.5A1.75 1.75 0 0 1 9.25 16h-7.5A1.75 1.75 0 0 1 0 14.25Z"/><path fill="currentColor" d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0 1 14.25 11h-7.5A1.75 1.75 0 0 1 5 9.25Zm1.75-.25a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-7.5a.25.25 0 0 0-.25-.25Z"/></svg>
+                        <svg class="icon-check" viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M2.5 8.5 6.2 12.2 13.5 4.5"/></svg>
+                        <span class="copy-label" data-i18n="copy_btn">Copy</span>
+                      </button>
+                      <span class="copy-tip" role="status"></span>
+                    </span>
+                  </div>
+                  <p class="term-note" data-i18n="cli_mac_note">Installs verified Universal app &rarr; /Applications/MotlySCL.app</p>
                 </div>
-                <pre tabindex="0" aria-label="Linux and macOS Terminal install command"><code>curl -fsSL https://motlysuana.org/install.sh | sh</code></pre>
-                <p class="cli-foot" data-i18n="cli_unix_note">Installs ~/.local/bin/motly-scl (Linux) or /Applications/MotlySCL.app (macOS)</p>
-              </article>
-            </div>
-          </div>
+              </div>
 
-          <div class="code-box tabs-shell">
-            <div class="code-head">
-              <span id="build-caption" data-i18n="build_cap">Build natively from source</span>
-              <div class="build-tablist" role="tablist" aria-labelledby="build-caption">
-                <button type="button" role="tab" class="build-tab" id="btab-native" aria-selected="true" tabindex="0" data-tab="bpanel-native">Windows / Linux</button>
-                <button type="button" role="tab" class="build-tab" id="btab-macos" aria-selected="false" tabindex="-1" data-tab="bpanel-macos">macOS Universal</button>
-                <button type="button" role="tab" class="build-tab" id="btab-cross" aria-selected="false" tabindex="-1" data-tab="bpanel-cross">Cross-Win64</button>
+              <div class="term-panel" role="tabpanel" id="cli-panel-linux" aria-labelledby="cli-tab-linux" hidden="until-found">
+                <div class="term-panel-inner">
+                  <div class="cli-bar-row">
+                    <div class="terminal-box">
+                      <span class="term-prompt term-prompt--unix" aria-hidden="true">$</span>
+                      <pre tabindex="0" aria-label="Linux Terminal install command"><code id="cli-cmd-linux">curl -fsSL https://motlysuana.org/install.sh | sh</code></pre>
+                    </div>
+                    <span class="copy-wrap">
+                      <button type="button" class="copy-btn side-copy-btn" command="--copy" commandfor="cli-cmd-linux">
+                        <svg class="icon-copy" viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 0 1 0 1.5h-1.5a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-1.5a.75.75 0 0 1 1.5 0v1.5A1.75 1.75 0 0 1 9.25 16h-7.5A1.75 1.75 0 0 1 0 14.25Z"/><path fill="currentColor" d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0 1 14.25 11h-7.5A1.75 1.75 0 0 1 5 9.25Zm1.75-.25a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-7.5a.25.25 0 0 0-.25-.25Z"/></svg>
+                        <svg class="icon-check" viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M2.5 8.5 6.2 12.2 13.5 4.5"/></svg>
+                        <span class="copy-label" data-i18n="copy_btn">Copy</span>
+                      </button>
+                      <span class="copy-tip" role="status"></span>
+                    </span>
+                  </div>
+                  <p class="term-note" data-i18n="cli_linux_note">Installs verified AppImage &rarr; ~/.local/bin/motly-scl</p>
+                </div>
               </div>
             </div>
-
-            <div class="build-panel" role="tabpanel" id="bpanel-native" aria-labelledby="btab-native" tabindex="0">
-              <pre><code>cargo build --release --locked</code></pre>
-              <button type="button" class="copy-btn copy-btn--inline" data-copy="cargo build --release --locked" aria-label="Copy native Rust build command" data-i18n="copy_btn">Copy</button>
-            </div>
-            <div class="build-panel" role="tabpanel" id="bpanel-macos" aria-labelledby="btab-macos" hidden>
-              <pre><code>./scripts/build-macos.sh --universal --dmg</code></pre>
-              <button type="button" class="copy-btn copy-btn--inline" data-copy="./scripts/build-macos.sh --universal --dmg" aria-label="Copy macOS universal build command" data-i18n="copy_btn">Copy</button>
-            </div>
-            <div class="build-panel" role="tabpanel" id="bpanel-cross" aria-labelledby="btab-cross" hidden>
-              <pre><code>cargo build --release --locked --target x86_64-pc-windows-gnu</code></pre>
-              <button type="button" class="copy-btn copy-btn--inline" data-copy="cargo build --release --locked --target x86_64-pc-windows-gnu" aria-label="Copy Windows cross-compile command" data-i18n="copy_btn">Copy</button>
-            </div>
-            <span class="visually-hidden" id="copy-feedback" aria-live="polite"></span>
           </div>
+
+          <details class="build-collapse">
+            <summary data-i18n="build_cap">Build natively from source (Cargo / macOS Universal script)</summary>
+            <div class="code-box tabs-shell" data-until-found>
+              <div class="code-head">
+                <div class="build-tablist" role="tablist" aria-label="Source build target">
+                  <button type="button" role="tab" class="build-tab" id="btab-native" aria-selected="true" tabindex="0" data-tab="bpanel-native">Windows / Linux</button>
+                  <button type="button" role="tab" class="build-tab" id="btab-macos" aria-selected="false" tabindex="-1" data-tab="bpanel-macos">macOS Universal</button>
+                  <button type="button" role="tab" class="build-tab" id="btab-cross" aria-selected="false" tabindex="-1" data-tab="bpanel-cross">Cross-Win64</button>
+                </div>
+              </div>
+
+              <div class="build-panels">
+                <div class="build-panel" role="tabpanel" id="bpanel-native" aria-labelledby="btab-native">
+                  <div class="build-panel-inner">
+                    <pre tabindex="0"><code id="build-cmd-native">cargo build --release --locked</code></pre>
+                    <span class="copy-wrap">
+                      <button type="button" class="copy-btn" command="--copy" commandfor="build-cmd-native">
+                        <svg class="icon-copy" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 0 1 0 1.5h-1.5a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-1.5a.75.75 0 0 1 1.5 0v1.5A1.75 1.75 0 0 1 9.25 16h-7.5A1.75 1.75 0 0 1 0 14.25Z"/><path fill="currentColor" d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0 1 14.25 11h-7.5A1.75 1.75 0 0 1 5 9.25Zm1.75-.25a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-7.5a.25.25 0 0 0-.25-.25Z"/></svg>
+                        <svg class="icon-check" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M2.5 8.5 6.2 12.2 13.5 4.5"/></svg>
+                        <span class="copy-label" data-i18n="copy_btn">Copy</span>
+                      </button>
+                      <span class="copy-tip" role="status"></span>
+                    </span>
+                  </div>
+                </div>
+                <div class="build-panel" role="tabpanel" id="bpanel-macos" aria-labelledby="btab-macos" hidden="until-found">
+                  <div class="build-panel-inner">
+                    <pre tabindex="0"><code id="build-cmd-macos">./scripts/build-macos.sh --universal --dmg</code></pre>
+                    <span class="copy-wrap">
+                      <button type="button" class="copy-btn" command="--copy" commandfor="build-cmd-macos">
+                        <svg class="icon-copy" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 0 1 0 1.5h-1.5a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-1.5a.75.75 0 0 1 1.5 0v1.5A1.75 1.75 0 0 1 9.25 16h-7.5A1.75 1.75 0 0 1 0 14.25Z"/><path fill="currentColor" d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0 1 14.25 11h-7.5A1.75 1.75 0 0 1 5 9.25Zm1.75-.25a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-7.5a.25.25 0 0 0-.25-.25Z"/></svg>
+                        <svg class="icon-check" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M2.5 8.5 6.2 12.2 13.5 4.5"/></svg>
+                        <span class="copy-label" data-i18n="copy_btn">Copy</span>
+                      </button>
+                      <span class="copy-tip" role="status"></span>
+                    </span>
+                  </div>
+                </div>
+                <div class="build-panel" role="tabpanel" id="bpanel-cross" aria-labelledby="btab-cross" hidden="until-found">
+                  <div class="build-panel-inner">
+                    <pre tabindex="0"><code id="build-cmd-cross">cargo build --release --locked --target x86_64-pc-windows-gnu</code></pre>
+                    <span class="copy-wrap">
+                      <button type="button" class="copy-btn" command="--copy" commandfor="build-cmd-cross">
+                        <svg class="icon-copy" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 0 1 0 1.5h-1.5a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-1.5a.75.75 0 0 1 1.5 0v1.5A1.75 1.75 0 0 1 9.25 16h-7.5A1.75 1.75 0 0 1 0 14.25Z"/><path fill="currentColor" d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0 1 14.25 11h-7.5A1.75 1.75 0 0 1 5 9.25Zm1.75-.25a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-7.5a.25.25 0 0 0-.25-.25Z"/></svg>
+                        <svg class="icon-check" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M2.5 8.5 6.2 12.2 13.5 4.5"/></svg>
+                        <span class="copy-label" data-i18n="copy_btn">Copy</span>
+                      </button>
+                      <span class="copy-tip" role="status"></span>
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </details>
         </div>
       </div>
     </section>

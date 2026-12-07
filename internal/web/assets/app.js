@@ -115,12 +115,14 @@
       privacy_h1: "Privacy Policy",
       terms_h1: "Terms of Use & Service",
       legal_updated: "Last Updated: December 6, 2026 \u00b7 Applies to MotlySCL & motlysuana.org (motly-auth-api)",
-      cli_cap: "Install via CLI (Official GitHub Release · Auto SHA-256 Verified)",
-      cli_badge: "1-Line Setup · SHA-256 Checked",
-      cli_win_note: "Installs verified motly-scl.exe to %LOCALAPPDATA%\\Programs\\MotlySCL",
-      cli_unix_note: "Installs ~/.local/bin/motly-scl (Linux) or /Applications/MotlySCL.app (macOS)",
-      build_cap: "Build natively from source",
+      cli_cap: "CLI Install · SHA-256 Verified",
+      cli_win_note: "Installs verified motly-scl.exe → %LOCALAPPDATA%\\Programs\\MotlySCL",
+      cli_mac_note: "Installs verified Universal app → /Applications/MotlySCL.app",
+      cli_linux_note: "Installs verified AppImage → ~/.local/bin/motly-scl",
+      build_cap: "Build natively from source (Cargo / macOS Universal script)",
       copy_btn: "Copy",
+      copied_short: "Copied",
+      copy_failed: "Copy failed",
       copied: "Copied command to clipboard.",
       contrib_eyebrow: "Open Source Team",
       contrib_title: "Contributors",
@@ -281,12 +283,14 @@
       privacy_h1: "Ch\u00ednh s\u00e1ch Quy\u1ec1n ri\u00eang t\u01b0",
       terms_h1: "\u0110i\u1ec1u kho\u1ea3n S\u1eed d\u1ee5ng & D\u1ecbch v\u1ee5",
       legal_updated: "C\u1eadp nh\u1eadt: 06/12/2026 \u00b7 \u00c1p d\u1ee5ng cho MotlySCL & motlysuana.org (motly-auth-api)",
-      cli_cap: "C\u00e0i nhanh qua CLI (T\u1ea3i t\u1eeb GitHub Release ch\u00ednh th\u1ee9c \u00b7 T\u1ef1 \u0111\u1ed1i chi\u1ebfu SHA-256)",
-      cli_badge: "1 D\u00f2ng l\u1ec7nh \u00b7 Ki\u1ec3m tra SHA-256",
-      cli_win_note: "C\u00e0i motly-scl.exe \u0111\u00e3 x\u00e1c minh v\u00e0o %LOCALAPPDATA%\\Programs\\MotlySCL",
-      cli_unix_note: "C\u00e0i ~/.local/bin/motly-scl (Linux) ho\u1eb7c /Applications/MotlySCL.app (macOS)",
-      build_cap: "T\u1ef1 bi\u00ean d\u1ecbch t\u1eeb m\u00e3 ngu\u1ed3n",
+      cli_cap: "C\u00e0i qua CLI \u00b7 T\u1ef1 ki\u1ec3m tra SHA-256",
+      cli_win_note: "C\u00e0i motly-scl.exe \u0111\u00e3 x\u00e1c minh \u2192 %LOCALAPPDATA%\\Programs\\MotlySCL",
+      cli_mac_note: "C\u00e0i \u1ee9ng d\u1ee5ng Universal \u2192 /Applications/MotlySCL.app",
+      cli_linux_note: "C\u00e0i AppImage \u0111\u00e3 x\u00e1c minh \u2192 ~/.local/bin/motly-scl",
+      build_cap: "T\u1ef1 bi\u00ean d\u1ecbch t\u1eeb m\u00e3 ngu\u1ed3n (Cargo / script macOS Universal)",
       copy_btn: "Sao ch\u00e9p",
+      copied_short: "\u0110\u00e3 ch\u00e9p",
+      copy_failed: "L\u1ed7i sao ch\u00e9p",
       copied: "\u0110\u00e3 sao ch\u00e9p l\u1ec7nh.",
       contrib_eyebrow: "\u0110\u1ed9i ng\u0169 M\u00e3 ngu\u1ed3n m\u1edf",
       contrib_title: "\u0110\u00f3ng g\u00f3p (Contributors)",
@@ -387,9 +391,18 @@
   }
 
   // Accessible roving-tabindex tabs matching modern-web-guidance/tabs
+  const shellLabels = {
+    "cli-tab-win": "PowerShell \u00b7 SHA-256",
+    "cli-tab-mac": "Zsh / Sh \u00b7 SHA-256",
+    "cli-tab-linux": "POSIX Sh \u00b7 SHA-256"
+  };
+  const shellLabelEl = document.getElementById("term-shell-label");
+
   document.querySelectorAll(".tabs-shell").forEach((shell) => {
     const tabs = Array.from(shell.querySelectorAll('[role="tab"]'));
-    function activateTab(nextTab, focusTab) {
+    const useUntilFound = shell.hasAttribute("data-until-found");
+
+    function activateTab(nextTab, focusTab, scrollTab = true) {
       for (const tab of tabs) {
         const selected = tab === nextTab;
         tab.setAttribute("aria-selected", String(selected));
@@ -397,17 +410,34 @@
         const panelId = tab.getAttribute("data-tab");
         const panel = panelId ? document.getElementById(panelId) : null;
         if (panel) {
-          panel.hidden = !selected;
-          if (selected && !panel.querySelector("a, button")) {
+          if (useUntilFound) {
+            if (selected) {
+              panel.removeAttribute("hidden");
+            } else {
+              panel.setAttribute("hidden", "until-found");
+            }
+          } else {
+            panel.hidden = !selected;
+          }
+          if (selected && !panel.querySelector("a, button, pre[tabindex]")) {
             panel.tabIndex = 0;
           } else {
             panel.removeAttribute("tabindex");
           }
         }
       }
+      if (shellLabelEl && shellLabels[nextTab.id]) {
+        shellLabelEl.textContent = shellLabels[nextTab.id];
+      }
       if (focusTab) {
         nextTab.focus();
-        nextTab.scrollIntoView({ block: "nearest", inline: "nearest" });
+      }
+      if (scrollTab) {
+        try {
+          nextTab.scrollIntoView({ block: "nearest", inline: "nearest", container: "nearest" });
+        } catch {
+          nextTab.scrollIntoView({ block: "nearest", inline: "nearest" });
+        }
       }
     }
 
@@ -424,7 +454,22 @@
           activateTab(next, true);
         }
       });
+
+      if (useUntilFound) {
+        const panelId = tab.getAttribute("data-tab");
+        const panel = panelId ? document.getElementById(panelId) : null;
+        if (panel) {
+          panel.addEventListener("beforematch", () => activateTab(tab, false));
+        }
+      }
     });
+
+    if (shell.id === "cli-installer") {
+      const ua = ((navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || navigator.userAgent || "").toLowerCase();
+      const targetId = ua.includes("mac") ? "cli-tab-mac" : ua.includes("linux") ? "cli-tab-linux" : "cli-tab-win";
+      const targetTab = document.getElementById(targetId);
+      if (targetTab) activateTab(targetTab, false, false);
+    }
   });
 
   // Bilingual switcher
@@ -446,24 +491,90 @@
     applyLang("vi", false);
   }
 
-  // Copy commands
-  const feedback = document.getElementById("copy-feedback");
-  document.querySelectorAll(".copy-btn").forEach((btn) => {
-    btn.addEventListener("click", async () => {
-      const text = btn.getAttribute("data-copy") || "";
+  // Copy commands via Invoker Commands + progressive fallback (modern-web-guidance/copy-button)
+  const copyTimers = new WeakMap();
+  let lastCopyMessage = "";
+
+  function legacyCopy(text) {
+    const previousFocus = document.activeElement;
+    const field = Object.assign(document.createElement("textarea"), { value: text });
+    field.setAttribute("readonly", "");
+    field.style.cssText = "position:fixed;inset-block-start:0;opacity:0";
+    document.body.append(field);
+    field.select();
+    try {
+      return document.execCommand("copy");
+    } finally {
+      field.remove();
+      if (previousFocus && typeof previousFocus.focus === "function") {
+        previousFocus.focus({ preventScroll: true });
+      }
+    }
+  }
+
+  function reportCopy(button, ok) {
+    const tip = button.nextElementSibling;
+    clearTimeout(copyTimers.get(button));
+    button.removeAttribute("data-copied");
+    button.removeAttribute("data-failed");
+    const t = dict[curLang];
+    let message = ok ? (t.copied_short || "Copied") : (t.copy_failed || "Copy failed");
+    if (message === lastCopyMessage) message += "\u00A0";
+    lastCopyMessage = message;
+    if (tip) tip.textContent = "";
+    void button.offsetWidth;
+    button.setAttribute(ok ? "data-copied" : "data-failed", "");
+    requestAnimationFrame(() => {
+      if (tip) tip.textContent = message;
+    });
+    copyTimers.set(
+      button,
+      setTimeout(() => {
+        button.removeAttribute("data-copied");
+        button.removeAttribute("data-failed");
+        if (tip) tip.textContent = "";
+      }, 1800)
+    );
+  }
+
+  async function copyTarget(button, target) {
+    if (!button || !target) return;
+    const text = target.matches("input, textarea")
+      ? target.value
+      : (target.innerText || target.textContent || "").trim();
+    if (!text) return;
+    try {
       try {
         await navigator.clipboard.writeText(text);
-        if (feedback) feedback.textContent = dict[curLang].copied;
-        const orig = dict[curLang].copy_btn;
-        btn.textContent = "\u2713";
-        setTimeout(() => {
-          btn.textContent = dict[curLang].copy_btn || orig;
-        }, 1600);
       } catch {
-        if (feedback) feedback.textContent = "";
+        if (!legacyCopy(text)) throw new Error("Copy failed");
       }
+      reportCopy(button, true);
+    } catch {
+      reportCopy(button, false);
+    }
+  }
+
+  if ("CommandEvent" in window) {
+    document.addEventListener(
+      "command",
+      (event) => {
+        if (event.command && event.command.startsWith("--copy")) {
+          copyTarget(event.source, event.target);
+        }
+      },
+      true
+    );
+  } else {
+    document.addEventListener("click", (event) => {
+      if (event.defaultPrevented) return;
+      const button = event.target.closest('button[command^="--copy"]');
+      if (!button) return;
+      const id = button.getAttribute("commandfor");
+      const target = id ? document.getElementById(id) : null;
+      if (target) copyTarget(button, target);
     });
-  });
+  }
 
   // Same-origin /healthz live indicator
   fetch("/healthz", { cache: "no-store" })
