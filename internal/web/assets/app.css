@@ -847,9 +847,9 @@
   }
 
   .cli-installer {
-    inline-size: min(100%, 660px);
+    inline-size: min(100%, 620px);
     display: grid;
-    gap: 0.65rem;
+    gap: 0.7rem;
     margin-block-start: 0.65rem;
     margin-block-end: 0;
     text-align: start;
@@ -869,7 +869,7 @@
     flex-wrap: nowrap;
     overflow-x: auto;
     scrollbar-width: none;
-    gap: 0.25rem;
+    gap: 0.1rem;
     min-inline-size: 0;
   }
 
@@ -912,15 +912,14 @@
     flex: none;
     display: inline-flex;
     align-items: center;
-    gap: 0.48rem;
-    min-block-size: 38px;
-    padding-inline: 0.82rem;
-    padding-block: 0.45rem 0.58rem;
+    gap: 0.45rem;
+    min-block-size: 40px;
+    padding-inline: 0.9rem;
     border: 0;
-    border-radius: 8px 8px 0 0;
+    border-radius: 0;
     background: transparent;
-    color: var(--ink-muted);
-    font-size: 0.87rem;
+    color: var(--ink-dim);
+    font-size: 0.86rem;
     font-weight: 600;
     cursor: pointer;
     transition: color 0.18s ease, background-color 0.18s ease;
@@ -929,8 +928,8 @@
   .os-tab-icon {
     flex: none;
     display: block;
-    opacity: 0.72;
-    filter: saturate(0.8);
+    opacity: 0.55;
+    filter: grayscale(0.6);
     transition: opacity 0.18s ease, filter 0.18s ease;
   }
 
@@ -941,7 +940,6 @@
 
   .os-tab:hover {
     color: var(--ink);
-    background: rgba(255, 255, 255, 0.04);
   }
 
   .os-tab[aria-selected="true"] {
@@ -952,16 +950,14 @@
   .os-tab:hover .os-tab-icon,
   .os-tab[aria-selected="true"] .os-tab-icon {
     opacity: 1;
-    filter: saturate(1);
+    filter: none;
   }
 
   .term-shell-badge {
     flex: none;
     font-family: var(--mono);
-    font-size: 0.74rem;
-    font-weight: 600;
+    font-size: 0.72rem;
     color: var(--ink-dim);
-    padding-block-end: 0.15rem;
   }
 
   .cli-panels,
@@ -997,20 +993,20 @@
   .cli-bar-row {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
-    gap: 0.6rem;
+    gap: 0;
     align-items: stretch;
   }
 
   .terminal-box {
     display: flex;
     align-items: center;
-    gap: 0.68rem;
-    min-block-size: 48px;
+    gap: 0.7rem;
+    min-block-size: 46px;
     padding-inline: 1rem;
-    border-radius: 11px;
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    background: linear-gradient(180deg, #0f0c18 0%, #09070e 100%);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 10px 26px rgba(0, 0, 0, 0.34);
+    border-radius: 10px 0 0 10px;
+    border: 1px solid var(--border);
+    border-inline-end: 0;
+    background: #0c0a12;
     min-inline-size: 0;
   }
 
@@ -1023,7 +1019,7 @@
   }
 
   .term-prompt--win {
-    color: #38bdf8;
+    color: #7dd3fc;
   }
 
   .term-prompt--unix {
@@ -1086,18 +1082,18 @@
   }
 
   .side-copy-btn {
-    min-block-size: 48px;
-    min-inline-size: 48px;
-    padding-inline: 1.05rem;
-    border-radius: 11px;
-    border-color: rgba(255, 92, 26, 0.42);
-    background: linear-gradient(180deg, rgba(255, 92, 26, 0.22), rgba(255, 92, 26, 0.11));
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    min-block-size: 46px;
+    padding-inline: 1.1rem;
+    border-radius: 0 10px 10px 0;
+    border-color: var(--border);
+    background: var(--surface-strong);
+    color: var(--ink-muted);
   }
 
   .side-copy-btn:hover {
-    border-color: rgba(255, 118, 64, 0.72);
-    background: linear-gradient(180deg, rgba(255, 92, 26, 0.32), rgba(255, 92, 26, 0.18));
+    color: var(--ink);
+    border-color: var(--border-strong);
+    background: rgba(255, 92, 26, 0.14);
   }
 
   .copy-btn .icon-check {
