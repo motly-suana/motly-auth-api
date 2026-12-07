@@ -59,7 +59,7 @@ func newGitHubFeed() *githubFeed {
 		stats: githubStatsPayload{
 			Stars:   89,
 			Forks:   13,
-			Release: "v1.8.0",
+			Release: "v1.8.1",
 			Cached:  true,
 		},
 		starSVG: fb,
@@ -111,7 +111,7 @@ func (f *githubFeed) refreshStats(ctx context.Context) {
 		return
 	}
 	req.Header.Set("Accept", "application/vnd.github+json")
-	req.Header.Set("User-Agent", "MotlySCL-Web/1.8.0")
+	req.Header.Set("User-Agent", "MotlySCL-Web/1.8.1")
 
 	resp, err := f.client.Do(req)
 	if err != nil {
@@ -194,7 +194,7 @@ func (f *githubFeed) refreshStarSVG(ctx context.Context) {
 	if err != nil {
 		return
 	}
-	req.Header.Set("User-Agent", "MotlySCL-Web/1.8.0")
+	req.Header.Set("User-Agent", "MotlySCL-Web/1.8.1")
 
 	resp, err := f.client.Do(req)
 	if err != nil {

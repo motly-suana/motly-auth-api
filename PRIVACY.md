@@ -2,7 +2,7 @@
 
 [English](#english) · [Tiếng Việt](#tiếng-việt) · [Terms of Use](TERMS.md) · [MotlySCL Privacy Policy](https://github.com/motly-suana/MotlySCL/blob/main/PRIVACY.md) · [Security Policy](https://github.com/motly-suana/MotlySCL/blob/main/SECURITY.md) · [Web Page (`motlysuana.org/privacy`)](https://motlysuana.org/privacy)
 
-**Last Updated:** December 6, 2026  
+**Last Updated:** December 7, 2026  
 **Service / Repository:** `motly-auth-api` (`https://motlysuana.org`)  
 **Maintainer:** Motlysuana (GPL-3.0 Open Source)
 
@@ -16,7 +16,7 @@ This Privacy Policy describes how the public **Motly Auth API** gateway (`https:
 - **Zero analytics, ads, or tracking cookies:** Neither the REST API nor the landing site sets advertising/tracking cookies or third-party analytics beacons. The web portal uses browser `localStorage` (`motly_lang`) solely to remember your `EN` / `VI` display language preference when toggled.
 - **No sensitive data in server logs (`internal/httpapi/middleware.go`):** Server logs record **only** the HTTP method, URL path, response status code, and request duration (`ms`). **URL query strings (which carry OAuth `code` / `state`), `x-session-id` headers, and SoundCloud access/refresh tokens are NEVER written to logs.**
 - **Zero audio proxying:** `GET /tracks/{urn}/stream` resolves SoundCloud's signed CDN link and returns HTTP `302 Found`. Audio files never pass through `motlysuana.org`.
-- **No local plaintext credential storage (desktop client):** On Windows, `config.json` tokens are sealed with **Windows DPAPI** (`CryptProtectData`); on Linux, credentials use **Secret Service** (`org.motlysuana.MotlySCL`) with zero plaintext disk fallback; on macOS, credentials use **ChaCha20-Poly1305** (`ring`, `local:v1:`) keyed by `0o600` `secrets.key` in `~/Library/Application Support/org.motlysuana.MotlySCL/` (temporary key/plaintext buffers volatile-zeroized after use, avoiding repeated ad-hoc Keychain dialogs).
+- **No local plaintext credential storage (desktop client):** On Windows, `config.json` tokens are sealed with **Windows DPAPI** (`CryptProtectData`); on Linux, credentials use **Secret Service** (`org.motlysuana.MotlySCL`) with automatic **ChaCha20-Poly1305** (`local:v1:` + `0o600` `secrets.key`) fallback when no Secret Service daemon is available (zero plaintext disk fallback); on macOS, credentials use **ChaCha20-Poly1305** (`ring`, `local:v1:`) keyed by `0o600` `secrets.key` in `~/Library/Application Support/org.motlysuana.MotlySCL/` (temporary key/plaintext buffers volatile-zeroized after use, avoiding repeated ad-hoc Keychain dialogs).
 
 ## 2. Data Processed & Stored
 
@@ -50,7 +50,7 @@ Do not post vulnerabilities publicly. Report security or privacy concerns confid
 1. **Không quảng cáo, không analytics, không log nhạy cảm:**
    - Cổng OAuth `motlysuana.org` (`motly-auth-api`) không đặt cookie theo dõi. Nhật ký server chỉ lưu phương thức HTTP, đường dẫn, mã HTTP và thời gian phản hồi (`ms`); **tuyệt đối không ghi log query string (`code`/`state`), header `x-session-id` hay token SoundCloud**.
    - Phát nhạc qua `GET /tracks/{urn}/stream` chỉ trả **HTTP `302 Found`** trỏ thẳng về CDN SoundCloud; dữ liệu âm thanh không đi qua `motlysuana.org`.
-   - **Bảo vệ token trên desktop:** Windows mã hóa bằng **Windows DPAPI**; Linux lưu trong **Secret Service** (`org.motlysuana.MotlySCL`); macOS mã hóa **ChaCha20-Poly1305** (`local:v1:`) bằng file khóa `secrets.key` quyền `0o600` đặt cạnh `config.json` tại `~/Library/Application Support/org.motlysuana.MotlySCL/` (xóa đệm RAM bằng volatile write và bỏ qua Keychain để tránh pop-up lặp lại).
+   - **Bảo vệ token trên desktop:** Windows mã hóa bằng **Windows DPAPI**; Linux lưu trong **Secret Service** (`org.motlysuana.MotlySCL`) và tự động chuyển dự phòng sang **ChaCha20-Poly1305** (`local:v1:` + `secrets.key` `0o600`) khi chưa có Secret Service (không bao giờ lưu plaintext); macOS mã hóa **ChaCha20-Poly1305** (`local:v1:`) bằng file khóa `secrets.key` quyền `0o600` đặt cạnh `config.json` tại `~/Library/Application Support/org.motlysuana.MotlySCL/` (xóa đệm RAM bằng volatile write và bỏ qua Keychain để tránh pop-up lặp lại).
 2. **Dữ liệu lưu trữ & mã hóa:**
    - Lúc đăng nhập PKCE, mã tạm chỉ tồn tại tối đa `LOGIN_TTL_MINUTES` (mặc định 10 phút).
    - Phiên đăng nhập lưu `access_token` và `refresh_token` được **mã hóa AES-256-GCM** (trong `/data/sessions.enc` và tùy chọn Upstash Redis mã hóa qua HTTPS nếu operator cấu hình), gắn với `session_id` ngẫu nhiên (tối đa `SESSION_TTL_DAYS = 3650` ngày nếu không đăng xuất).

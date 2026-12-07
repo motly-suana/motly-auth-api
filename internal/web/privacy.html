@@ -10,8 +10,8 @@
   <meta name="theme-color" content="#0b090e">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/icon-32.png">
   <link rel="apple-touch-icon" href="/assets/icon-192.png">
-  <link rel="stylesheet" href="/assets/app.css?v=1.8.1">
-  <script src="/assets/app.js?v=1.8.1" defer></script>
+  <link rel="stylesheet" href="/assets/app.css?v=1.8.1-rel">
+  <script src="/assets/app.js?v=1.8.1-rel" defer></script>
 </head>
 <body data-page="privacy">
   <a class="skip-link" href="#legal-title" data-i18n="skip">Skip to content</a>
@@ -37,7 +37,7 @@
           <span aria-hidden="true">🌐</span>
           <span id="lang-label">VI</span>
         </button>
-        <a class="btn btn-sm btn-primary" href="/#download" data-i18n="nav_cta">Get v1.8.0</a>
+        <a class="btn btn-sm btn-primary" href="/#download" data-i18n="nav_cta">Get v1.8.1</a>
       </div>
     </div>
   </header>
@@ -47,7 +47,7 @@
       <div class="legal-head">
         <p class="eyebrow" data-i18n="legal_eyebrow">Transparency &amp; Compliance</p>
         <h1 id="legal-title" class="legal-h1" tabindex="-1" data-i18n="privacy_h1">Privacy Policy</h1>
-        <p class="legal-meta" data-i18n="legal_updated">Last Updated: December 6, 2026 &middot; Applies to MotlySCL &amp; motlysuana.org (motly-auth-api)</p>
+        <p class="legal-meta" data-i18n="legal_updated">Last Updated: December 7, 2026 &middot; Applies to MotlySCL &amp; motlysuana.org (motly-auth-api)</p>
       </div>
 
       <article class="legal-card" data-lang-view="en">
@@ -77,8 +77,8 @@
         <section class="legal-sec">
           <h2>3. Local Storage on Your Device</h2>
           <ul class="legal-list">
-            <li><strong>Credential Protection:</strong> Windows seals tokens in <code>config.json</code> with <strong>Windows DPAPI</strong> (<code>CryptProtectData</code>); Linux stores credentials in desktop <strong>Secret Service</strong> (GNOME Keyring / KWallet under <code>org.motlysuana.MotlySCL</code>) and keeps tokens in session RAM only rather than writing plaintext if Secret Service is unavailable; macOS seals tokens in <code>~/Library/Application Support/org.motlysuana.MotlySCL/config.json</code> using <strong>ChaCha20-Poly1305</strong> (<code>ring</code>, <code>local:v1:</code> format) with a <code>0o600</code> CSPRNG <code>secrets.key</code> (volatile-zeroized in memory; login Keychain is deliberately skipped so ad-hoc builds never loop authorization prompts).</li>
-            <li><strong>Playback &amp; App Files:</strong> Audio cache (default 250 MB LRU cap; 30-second CENC DRM previews never cached permanently), playback history (<code>recent_history.json</code>, capped at 50 tracks), and <code>crash.log</code> stay strictly local on your machine.</li>
+            <li><strong>Credential Protection:</strong> Windows seals tokens in <code>config.json</code> with <strong>Windows DPAPI</strong> (<code>CryptProtectData</code>); Linux stores credentials in desktop <strong>Secret Service</strong> (GNOME Keyring / KWallet under <code>org.motlysuana.MotlySCL</code>) and automatically falls back to <strong>ChaCha20-Poly1305</strong> (<code>local:v1:</code> with <code>0o600</code> <code>secrets.key</code>) when Secret Service is unavailable rather than dropping sessions or writing plaintext; macOS seals tokens in <code>~/Library/Application Support/org.motlysuana.MotlySCL/config.json</code> using <strong>ChaCha20-Poly1305</strong> (<code>ring</code>, <code>local:v1:</code> format) with a <code>0o600</code> CSPRNG <code>secrets.key</code> (volatile-zeroized in memory; login Keychain is deliberately skipped so ad-hoc builds never loop authorization prompts).</li>
+            <li><strong>Playback &amp; App Files:</strong> Audio cache (default 250 MB LRU cap; 30-second CENC DRM previews never cached permanently), playback history (<code>recent_history.json</code>, <code>0o600</code>, capped at 50 tracks — works in Guest and signed-in modes), signed-in library cache (<code>library_cache.json</code>, <code>0o600</code>, purged immediately on Sign Out), and <code>crash.log</code> stay strictly local on your machine.</li>
           </ul>
         </section>
 
@@ -119,8 +119,8 @@
         <section class="legal-sec">
           <h2>3. Lưu trữ cục bộ trên thiết bị</h2>
           <ul class="legal-list">
-            <li><strong>Bảo vệ thông tin đăng nhập:</strong> Windows mã hóa token trong <code>config.json</code> bằng <strong>Windows DPAPI</strong> (<code>CryptProtectData</code>); Linux lưu trong <strong>Secret Service</strong> (GNOME Keyring / KWallet tại <code>org.motlysuana.MotlySCL</code>) và chỉ giữ trong RAM phiên chạy nếu chưa có Secret Service chứ không ghi plaintext ra ổ đĩa; macOS mã hóa <strong>ChaCha20-Poly1305</strong> (<code>ring</code>, <code>local:v1:</code>) trong <code>~/Library/Application Support/org.motlysuana.MotlySCL/config.json</code> kèm file khóa <code>secrets.key</code> quyền <code>0o600</code> (tự xóa vùng nhớ nhạy cảm sau khi dùng và bỏ qua Keychain để tránh pop-up lặp lại trên bản ký ad-hoc).</li>
-            <li><strong>Cache &amp; Lịch sử cục bộ:</strong> Bộ nhớ đệm âm thanh (giới hạn LRU mặc định 250 MB; bản nghe thử DRM 30s không lưu vĩnh viễn), 50 bài gần đây (<code>recent_history.json</code>) và <code>crash.log</code> chỉ lưu tại máy bạn.</li>
+            <li><strong>Bảo vệ thông tin đăng nhập:</strong> Windows mã hóa token trong <code>config.json</code> bằng <strong>Windows DPAPI</strong> (<code>CryptProtectData</code>); Linux lưu trong <strong>Secret Service</strong> (GNOME Keyring / KWallet tại <code>org.motlysuana.MotlySCL</code>) và tự động dự phòng sang mã hóa <strong>ChaCha20-Poly1305</strong> (<code>local:v1:</code> kèm khóa <code>0o600</code> <code>secrets.key</code>) khi chưa có Secret Service — không bao giờ ghi plaintext ra ổ đĩa; macOS mã hóa <strong>ChaCha20-Poly1305</strong> (<code>ring</code>, <code>local:v1:</code>) trong <code>~/Library/Application Support/org.motlysuana.MotlySCL/config.json</code> kèm file khóa <code>secrets.key</code> quyền <code>0o600</code> (tự xóa vùng nhớ nhạy cảm sau khi dùng và bỏ qua Keychain để tránh pop-up lặp lại trên bản ký ad-hoc).</li>
+            <li><strong>Cache &amp; Lịch sử cục bộ:</strong> Bộ nhớ đệm âm thanh (giới hạn LRU mặc định 250 MB; bản nghe thử DRM 30s không lưu vĩnh viễn), 50 bài gần đây (<code>recent_history.json</code>, <code>0o600</code>, dùng được cả khi chưa đăng nhập), bản đệm thư viện (<code>library_cache.json</code>, <code>0o600</code>, tự xóa ngay khi đăng xuất) và <code>crash.log</code> chỉ lưu tại máy bạn.</li>
           </ul>
         </section>
 
