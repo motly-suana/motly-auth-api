@@ -871,6 +871,7 @@
     scrollbar-width: none;
     gap: 0.1rem;
     min-inline-size: 0;
+    margin-block-end: -1px;
   }
 
   .os-tabs::-webkit-scrollbar {
@@ -940,6 +941,11 @@
 
   .os-tab:hover {
     color: var(--ink);
+  }
+
+  .os-tab:focus-visible {
+    z-index: 2;
+    outline-offset: -3px;
   }
 
   .os-tab[aria-selected="true"] {
@@ -1081,6 +1087,12 @@
     background: var(--surface-strong);
   }
 
+  .terminal-box:focus-within {
+    position: relative;
+    z-index: 2;
+    border-color: var(--border-strong);
+  }
+
   .side-copy-btn {
     min-block-size: 46px;
     padding-inline: 1.1rem;
@@ -1088,12 +1100,22 @@
     border-color: var(--border);
     background: var(--surface-strong);
     color: var(--ink-muted);
+    transition: background-color 150ms ease-out, border-color 150ms ease-out, color 150ms ease-out, scale 150ms ease-out;
   }
 
   .side-copy-btn:hover {
     color: var(--ink);
     border-color: var(--border-strong);
     background: rgba(255, 92, 26, 0.14);
+  }
+
+  .side-copy-btn:active {
+    scale: 0.97;
+  }
+
+  .side-copy-btn:focus-visible {
+    position: relative;
+    z-index: 2;
   }
 
   .copy-btn .icon-check {
@@ -1136,25 +1158,30 @@
     opacity: 0;
     z-index: 10;
     box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
-    transition: opacity 0.15s ease, transform 0.15s ease;
-    transform: translateY(4px);
+    transform-origin: bottom right;
+    transition: opacity 150ms ease-out, transform 150ms ease-out;
+    transform: translateY(4px) scale(0.95);
   }
 
   .copy-btn[data-copied] + .copy-tip,
   .copy-btn[data-failed] + .copy-tip {
     opacity: 1;
-    transform: translateY(0);
+    transform: translateY(0) scale(1);
   }
 
   @media (prefers-reduced-motion: reduce) {
+    .side-copy-btn:active {
+      scale: none;
+    }
+
     .copy-tip {
       transform: none;
-      transition: opacity 0.15s ease;
+      transition: opacity 150ms ease;
     }
   }
 
   .build-collapse {
-    inline-size: min(100%, 660px);
+    inline-size: min(100%, 620px);
     text-align: start;
     margin-block-start: 0.2rem;
   }

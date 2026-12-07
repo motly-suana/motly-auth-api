@@ -48,9 +48,10 @@ func RegisterRoutes(mux *http.ServeMux) {
 	})
 
 	mux.Handle("GET /assets/", http.StripPrefix("/assets/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		// Revalidate JS and CSS on every load so bilingual UI copy stays in sync with index.html across deploys.
+		// Revalidate JS and CSS on every load (including CDN edges) so UI copy/styles never drift from HTML across deploys.
 		if strings.HasSuffix(r.URL.Path, ".js") || strings.HasSuffix(r.URL.Path, ".css") {
 			w.Header().Set("Cache-Control", "no-cache")
+			w.Header().Set("CDN-Cache-Control", "no-cache")
 		} else {
 			w.Header().Set("Cache-Control", "public, max-age=86400")
 		}
