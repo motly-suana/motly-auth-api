@@ -137,5 +137,14 @@ func (a *App) session(h func(http.ResponseWriter, *http.Request, *store.Session)
 
 func (a *App) health(w http.ResponseWriter, _ *http.Request) {
 	sessions, logins := a.Store.Stats()
-	writeJSON(w, http.StatusOK, map[string]any{"status": "ok", "sessions": sessions, "pending_logins": logins})
+	out := map[string]any{
+		"status":         "ok",
+		"sessions":       sessions,
+		"pending_logins": logins,
+	}
+	if a.StorageMode != "" {
+		out["storage"] = a.StorageMode
+		out["storage_writable"] = a.StorageWritable
+	}
+	writeJSON(w, http.StatusOK, out)
 }

@@ -194,7 +194,11 @@ func (c *Client) refreshLocked(ctx context.Context, s *store.Session, stale stri
 		ts.Refresh = refresh
 	}
 	s.SetTokens(ts.Access, ts.Refresh, time.Now().Add(ts.ExpiresIn))
-	_ = c.store.PersistSession(ctx, s)
+	// Detach from the caller's request context so a mid-refresh client disconnect
+	// never drops a rotated single-use refresh token before it reaches the store.
+	pctx, cancel := context.WithTimeout(context.WithoutCancel(ctx), 5*time.Second)
+	defer cancel()
+	_ = c.store.PersistSession(pctx, s)
 	return ts.Access, nil
 }
 

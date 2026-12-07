@@ -36,17 +36,34 @@ func main() {
 	}
 	st.ConfigurePersistence(cfg.SessionKey, remote)
 
+	if err := prepareDataDirAndDropPrivs(cfg.DataDir, log); err != nil {
+		log.Error("cannot prepare DATA_DIR", "err", err)
+		os.Exit(1)
+	}
+
 	persistPath := ""
+	storageWritable := false
+	storageMode := "memory"
 	if cfg.DataDir != "" {
-		if err := os.MkdirAll(cfg.DataDir, 0o700); err != nil {
-			log.Error("cannot create DATA_DIR", "err", err)
-			os.Exit(1)
+		if err := probeDataDirWritable(cfg.DataDir); err != nil {
+			log.Error("DATA_DIR is not writable — sessions will NOT persist across restarts", "dir", cfg.DataDir, "uid", os.Geteuid(), "err", err)
+		} else {
+			storageWritable = true
+			storageMode = "volume"
 		}
 		persistPath = filepath.Join(cfg.DataDir, "sessions.enc")
 		if err := st.LoadFile(persistPath, cfg.SessionKey); err != nil {
 			log.Warn("starting with an empty session store", "err", err)
 		}
-	} else if !cfg.HasRemoteStore() {
+	}
+	if cfg.HasRemoteStore() {
+		if storageMode == "volume" {
+			storageMode = "volume+upstash"
+		} else {
+			storageMode = "upstash"
+			storageWritable = true
+		}
+	} else if cfg.DataDir == "" {
 		log.Warn("no DATA_DIR or Upstash configured: sessions live in memory only across restarts")
 	}
 
@@ -73,6 +90,8 @@ func main() {
 	}()
 
 	app := httpapi.New(cfg, st, sc, log)
+	app.StorageMode = storageMode
+	app.StorageWritable = storageWritable
 	srv := &http.Server{
 		Addr:              cfg.Addr,
 		Handler:           app.Routes(),

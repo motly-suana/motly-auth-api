@@ -19,8 +19,10 @@ type App struct {
 	SC             *soundcloud.Client
 	AuthLimiter    *ratelimit.Limiter // per client IP, protects /auth/login
 	StatusLimiter  *ratelimit.Limiter // per client IP, protects /auth/login/status polling
-	SessionLimiter *ratelimit.Limiter // per session, protects the SoundCloud quota
-	Log            *slog.Logger
+	SessionLimiter  *ratelimit.Limiter // per session, protects the SoundCloud quota
+	Log             *slog.Logger
+	StorageMode     string // "volume", "upstash", "volume+upstash", or "memory"
+	StorageWritable bool
 }
 
 // New builds an App with sane default limits.
