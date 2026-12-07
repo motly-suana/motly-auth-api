@@ -115,8 +115,11 @@
       privacy_h1: "Privacy Policy",
       terms_h1: "Terms of Use & Service",
       legal_updated: "Last Updated: December 6, 2026 \u00b7 Applies to MotlySCL & motlysuana.org (motly-auth-api)",
-      cli_cap: "Install via CLI (Downloads official GitHub release & verifies SHA-256)",
-      build_cap: "Build natively on Windows (MSVC), Linux, or macOS",
+      cli_cap: "Install via CLI (Official GitHub Release · Auto SHA-256 Verified)",
+      cli_badge: "1-Line Setup · SHA-256 Checked",
+      cli_win_note: "Installs verified motly-scl.exe to %LOCALAPPDATA%\\Programs\\MotlySCL",
+      cli_unix_note: "Installs ~/.local/bin/motly-scl (Linux) or /Applications/MotlySCL.app (macOS)",
+      build_cap: "Build natively from source",
       copy_btn: "Copy",
       copied: "Copied command to clipboard.",
       contrib_eyebrow: "Open Source Team",
@@ -278,8 +281,11 @@
       privacy_h1: "Ch\u00ednh s\u00e1ch Quy\u1ec1n ri\u00eang t\u01b0",
       terms_h1: "\u0110i\u1ec1u kho\u1ea3n S\u1eed d\u1ee5ng & D\u1ecbch v\u1ee5",
       legal_updated: "C\u1eadp nh\u1eadt: 06/12/2026 \u00b7 \u00c1p d\u1ee5ng cho MotlySCL & motlysuana.org (motly-auth-api)",
-      cli_cap: "C\u00e0i nhanh qua CLI (T\u1ea3i t\u1eeb GitHub Release ch\u00ednh th\u1ee9c & t\u1ef1 ki\u1ec3m tra SHA-256)",
-      build_cap: "Bi\u00ean d\u1ecbch tr\u1ef1c ti\u1ebfp tr\u00ean Windows (MSVC), Linux ho\u1eb7c macOS",
+      cli_cap: "C\u00e0i nhanh qua CLI (T\u1ea3i t\u1eeb GitHub Release ch\u00ednh th\u1ee9c \u00b7 T\u1ef1 \u0111\u1ed1i chi\u1ebfu SHA-256)",
+      cli_badge: "1 D\u00f2ng l\u1ec7nh \u00b7 Ki\u1ec3m tra SHA-256",
+      cli_win_note: "C\u00e0i motly-scl.exe \u0111\u00e3 x\u00e1c minh v\u00e0o %LOCALAPPDATA%\\Programs\\MotlySCL",
+      cli_unix_note: "C\u00e0i ~/.local/bin/motly-scl (Linux) ho\u1eb7c /Applications/MotlySCL.app (macOS)",
+      build_cap: "T\u1ef1 bi\u00ean d\u1ecbch t\u1eeb m\u00e3 ngu\u1ed3n",
       copy_btn: "Sao ch\u00e9p",
       copied: "\u0110\u00e3 sao ch\u00e9p l\u1ec7nh.",
       contrib_eyebrow: "\u0110\u1ed9i ng\u0169 M\u00e3 ngu\u1ed3n m\u1edf",
@@ -381,41 +387,43 @@
   }
 
   // Accessible roving-tabindex tabs matching modern-web-guidance/tabs
-  const tabs = Array.from(document.querySelectorAll('.tablist [role="tab"]'));
-  function activateTab(nextTab, focusTab) {
-    for (const tab of tabs) {
-      const selected = tab === nextTab;
-      tab.setAttribute("aria-selected", String(selected));
-      tab.tabIndex = selected ? 0 : -1;
-      const panelId = tab.getAttribute("data-tab");
-      const panel = panelId ? document.getElementById(panelId) : null;
-      if (panel) {
-        panel.hidden = !selected;
-        if (selected && !panel.querySelector("a, button")) {
-          panel.tabIndex = 0;
-        } else {
-          panel.removeAttribute("tabindex");
+  document.querySelectorAll(".tabs-shell").forEach((shell) => {
+    const tabs = Array.from(shell.querySelectorAll('[role="tab"]'));
+    function activateTab(nextTab, focusTab) {
+      for (const tab of tabs) {
+        const selected = tab === nextTab;
+        tab.setAttribute("aria-selected", String(selected));
+        tab.tabIndex = selected ? 0 : -1;
+        const panelId = tab.getAttribute("data-tab");
+        const panel = panelId ? document.getElementById(panelId) : null;
+        if (panel) {
+          panel.hidden = !selected;
+          if (selected && !panel.querySelector("a, button")) {
+            panel.tabIndex = 0;
+          } else {
+            panel.removeAttribute("tabindex");
+          }
         }
       }
-    }
-    if (focusTab) {
-      nextTab.focus();
-      nextTab.scrollIntoView({ block: "nearest", inline: "nearest" });
-    }
-  }
-
-  tabs.forEach((tab, idx) => {
-    tab.addEventListener("click", () => activateTab(tab, false));
-    tab.addEventListener("keydown", (e) => {
-      let next = null;
-      if (e.key === "ArrowRight") next = tabs[(idx + 1) % tabs.length];
-      else if (e.key === "ArrowLeft") next = tabs[(idx - 1 + tabs.length) % tabs.length];
-      else if (e.key === "Home") next = tabs[0];
-      else if (e.key === "End") next = tabs[tabs.length - 1];
-      if (next) {
-        e.preventDefault();
-        activateTab(next, true);
+      if (focusTab) {
+        nextTab.focus();
+        nextTab.scrollIntoView({ block: "nearest", inline: "nearest" });
       }
+    }
+
+    tabs.forEach((tab, idx) => {
+      tab.addEventListener("click", () => activateTab(tab, false));
+      tab.addEventListener("keydown", (e) => {
+        let next = null;
+        if (e.key === "ArrowRight") next = tabs[(idx + 1) % tabs.length];
+        else if (e.key === "ArrowLeft") next = tabs[(idx - 1 + tabs.length) % tabs.length];
+        else if (e.key === "Home") next = tabs[0];
+        else if (e.key === "End") next = tabs[tabs.length - 1];
+        if (next) {
+          e.preventDefault();
+          activateTab(next, true);
+        }
+      });
     });
   });
 

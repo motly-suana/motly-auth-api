@@ -361,29 +361,55 @@
             </a>
           </div>
 
-          <div class="code-box">
-            <div class="code-head">
-              <span id="cli-caption" data-i18n="cli_cap">Install via CLI (Downloads official GitHub release &amp; verifies SHA-256)</span>
-              <button type="button" class="copy-btn" data-copy="curl -fsSL https://motlysuana.org/install.sh | sh" data-i18n="copy_btn">Copy</button>
+          <div class="cli-section">
+            <div class="cli-heading">
+              <span id="cli-caption" data-i18n="cli_cap">Install via CLI (Official GitHub Release &middot; Auto SHA-256 Verified)</span>
+              <span class="badge-chip" data-i18n="cli_badge">Zero rebuild &middot; Direct binary</span>
             </div>
-            <pre role="region" aria-labelledby="cli-caption" tabindex="0"><code># Linux / macOS (installs to ~/.local/bin/motly-scl or /Applications/MotlySCL.app)
-curl -fsSL https://motlysuana.org/install.sh | sh
 
-# Windows PowerShell (installs to %LOCALAPPDATA%\Programs\MotlySCL\motly-scl.exe)
-irm https://motlysuana.org/install.ps1 | iex</code></pre>
+            <div class="cli-grid">
+              <article class="cli-card cli-card--win">
+                <div class="cli-head">
+                  <span class="cli-os"><span class="os-dot os-dot--win" aria-hidden="true"></span>Windows &middot; PowerShell</span>
+                  <button type="button" class="copy-btn" data-copy="irm https://motlysuana.org/install.ps1 | iex" aria-label="Copy Windows PowerShell install command" data-i18n="copy_btn">Copy</button>
+                </div>
+                <pre tabindex="0" aria-label="Windows PowerShell install command"><code>irm https://motlysuana.org/install.ps1 | iex</code></pre>
+                <p class="cli-foot" data-i18n="cli_win_note">Installs verified motly-scl.exe to %LOCALAPPDATA%\Programs\MotlySCL</p>
+              </article>
+
+              <article class="cli-card cli-card--unix">
+                <div class="cli-head">
+                  <span class="cli-os"><span class="os-dot os-dot--unix" aria-hidden="true"></span>Linux &amp; macOS &middot; Terminal</span>
+                  <button type="button" class="copy-btn" data-copy="curl -fsSL https://motlysuana.org/install.sh | sh" aria-label="Copy Linux and macOS Terminal install command" data-i18n="copy_btn">Copy</button>
+                </div>
+                <pre tabindex="0" aria-label="Linux and macOS Terminal install command"><code>curl -fsSL https://motlysuana.org/install.sh | sh</code></pre>
+                <p class="cli-foot" data-i18n="cli_unix_note">Installs ~/.local/bin/motly-scl (Linux) or /Applications/MotlySCL.app (macOS)</p>
+              </article>
+            </div>
           </div>
 
-          <div class="code-box">
+          <div class="code-box tabs-shell">
             <div class="code-head">
-              <span id="build-caption" data-i18n="build_cap">Build natively on Windows (MSVC), Linux, or macOS</span>
-              <button type="button" class="copy-btn" id="copy-build-btn" data-copy="cargo build --release --locked" data-i18n="copy_btn">Copy</button>
+              <span id="build-caption" data-i18n="build_cap">Build natively from source</span>
+              <div class="build-tablist" role="tablist" aria-labelledby="build-caption">
+                <button type="button" role="tab" class="build-tab" id="btab-native" aria-selected="true" tabindex="0" data-tab="bpanel-native">Windows / Linux</button>
+                <button type="button" role="tab" class="build-tab" id="btab-macos" aria-selected="false" tabindex="-1" data-tab="bpanel-macos">macOS Universal</button>
+                <button type="button" role="tab" class="build-tab" id="btab-cross" aria-selected="false" tabindex="-1" data-tab="bpanel-cross">Cross-Win64</button>
+              </div>
             </div>
-            <pre role="region" aria-labelledby="build-caption" tabindex="0"><code># Windows (MSVC) or Linux (requires libasound2-dev libdbus-1-dev)
-cargo build --release --locked
 
-# macOS 11+ Universal (.app &amp; .dmg) or Linux cross-compile Windows .exe
-./scripts/build-macos.sh --universal --dmg
-cargo build --release --locked --target x86_64-pc-windows-gnu</code></pre>
+            <div class="build-panel" role="tabpanel" id="bpanel-native" aria-labelledby="btab-native" tabindex="0">
+              <pre><code>cargo build --release --locked</code></pre>
+              <button type="button" class="copy-btn copy-btn--inline" data-copy="cargo build --release --locked" aria-label="Copy native Rust build command" data-i18n="copy_btn">Copy</button>
+            </div>
+            <div class="build-panel" role="tabpanel" id="bpanel-macos" aria-labelledby="btab-macos" hidden>
+              <pre><code>./scripts/build-macos.sh --universal --dmg</code></pre>
+              <button type="button" class="copy-btn copy-btn--inline" data-copy="./scripts/build-macos.sh --universal --dmg" aria-label="Copy macOS universal build command" data-i18n="copy_btn">Copy</button>
+            </div>
+            <div class="build-panel" role="tabpanel" id="bpanel-cross" aria-labelledby="btab-cross" hidden>
+              <pre><code>cargo build --release --locked --target x86_64-pc-windows-gnu</code></pre>
+              <button type="button" class="copy-btn copy-btn--inline" data-copy="cargo build --release --locked --target x86_64-pc-windows-gnu" aria-label="Copy Windows cross-compile command" data-i18n="copy_btn">Copy</button>
+            </div>
             <span class="visually-hidden" id="copy-feedback" aria-live="polite"></span>
           </div>
         </div>
