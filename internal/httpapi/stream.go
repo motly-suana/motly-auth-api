@@ -3,6 +3,7 @@ package httpapi
 import (
 	"encoding/json"
 	"errors"
+	"io"
 	"net/http"
 	"net/url"
 	"strings"
@@ -189,7 +190,10 @@ func (a *App) directStreamRedirect(r *http.Request, s *store.Session, urn string
 	if err != nil {
 		return "", err
 	}
-	defer resp.Body.Close()
+	defer func() {
+		_, _ = io.Copy(io.Discard, io.LimitReader(resp.Body, 4<<10))
+		resp.Body.Close()
+	}()
 	if resp.StatusCode/100 == 3 {
 		if target, locErr := resp.Location(); locErr == nil {
 			loc := target.String()
@@ -224,6 +228,7 @@ func (a *App) resolveToCDN(r *http.Request, s *store.Session, candidate string) 
 		loc := resp.Header.Get("Location")
 		code := resp.StatusCode
 		retryAfter := resp.Header.Get("Retry-After")
+		_, _ = io.Copy(io.Discard, io.LimitReader(resp.Body, 4<<10))
 		resp.Body.Close()
 
 		if code/100 == 3 && loc != "" {

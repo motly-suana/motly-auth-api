@@ -115,4 +115,18 @@ func TestGzipRejectsQZeroSkipsRangeAndDoesNotCommitStatusOnPanic(t *testing.T) {
 	if pRec.Code != http.StatusInternalServerError {
 		t.Fatalf("expected outer 500 after panic unwind, got %d", pRec.Code)
 	}
+
+	tinyHandler := gzipMiddleware(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
+		w.Header().Set("Content-Type", "application/json")
+		w.Header().Set("Content-Length", "15")
+		w.WriteHeader(http.StatusOK)
+		_, _ = w.Write([]byte(`{"status":"ok"}`))
+	}))
+	tReq := httptest.NewRequest(http.MethodGet, "/healthz", nil)
+	tReq.Header.Set("Accept-Encoding", "gzip")
+	tRec := httptest.NewRecorder()
+	tinyHandler.ServeHTTP(tRec, tReq)
+	if tRec.Header().Get("Content-Encoding") != "" {
+		t.Fatalf("expected tiny known Content-Length to skip gzip, got %q", tRec.Header().Get("Content-Encoding"))
+	}
 }

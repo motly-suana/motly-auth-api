@@ -9,9 +9,11 @@ import (
 	"sync"
 )
 
+const minGzipContentLength = 256
+
 var gzipWriterPool = sync.Pool{
 	New: func() any {
-		w, _ := gzip.NewWriterLevel(io.Discard, gzip.DefaultCompression)
+		w, _ := gzip.NewWriterLevel(io.Discard, gzip.BestSpeed)
 		return w
 	},
 }
@@ -102,6 +104,12 @@ func (w *gzipResponseWriter) decide(status int, sample []byte) {
 	if h.Get("Content-Encoding") != "" || h.Get("Content-Range") != "" {
 		w.ResponseWriter.WriteHeader(status)
 		return
+	}
+	if cl := h.Get("Content-Length"); cl != "" {
+		if n, err := strconv.Atoi(strings.TrimSpace(cl)); err == nil && n >= 0 && n < minGzipContentLength {
+			w.ResponseWriter.WriteHeader(status)
+			return
+		}
 	}
 
 	ct := h.Get("Content-Type")

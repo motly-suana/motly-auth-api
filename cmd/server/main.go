@@ -82,11 +82,15 @@ func main() {
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()
 
+	// Give maintenance its own context cancelled AFTER srv.Shutdown finishes, so any
+	// in-flight login or single-use refresh token rotated during SIGTERM drain is
+	// guaranteed to be flushed to /data/sessions.enc before exit.
+	maintCtx, cancelMaint := context.WithCancel(context.Background())
 	var wg sync.WaitGroup
 	wg.Add(1)
 	go func() {
 		defer wg.Done()
-		st.RunMaintenance(ctx, persistPath, cfg.SessionKey, 2*time.Second, log)
+		st.RunMaintenance(maintCtx, persistPath, cfg.SessionKey, 2*time.Second, log)
 	}()
 
 	app := httpapi.New(cfg, st, sc, log)
@@ -115,5 +119,6 @@ func main() {
 	shutdownCtx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
 	defer cancel()
 	_ = srv.Shutdown(shutdownCtx)
-	wg.Wait() // final session flush
+	cancelMaint()
+	wg.Wait() // final session flush after all HTTP handlers have drained
 }

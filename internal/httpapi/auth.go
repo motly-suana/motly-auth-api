@@ -1,7 +1,9 @@
 package httpapi
 
 import (
+	"context"
 	"net/http"
+	"time"
 
 	"github.com/motly-suana/motly-auth-api/internal/pkce"
 	"github.com/motly-suana/motly-auth-api/internal/store"
@@ -67,7 +69,11 @@ func (a *App) callback(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	tokens, err := a.SC.ExchangeCode(r.Context(), code, verifier)
+	// Detach from browser request cancellation so closing the consent tab quickly
+	// after SoundCloud redirects never aborts the one-shot code exchange.
+	exCtx, cancel := context.WithTimeout(context.WithoutCancel(r.Context()), 15*time.Second)
+	defer cancel()
+	tokens, err := a.SC.ExchangeCode(exCtx, code, verifier)
 	if err != nil {
 		a.Log.Warn("token exchange failed", "err", err)
 		a.Store.FailLogin(state, "token exchange failed")
