@@ -1,60 +1,85 @@
-# Privacy Policy (`motly-auth-api` & `motlysuana.org`)
+# Privacy Policy
 
-[English](#english) · [Tiếng Việt](#tiếng-việt) · [Terms of Use](TERMS.md) · [MotlySCL Privacy Policy](https://github.com/motly-suana/MotlySCL/blob/main/PRIVACY.md) · [Security Policy](https://github.com/motly-suana/MotlySCL/blob/main/SECURITY.md) · [Web Page (`motlysuana.org/privacy`)](https://motlysuana.org/privacy)
+[English](#english) · [Tiếng Việt](#tiếng-việt) · [Terms of Use](TERMS.md) · [Security Policy](SECURITY.md) · [Website (`motlysuana.org/privacy`)](https://motlysuana.org/privacy)
 
-**Last Updated:** December 7, 2026  
-**Service / Repository:** `motly-auth-api` (`https://motlysuana.org`)  
-**Maintainer:** Motlysuana (GPL-3.0 Open Source)
+**Last Updated:** December 8, 2026  
+**Project:** MotlySCL (Desktop App) & Motly Auth API (`motlysuana.org`)  
+**Maintainer:** Motlysuana (Open Source, GPL-3.0)
 
-This Privacy Policy describes how the public **Motly Auth API** gateway (`https://motlysuana.org`) — and the open-source Go software powering it ([`motly-suana/motly-auth-api`](https://github.com/motly-suana/motly-auth-api)) — handles data when used by desktop clients such as **[MotlySCL](https://github.com/motly-suana/MotlySCL)** or visited in a web browser.
+MotlySCL is an independent open-source desktop SoundCloud client. We built MotlySCL and its optional OAuth gateway (`motly-auth-api`) around data minimization: **zero analytics, zero telemetry, zero ads, and full source-code transparency**.
 
 ---
 
 <a id="english"></a>
-## 1. Data Minimization Principles
+## 1. Summary — What We Never Collect
 
-- **Zero analytics, ads, or tracking cookies:** Neither the REST API nor the landing site sets advertising/tracking cookies or third-party analytics beacons. The web portal uses browser `localStorage` (`motly_lang`) solely to remember your display language preference (`en`, `vi`, `de`, `ru`, `es`, or `zh-CN`) when selected.
-- **No sensitive data in server logs (`internal/httpapi/middleware.go`):** Server logs record **only** the HTTP method, URL path, response status code, and request duration (`ms`). **URL query strings (which carry OAuth `code` / `state`), `x-session-id` headers, and SoundCloud access/refresh tokens are NEVER written to logs.**
-- **Zero audio proxying:** `GET /tracks/{urn}/stream` resolves SoundCloud's signed CDN link and returns HTTP `302 Found`. Audio files never pass through `motlysuana.org`.
-- **No local plaintext credential storage (desktop client):** On Windows, `config.json` tokens are sealed with **Windows DPAPI** (`CryptProtectData`); on Linux, credentials use **Secret Service** (`org.motlysuana.MotlySCL`) with automatic **ChaCha20-Poly1305** (`local:v1:` + `0o600` `secrets.key`) fallback when no Secret Service daemon is available (zero plaintext disk fallback); on macOS, credentials use **ChaCha20-Poly1305** (`ring`, `local:v1:`) keyed by `0o600` `secrets.key` in `~/Library/Application Support/org.motlysuana.MotlySCL/` (temporary key/plaintext buffers volatile-zeroized after use, avoiding repeated ad-hoc Keychain dialogs).
+- **No telemetry, analytics, or crash uploaders:** MotlySCL never phones home with usage metrics, listening habits, search history, hardware fingerprints, or crash dumps.
+- **No ad trackers or tracking cookies:** Neither the desktop app nor [`motlysuana.org`](https://motlysuana.org) sets advertising or behavioral cookies. (`motlysuana.org` only stores your display language preference — `en`, `vi`, `de`, `ru`, `es`, or `zh-CN` — in browser `localStorage` under `motly_lang` when selected.)
+- **No password collection:** Authentication happens via your browser directly with SoundCloud (OAuth 2.1 + PKCE) or using a session token you supply locally.
+- **No audio proxying:** When streaming via `motlysuana.org`, audio bytes never pass through `motlysuana.org` — `/tracks/{urn}/stream` responds with an HTTP `302 Found` directly to SoundCloud's official CDN.
 
-## 2. Data Processed & Stored
+## 2. Information Processed by Feature
 
-1. **Pending PKCE Sign-In Requests (`/auth/login`, `/auth/callback`, `/auth/login/status`):**
-   - Stores a temporary `code_verifier`, `state`, and terminal status encrypted with **AES-256-GCM** (in memory and, if configured by the server operator, Upstash Redis) for up to `LOGIN_TTL_MINUTES` (default `10` minutes).
-2. **Authenticated Sessions (`/auth/callback`, `/me*`, `/tracks*`, `/likes*`):**
-   - Exchanges the one-time SoundCloud OAuth code using server credentials (`SC_CLIENT_ID`, `SC_CLIENT_SECRET`) and stores your SoundCloud OAuth `access_token`, single-use `refresh_token`, and expiry timestamps mapped to a random opaque `session_id`.
-   - All session records are **sealed at rest with AES-256-GCM** (random per-record nonce) inside `sessions.enc` (and optionally synced encrypted to Upstash Redis over HTTPS when `UPSTASH_REDIS_REST_URL` is configured).
-   - Sessions do not include your SoundCloud password and are validated strictly against SoundCloud endpoints configured in `SC_API_BASE_URL` / `SC_AUTH_BASE_URL` (SSRF protection).
-3. **Abuse Protection (`internal/ratelimit`, `clientIP`):**
-   - Client IP addresses derived from connection headers (`TRUST_PROXY`) are kept **ephemerally in server RAM only** inside memory-bounded token buckets to rate-limit `/auth/login`, `/auth/login/status`, and per-session bursts. They are not persisted into `/data/sessions.enc`.
-4. **Public Showcase Portal (`/`, `/privacy`, `/terms`, `/healthz`):**
-   - `/healthz` exposes only aggregate session/login counts (zero user IDs or tokens) for uptime/status inspection. Strict security headers (`X-Frame-Options: DENY`, `Referrer-Policy: no-referrer`, `X-Content-Type-Options: nosniff`, and Content Security Policy) apply on every route.
+Because software cannot work without network requests, below is the exact data processed only when you use each feature:
 
-## 3. Retention, Deletion & User Control
+### A. SoundCloud Playback & Library Access
+- **Direct Mode (`oauth_token`, Firefox/Zen cookie import, or Guest mode):** Requests go directly from your PC over pure-Rust TLS (`rustls`) to SoundCloud (`soundcloud.com`, `api-v2.soundcloud.com`, and official SoundCloud CDNs). No `motlysuana.org` gateway server is contacted.
+- **1-Click Browser OAuth Mode (`motlysuana.org` or self-hosted `motly-auth-api`):**
+  - During sign-in, the gateway creates a temporary PKCE login request (`code_verifier`, `state`) expiring in `LOGIN_TTL_MINUTES` (default `10` minutes).
+  - Once you click **Allow** on SoundCloud, the gateway stores your SoundCloud OAuth `access_token` and single-use `refresh_token` encrypted at rest using **AES-256-GCM** inside `/data/sessions.enc` (and optionally encrypted inside Upstash Redis over HTTPS when the server operator sets `UPSTASH_REDIS_REST_URL`), bound to an opaque random `session_id` sent only back to `motlysuana.org` (`resolve_session_hosts`).
+  - If `motlysuana.org` is unreachable when starting a new login (or if you manually select **Use Backup Auth Server**), the app may try fallback gateway hosts (`api.scdinternal.site` or `api.scnative.space`), which are external third-party hosts not covered by the `motlysuana.org` instance store; active `motlysuana.org` sessions remain strictly pinned to `motlysuana.org` and are never forwarded to backup hosts.
 
-- **Immediate Revocation (`POST /auth/logout`):** Calling `/auth/logout` with `x-session-id` immediately deletes your session and encrypted OAuth tokens from RAM, pending disk snapshot, and remote Redis (if enabled).
-- **Inactivity Expiry (`SESSION_TTL_DAYS`):** Sessions remain valid up to `SESSION_TTL_DAYS` (`3650` days default on `motlysuana.org`) unless revoked earlier or manually purged.
-- **Revoke via SoundCloud:** You can revoke app permissions anytime at [SoundCloud Connected Apps](https://soundcloud.com/settings/connections).
-- **Self-Hosting Option:** Because `motly-auth-api` is 100% open source under GPL-3.0, you may self-host your own private instance on Docker/Fly.io and retain total control over `/data` and logs.
+### B. Server Logs & Rate Limiting (`motlysuana.org`)
+- **Access logs (`internal/httpapi/middleware.go`):** Logs record **only** the HTTP method, URL path, status code, and latency in milliseconds. **OAuth tokens, `x-session-id` headers, and URL query strings (which carry OAuth `code` / `state`) are never written to logs.**
+- **Rate limiters:** Client IP addresses are processed ephemerally in server memory strictly to prevent abuse and DDoS bursts (`/auth/login`, `/auth/login/status`), not stored as permanent user profiles.
 
-## 4. Security & Contact
+### C. Local Data Stored on Your Computer
+Everything below stays strictly on your own machine inside your config/cache directory (`%APPDATA%\MotlySCL\MotlySCL\` on Windows, `~/.config/MotlySCL/` or `~/.cache/MotlySCL/` on Linux, `~/Library/Application Support/org.motlysuana.MotlySCL/` or `~/Library/Caches/org.motlysuana.MotlySCL/` on macOS, or next to the binary in portable mode):
+- **Protected Credentials (`desktop/src/platform/secrets.rs`):**
+  - On **Windows**, `oauth_token` and `oauth_session_id` in `config.json` are encrypted using **Windows DPAPI** (`CryptProtectData`, tied to your Windows user account).
+  - On **Linux**, credentials are stored in your desktop **Secret Service** (GNOME Keyring / KWallet under `org.motlysuana.MotlySCL`). When no unlocked Secret Service daemon is available (e.g., minimal WMs or headless sessions), MotlySCL automatically falls back to sealing credentials with **ChaCha20-Poly1305** (`ring`, `local:v1:` format) using a CSPRNG `0o600` `secrets.key` beside `config.json` rather than dropping sessions or writing plaintext to disk.
+  - On **macOS**, credentials persisted in `config.json` are sealed with **ChaCha20-Poly1305** (`ring`, `local:v1:` format) using a 32-byte key stored in `secrets.key` (`0o600`) beside `config.json` and generated from the OS CSPRNG on first use, with temporary key/plaintext buffers volatile-zeroized in RAM. The macOS login Keychain is deliberately skipped so ad-hoc signed builds never prompt with repeated authorization dialogs.
+- **Playback History, Opt-in Progress Resume, Library Cache & Media Cache:** Recent track history (`recent_history.json`, `0o600` atomic writes, capped at the last 50 tracks — works in Guest and signed-in modes), optional opt-in per-track playback timestamps (`playback_progress.json`, OFF by default in **Settings → Performance**, `0o600` atomic writes, bounded to 200 tracks / ~4.8 KB RAM, never touches `config.json`), local signed-in library snapshot (`library_cache.json`, `0o600` atomic writes, purged immediately on Sign Out or account switch), settings (`config.json`), non-DRM audio cache (configurable LRU disk cap `50 MB`–`5 GB`, default `250 MB`; 30-second CENC DRM previews are never cached permanently), and local crash diagnostics (`crash.log`).
 
-Do not post vulnerabilities publicly. Report security or privacy concerns confidentially via **[GitHub Private Security Advisories](https://github.com/motly-suana/MotlySCL/security/advisories/new)** (also documented in [`SECURITY.md`](https://github.com/motly-suana/MotlySCL/blob/main/SECURITY.md)).
+### D. Optional User-Triggered Integrations (Zero SoundCloud Auth Sent)
+- **Firefox / Zen / LibreWolf Cookie Import:** Strictly on explicit button click, copies `cookies.sqlite` to a temporary `O_EXCL` (`0o600`) file locally, extracts only SoundCloud `oauth_token`, and deletes the temp copy immediately. Browser history and other sites are never inspected or uploaded.
+- **Synced Lyrics (`https://lrclib.net`):** Triggered only when viewing Lyrics; sends track title, artist, and duration (never your account token or SoundCloud headers).
+- **Playlist Importer:** Triggered only when pasting a URL from allowlisted services (`youtube.com`, `music.youtube.com`, `open.spotify.com`, `api.deezer.com`, `deezer.com`, `music.apple.com`, `tidal.com`, `music.amazon.*`, `resso.com` / `resso.app`), capped at 2 MiB and 5 validated HTTPS redirects, with zero SoundCloud credentials sent and zero third-party media downloaded.
+- **Wi-Fi Speakers (Google Cast & DLNA/UPnP):** Runs local LAN `mDNS`/`SSDP` discovery only when opened; connects only to verified RFC1918 private LAN IPs via an ephemeral HTTP audio relay protected by a 128-bit random token. Zero SoundCloud tokens are sent to speakers.
+- **Discord Rich Presence (`desktop/src/presence/discord.rs`):** Toggleable (enabled by default; holds zero sockets/tasks when idle or disabled); communicates only over Discord's local IPC socket/named pipe using App ID `1579086432742678710` (or user-configured custom ID) and passes the SoundCloud artwork HTTPS URL (or `motlyscl_logo` fallback), track title, artist, timestamps, and links locally to the Discord client on your PC (respecting **Artwork Mode: Off**). Zero SoundCloud auth headers are ever sent to Discord.
+- **One-Shot Update Check:** Sends at most a single 0-byte `HEAD` request to GitHub Releases (`github.com/motly-suana/MotlySCL/releases/latest`) on startup (disableable in **Settings → About**) or manual click; never downloads executables automatically.
+
+## 3. Data Retention, Deletion & Your Choices
+
+- **Instant Server-Side Deletion (`POST /auth/logout`):** Clicking **Sign Out** in MotlySCL deletes your session and encrypted OAuth tokens immediately from `motlysuana.org` (disk + Redis if enabled) and wipes your local Secret Service entry / config tokens (including `.bak`).
+- **Inactive Session Expiry:** Server sessions expire automatically after `SESSION_TTL_DAYS` of inactivity (`3650` days default on `motlysuana.org`).
+- **Upstream Revocation:** You can also revoke third-party app authorization at any time directly inside your [SoundCloud Connected Apps Settings](https://soundcloud.com/settings/connections).
+- **Self-Hosting & Zero-Gateway Mode:** You may self-host [`motly-auth-api`](https://github.com/motly-suana/motly-auth-api) on your own hardware or use MotlySCL without any gateway via direct token / guest mode.
+
+## 4. Children's Privacy
+
+MotlySCL and `motlysuana.org` are not directed at children under the minimum age required to hold a SoundCloud account under applicable law (including GDPR/COPPA) and do not knowingly collect personal profiles for advertising.
+
+## 5. Security & Contact
+
+For full trust boundaries and release checksum verification, see [`SECURITY.md`](SECURITY.md). To privately report a security or privacy issue, submit a confidential report via **[GitHub Private Security Advisories](https://github.com/motly-suana/MotlySCL/security/advisories/new)**.
 
 ---
 
 <a id="tiếng-việt"></a>
-## Tóm tắt Tiếng Việt (Chính sách Quyền riêng tư `motly-auth-api`)
+## Tóm tắt Tiếng Việt (Chính sách Quyền riêng tư)
 
-1. **Không quảng cáo, không analytics, không log nhạy cảm:**
-   - Cổng OAuth `motlysuana.org` (`motly-auth-api`) không đặt cookie theo dõi. Nhật ký server chỉ lưu phương thức HTTP, đường dẫn, mã HTTP và thời gian phản hồi (`ms`); **tuyệt đối không ghi log query string (`code`/`state`), header `x-session-id` hay token SoundCloud**.
-   - Phát nhạc qua `GET /tracks/{urn}/stream` chỉ trả **HTTP `302 Found`** trỏ thẳng về CDN SoundCloud; dữ liệu âm thanh không đi qua `motlysuana.org`.
-   - **Bảo vệ token trên desktop:** Windows mã hóa bằng **Windows DPAPI**; Linux lưu trong **Secret Service** (`org.motlysuana.MotlySCL`) và tự động chuyển dự phòng sang **ChaCha20-Poly1305** (`local:v1:` + `secrets.key` `0o600`) khi chưa có Secret Service (không bao giờ lưu plaintext); macOS mã hóa **ChaCha20-Poly1305** (`local:v1:`) bằng file khóa `secrets.key` quyền `0o600` đặt cạnh `config.json` tại `~/Library/Application Support/org.motlysuana.MotlySCL/` (xóa đệm RAM bằng volatile write và bỏ qua Keychain để tránh pop-up lặp lại).
-2. **Dữ liệu lưu trữ & mã hóa:**
-   - Lúc đăng nhập PKCE, mã tạm chỉ tồn tại tối đa `LOGIN_TTL_MINUTES` (mặc định 10 phút).
-   - Phiên đăng nhập lưu `access_token` và `refresh_token` được **mã hóa AES-256-GCM** (trong `/data/sessions.enc` và tùy chọn Upstash Redis mã hóa qua HTTPS nếu operator cấu hình), gắn với `session_id` ngẫu nhiên (tối đa `SESSION_TTL_DAYS = 3650` ngày nếu không đăng xuất).
-   - IP client chỉ giữ tạm thời trong RAM để chống spam (`ratelimit`), không lưu vĩnh viễn cùng dữ liệu phiên.
-3. **Xóa dữ liệu & Tự chủ:**
-   - Bấm Sign Out trong app (gọi `POST /auth/logout`) sẽ **xóa ngay lập tức** phiên và token trên server. Bạn cũng có thể thu hồi quyền tại [SoundCloud Connected Apps](https://soundcloud.com/settings/connections) hoặc tự host `motly-auth-api` theo giấy phép GPL-3.0.
-4. **Báo cáo bảo mật mật:** Gửi qua **[GitHub Private Security Advisories](https://github.com/motly-suana/MotlySCL/security/advisories/new)**.
+**MotlySCL** và cổng đăng nhập mở **Motly Auth API (`motlysuana.org`)** là phần mềm mã nguồn mở độc lập theo giấy phép GPL-3.0, vận hành theo nguyên tắc **thu thập dữ liệu tối thiểu**:
+
+1. **Không Telemetry, Không Quảng cáo, Không Cookie theo dõi:**
+   - Ứng dụng desktop không gắn SDK phân tích hành vi, không tự gửi báo cáo lỗi (`crash.log` và tối đa 50 bài lịch sử `recent_history.json` chỉ nằm cục bộ trên máy bạn).
+   - Trang web `motlysuana.org` không đặt cookie quảng cáo/theo dõi (chỉ lưu lựa chọn ngôn ngữ `EN`/`VI`/`DE`/`RU`/`ES`/`简体中文` tại `localStorage` trình duyệt khi bạn bấm đổi ngôn ngữ).
+2. **Dữ liệu xử lý khi bạn sử dụng từng tính năng:**
+   - **Nghe nhạc & Đăng nhập 1-Click OAuth (`motlysuana.org`):** Trong lúc đăng nhập trên trình duyệt, server tạo mã PKCE tạm thời (tự hết hạn mặc định sau 10 phút). Sau khi bạn bấm *Allow* trên SoundCloud, server chỉ lưu `access_token` và `refresh_token` được **mã hóa AES-256-GCM** (trong file `/data/sessions.enc`, và tùy chọn Upstash Redis mã hóa nếu người vận hành cấu hình) gắn với `session_id` ngẫu nhiên (tối đa `SESSION_TTL_DAYS = 3650` ngày nếu không đăng xuất). Âm thanh **không** đi qua `motlysuana.org` — mọi yêu cầu phát trả HTTP `302` trực tiếp tới CDN SoundCloud.
+   - **Không ghi log nhạy cảm:** Nhật ký truy cập trên `motlysuana.org` chỉ ghi phương thức HTTP, đường dẫn, mã trạng thái và độ trễ; **tuyệt đối không ghi token, `x-session-id` hay query string (`code`/`state`)**. Giới hạn tốc độ (rate-limit) IP chỉ giữ tạm trong RAM để chống spam/DDoS.
+   - **Bảo vệ token trên máy bạn:** Windows mã hóa bằng **Windows DPAPI**; Linux lưu vào **Secret Service** (`GNOME Keyring` / `KWallet`) và tự động chuyển dự phòng sang mã hóa **ChaCha20-Poly1305** (`local:v1:` với khóa `0o600` tại `secrets.key` cạnh `config.json`) khi desktop không có dịch vụ Secret Service — không bao giờ lưu plaintext ra ổ đĩa; macOS mã hóa **ChaCha20-Poly1305** (`ring`, định dạng `local:v1:`) bằng khóa 32-byte trong `secrets.key` (`0o600`, cạnh `config.json`, xóa vùng nhớ nhạy cảm sau khi dùng và không kích hoạt hộp thoại Keychain lặp lại trên bản ký ad-hoc). Áp dụng đồng bộ cho cả `oauth_token` và `oauth_session_id`. Lịch sử nghe (`recent_history.json`, dùng được cả khi chưa đăng nhập), mốc nghe tiếp tùy chọn opt-in (`playback_progress.json`, mặc định tắt trong **Cài đặt → Hiệu năng**, giới hạn 200 bài / ~4.8 KB RAM, không chạm `config.json`) và bản đệm thư viện (`library_cache.json`, tự xóa ngay khi đăng xuất/đổi tài khoản) đều ghi nguyên tử quyền riêng tư `0o600` hoàn toàn cục bộ trên máy.
+   - **Các tính năng tùy chọn & bật/tắt độc lập:** Lời bài hát (`lrclib.net`), Nhập Playlist (YouTube/YouTube Music/Spotify/Apple/Deezer/Tidal/Amazon/Resso), Loa Wi-Fi LAN (Google Cast/DLNA qua IP nội bộ RFC1918), Đọc cookie Firefox/Zen cục bộ (tạo bản sao `0o600` đọc mỗi `oauth_token` rồi xóa ngay), **Discord Rich Presence** (bật mặc định nhưng tắt được bất kỳ lúc nào; IPC cục bộ, gửi URL bìa khi bật Ảnh bìa, 0 socket/tác vụ khi rảnh hoặc tắt), và Kiểm tra cập nhật 1 lần (1 request `HEAD` 0-byte tới GitHub, tắt được trong Settings). Tất cả đều không gửi token SoundCloud ra ngoài hệ thống SoundCloud.
+3. **Quyền kiểm soát & Xóa dữ liệu của bạn:**
+   - Bấm **Sign Out** sẽ gọi `POST /auth/logout` xóa ngay phiên và token trên `motlysuana.org`, đồng thời xóa token cục bộ và Secret Service trên máy.
+   - Bạn có thể thu hồi quyền ứng dụng bất kỳ lúc nào tại [Cài đặt Kết nối SoundCloud](https://soundcloud.com/settings/connections), xóa thư mục cấu hình/cache trên máy, dùng chế độ kết nối thẳng không qua gateway, hoặc tự host `motly-auth-api`.
+4. **Liên hệ bảo mật & quyền riêng tư:** Báo cáo lỗ hổng mật qua **[GitHub Private Security Advisories](https://github.com/motly-suana/MotlySCL/security/advisories/new)** (chi tiết tại [`SECURITY.md`](SECURITY.md)).

@@ -12,8 +12,8 @@
   <link rel="apple-touch-icon" href="/assets/icon-192.png">
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/bricolage-latin.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/instrument-latin.woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/app.css?v=1.8.1-i18n">
-  <script src="/assets/app.js?v=1.8.1-i18n" defer></script>
+  <link rel="stylesheet" href="/assets/app.css?v=1.8.2-i18n">
+  <script src="/assets/app.js?v=1.8.2-i18n" defer></script>
 </head>
 <body data-page="privacy">
   <a class="skip-link" href="#legal-title" data-i18n="skip">Skip to content</a>
@@ -48,7 +48,7 @@
           <svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.6"/><ellipse cx="10" cy="10" rx="3.4" ry="7.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path fill="none" stroke="currentColor" stroke-width="1.4" d="M2.8 10h14.4M3.9 6.5h12.2M3.9 13.5h12.2"/></svg>
           <span id="lang-label">EN</span>
         </button>
-        <a class="btn btn-sm btn-primary" href="/#download" data-i18n="nav_cta">Get v1.8.1</a>
+        <a class="btn btn-sm btn-primary" href="/#download" data-i18n="nav_cta">Get v1.8.2</a>
       </div>
     </div>
     <div id="lang-menu" class="lang-menu glass-surface" popover="auto" role="menu" aria-label="Language">
@@ -97,7 +97,7 @@
           <h2>3. Local Storage on Your Device</h2>
           <ul class="legal-list">
             <li><strong>Credential Protection:</strong> Windows seals tokens in <code>config.json</code> with <strong>Windows DPAPI</strong> (<code>CryptProtectData</code>); Linux stores credentials in desktop <strong>Secret Service</strong> (GNOME Keyring / KWallet under <code>org.motlysuana.MotlySCL</code>) and automatically falls back to <strong>ChaCha20-Poly1305</strong> (<code>local:v1:</code> with <code>0o600</code> <code>secrets.key</code>) when Secret Service is unavailable rather than dropping sessions or writing plaintext; macOS seals tokens in <code>~/Library/Application Support/org.motlysuana.MotlySCL/config.json</code> using <strong>ChaCha20-Poly1305</strong> (<code>ring</code>, <code>local:v1:</code> format) with a <code>0o600</code> CSPRNG <code>secrets.key</code> (volatile-zeroized in memory; login Keychain is deliberately skipped so ad-hoc builds never loop authorization prompts).</li>
-            <li><strong>Playback &amp; App Files:</strong> Audio cache (default 250 MB LRU cap; 30-second CENC DRM previews never cached permanently), playback history (<code>recent_history.json</code>, <code>0o600</code>, capped at 50 tracks — works in Guest and signed-in modes), signed-in library cache (<code>library_cache.json</code>, <code>0o600</code>, purged immediately on Sign Out), and <code>crash.log</code> stay strictly local on your machine.</li>
+            <li><strong>Playback &amp; App Files:</strong> Audio cache (default 250 MB LRU cap; 30-second CENC DRM previews never cached permanently), playback history (<code>recent_history.json</code>, <code>0o600</code>, capped at 50 tracks — works in Guest and signed-in modes), optional opt-in playback progress timestamps (<code>playback_progress.json</code>, OFF by default in <strong>Settings &rarr; Performance</strong>, <code>0o600</code>, bounded to 200 tracks / ~4.8 KB RAM, separate from <code>config.json</code>), signed-in library cache (<code>library_cache.json</code>, <code>0o600</code>, purged immediately on Sign Out), and <code>crash.log</code> stay strictly local on your machine.</li>
           </ul>
         </section>
 
@@ -139,7 +139,7 @@
           <h2>3. Lưu trữ cục bộ trên thiết bị</h2>
           <ul class="legal-list">
             <li><strong>Bảo vệ thông tin đăng nhập:</strong> Windows mã hóa token trong <code>config.json</code> bằng <strong>Windows DPAPI</strong> (<code>CryptProtectData</code>); Linux lưu trong <strong>Secret Service</strong> (GNOME Keyring / KWallet tại <code>org.motlysuana.MotlySCL</code>) và tự động dự phòng sang mã hóa <strong>ChaCha20-Poly1305</strong> (<code>local:v1:</code> kèm khóa <code>0o600</code> <code>secrets.key</code>) khi chưa có Secret Service — không bao giờ ghi plaintext ra ổ đĩa; macOS mã hóa <strong>ChaCha20-Poly1305</strong> (<code>ring</code>, <code>local:v1:</code>) trong <code>~/Library/Application Support/org.motlysuana.MotlySCL/config.json</code> kèm file khóa <code>secrets.key</code> quyền <code>0o600</code> (tự xóa vùng nhớ nhạy cảm sau khi dùng và bỏ qua Keychain để tránh pop-up lặp lại trên bản ký ad-hoc).</li>
-            <li><strong>Cache &amp; Lịch sử cục bộ:</strong> Bộ nhớ đệm âm thanh (giới hạn LRU mặc định 250 MB; bản nghe thử DRM 30s không lưu vĩnh viễn), 50 bài gần đây (<code>recent_history.json</code>, <code>0o600</code>, dùng được cả khi chưa đăng nhập), bản đệm thư viện (<code>library_cache.json</code>, <code>0o600</code>, tự xóa ngay khi đăng xuất) và <code>crash.log</code> chỉ lưu tại máy bạn.</li>
+            <li><strong>Cache &amp; Lịch sử cục bộ:</strong> Bộ nhớ đệm âm thanh (giới hạn LRU mặc định 250 MB; bản nghe thử DRM 30s không lưu vĩnh viễn), 50 bài gần đây (<code>recent_history.json</code>, <code>0o600</code>, dùng được cả khi chưa đăng nhập), mốc nghe tiếp tùy chọn opt-in (<code>playback_progress.json</code>, mặc định tắt trong <strong>Cài đặt &rarr; Hiệu năng</strong>, <code>0o600</code>, giới hạn 200 bài / ~4.8 KB RAM, tách riêng khỏi <code>config.json</code>), bản đệm thư viện (<code>library_cache.json</code>, <code>0o600</code>, tự xóa ngay khi đăng xuất) và <code>crash.log</code> chỉ lưu tại máy bạn.</li>
           </ul>
         </section>
 

@@ -133,7 +133,7 @@
   --gutter: clamp(1rem, 3.8vi, 2.5rem);
   --max-inline: 1140px;
 
-  --col-motly: "MotlySCL (v1.8.1)";
+  --col-motly: "MotlySCL (v1.8.2)";
   --col-web: "SoundCloud Web";
   --col-electron: "Electron / WebView2";
 
@@ -301,7 +301,7 @@
 }
 
 :root[lang="vi"] {
-  --col-motly: "MotlySCL (v1.8.1)";
+  --col-motly: "MotlySCL (v1.8.2)";
   --col-web: "SoundCloud Web (Tab)";
   --col-electron: "Electron / WebView2";
 }
