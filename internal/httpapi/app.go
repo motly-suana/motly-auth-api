@@ -14,11 +14,11 @@ import (
 
 // App wires handlers to their dependencies.
 type App struct {
-	Cfg            *config.Config
-	Store          *store.Store
-	SC             *soundcloud.Client
-	AuthLimiter    *ratelimit.Limiter // per client IP, protects /auth/login
-	StatusLimiter  *ratelimit.Limiter // per client IP, protects /auth/login/status polling
+	Cfg             *config.Config
+	Store           *store.Store
+	SC              *soundcloud.Client
+	AuthLimiter     *ratelimit.Limiter // per client IP, protects /auth/login
+	StatusLimiter   *ratelimit.Limiter // per client IP, protects /auth/login/status polling
 	SessionLimiter  *ratelimit.Limiter // per session, protects the SoundCloud quota
 	Log             *slog.Logger
 	StorageMode     string // "volume", "upstash", "volume+upstash", or "memory"

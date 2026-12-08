@@ -23,15 +23,15 @@ const (
 
 // Config holds every setting the server needs. Secrets only ever come from the environment.
 type Config struct {
-	Addr          string
-	PublicBaseURL string
-	ClientID      string
-	ClientSecret  string
-	SessionSecret string // empty when omitted (store will use DATA_DIR/.master.key or derived key)
-	SessionKey    [32]byte
-	DataDir       string
-	UpstashURL    string
-	UpstashToken  string
+	Addr               string
+	PublicBaseURL      string
+	ClientID           string
+	ClientSecret       string
+	SessionSecret      string // empty when omitted (store will use DATA_DIR/.master.key or derived key)
+	SessionKey         [32]byte
+	DataDir            string
+	UpstashURL         string
+	UpstashToken       string
 	SessionTTL         time.Duration
 	LoginTTL           time.Duration
 	TrustProxy         bool
@@ -56,13 +56,13 @@ func Load(getenv func(string) string) (*Config, error) {
 	}
 
 	c := &Config{
-		Addr:          ":" + get("PORT", DefaultPort),
-		ClientID:      get("SC_CLIENT_ID", ""),
-		ClientSecret:  get("SC_CLIENT_SECRET", ""),
-		SessionSecret: get("SESSION_SECRET", ""),
-		DataDir:       get("DATA_DIR", ""),
-		UpstashURL:    strings.TrimRight(get("UPSTASH_REDIS_REST_URL", ""), "/"),
-		UpstashToken:  get("UPSTASH_REDIS_REST_TOKEN", ""),
+		Addr:               ":" + get("PORT", DefaultPort),
+		ClientID:           get("SC_CLIENT_ID", ""),
+		ClientSecret:       get("SC_CLIENT_SECRET", ""),
+		SessionSecret:      get("SESSION_SECRET", ""),
+		DataDir:            get("DATA_DIR", ""),
+		UpstashURL:         strings.TrimRight(get("UPSTASH_REDIS_REST_URL", ""), "/"),
+		UpstashToken:       get("UPSTASH_REDIS_REST_TOKEN", ""),
 		AuthBaseURL:        strings.TrimRight(get("SC_AUTH_BASE_URL", DefaultAuthBaseURL), "/"),
 		APIBaseURL:         strings.TrimRight(get("SC_API_BASE_URL", DefaultAPIBaseURL), "/"),
 		TrustProxy:         strings.EqualFold(get("TRUST_PROXY", "true"), "true"),
