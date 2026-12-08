@@ -47,6 +47,8 @@ func newFakeSC(t *testing.T) *fakeSC {
 	mux.HandleFunc("GET /me/likes/tracks", f.api(f.likes))
 	mux.HandleFunc("GET /me/likes/playlists", f.api(f.playlistsArray))
 	mux.HandleFunc("GET /me/playlists", f.api(f.playlistsArray))
+	mux.HandleFunc("GET /me/feed/tracks", f.api(f.feedTracks))
+	mux.HandleFunc("GET /me/followings/tracks", f.api(f.followingsTracks))
 	mux.HandleFunc("POST /likes/tracks/{urn}", f.api(f.like))
 	mux.HandleFunc("DELETE /likes/tracks/{urn}", f.api(f.like))
 	mux.HandleFunc("PUT /me/followings/{urn}", f.api(f.follow))
@@ -153,6 +155,49 @@ func (f *fakeSC) likes(w http.ResponseWriter, r *http.Request) {
 
 func (f *fakeSC) playlistsArray(w http.ResponseWriter, _ *http.Request) {
 	writeJSON(w, 200, []map[string]any{{"id": 1, "title": "Mix"}})
+}
+
+func (f *fakeSC) feedTracks(w http.ResponseWriter, r *http.Request) {
+	cursor := 0
+	if c := r.URL.Query().Get("cursor"); c != "" {
+		fmt.Sscanf(c, "%d", &cursor)
+	}
+	if cursor == 0 {
+		writeJSON(w, 200, map[string]any{
+			"collection": []map[string]any{
+				{
+					"type":       "track",
+					"created_at": "2026-12-08T02:00:00Z",
+					"origin":     map[string]any{"id": 901, "title": "New Drop"},
+				},
+				{
+					"type":       "track:repost",
+					"created_at": "2026-12-08T01:30:00Z",
+					"reposter":   "soundcloud:users:55",
+					"origin":     map[string]any{"id": 902, "title": "Reposted Gem"},
+				},
+			},
+			"next_href": fmt.Sprintf("%s/me/feed/tracks?limit=2&linked_partitioning=true&cursor=2", f.ts.URL),
+		})
+		return
+	}
+	writeJSON(w, 200, map[string]any{
+		"collection": []map[string]any{
+			{
+				"type":       "track",
+				"created_at": "2026-12-07T20:00:00Z",
+				"origin":     map[string]any{"id": 903, "title": "Older Drop"},
+			},
+		},
+	})
+}
+
+func (f *fakeSC) followingsTracks(w http.ResponseWriter, _ *http.Request) {
+	writeJSON(w, 200, map[string]any{
+		"collection": []map[string]any{
+			{"id": 901, "title": "New Drop"},
+		},
+	})
 }
 
 func (f *fakeSC) trackDetail(w http.ResponseWriter, r *http.Request) {
@@ -466,6 +511,45 @@ func TestPlaylistsNormalisesBareArray(t *testing.T) {
 	code, body, _ := h.do("GET", "/me/playlists?limit=50&page=0", sid)
 	if code != 200 || !strings.Contains(string(body), `"collection":[{"id":1,"title":"Mix"}]`) || !strings.Contains(string(body), `"has_more":false`) {
 		t.Fatalf("playlists = %d %s", code, body)
+	}
+}
+
+func TestFeedTracksAndFollowingsPagination(t *testing.T) {
+	h := newHarness(t)
+	sid := h.signIn()
+
+	type page struct {
+		Collection []map[string]any `json:"collection"`
+		Page       int              `json:"page"`
+		HasMore    bool             `json:"has_more"`
+	}
+	get := func(path string) page {
+		code, body, _ := h.do("GET", path, sid)
+		if code != 200 {
+			t.Fatalf("%s = %d %s", path, code, body)
+		}
+		var p page
+		if err := json.Unmarshal(body, &p); err != nil {
+			t.Fatalf("%s invalid json: %v", path, err)
+		}
+		return p
+	}
+
+	p0 := get("/me/feed/tracks?limit=2&page=0")
+	if len(p0.Collection) != 2 || !p0.HasMore || p0.Page != 0 {
+		t.Fatalf("feed page0 = %+v", p0)
+	}
+	if p0.Collection[1]["type"] != "track:repost" {
+		t.Fatalf("expected second feed item to preserve track:repost, got %+v", p0.Collection[1])
+	}
+	p1 := get("/me/feed/tracks?limit=2&page=1")
+	if len(p1.Collection) != 1 || p1.HasMore || p1.Page != 1 {
+		t.Fatalf("feed page1 = %+v", p1)
+	}
+
+	f0 := get("/me/followings/tracks?limit=20&page=0")
+	if len(f0.Collection) != 1 || f0.HasMore || f0.Collection[0]["id"].(float64) != 901 {
+		t.Fatalf("followings tracks = %+v", f0)
 	}
 }
 

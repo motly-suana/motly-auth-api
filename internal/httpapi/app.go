@@ -55,6 +55,8 @@ func (a *App) Routes() http.Handler {
 	mux.HandleFunc("GET /me/likes/tracks", a.session(a.paged("likes_tracks", "/me/likes/tracks")))
 	mux.HandleFunc("GET /me/likes/playlists", a.session(a.paged("likes_playlists", "/me/likes/playlists")))
 	mux.HandleFunc("GET /me/playlists", a.session(a.paged("playlists", "/me/playlists")))
+	mux.HandleFunc("GET /me/feed/tracks", a.session(a.paged("feed_tracks", "/me/feed/tracks")))
+	mux.HandleFunc("GET /me/followings/tracks", a.session(a.paged("followings_tracks", "/me/followings/tracks")))
 
 	mux.HandleFunc("POST /likes/tracks/{urn}", a.session(a.likeTrack))
 	mux.HandleFunc("DELETE /likes/tracks/{urn}", a.session(a.likeTrack))
