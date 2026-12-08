@@ -58,9 +58,11 @@ func (l *Limiter) Allow(key string) bool {
 		b = &bucket{tokens: l.burst, last: now}
 		l.buckets[key] = b
 	}
-	b.tokens += now.Sub(b.last).Seconds() * l.rate
-	if b.tokens > l.burst {
-		b.tokens = l.burst
+	if elapsed := now.Sub(b.last); elapsed > 0 {
+		b.tokens += elapsed.Seconds() * l.rate
+		if b.tokens > l.burst {
+			b.tokens = l.burst
+		}
 	}
 	b.last = now
 	if b.tokens < 1 {
@@ -72,11 +74,31 @@ func (l *Limiter) Allow(key string) bool {
 
 func (l *Limiter) evictBatchLocked(limit int) {
 	removed := 0
+	// Prefer evicting idle/full buckets first so actively throttled keys cannot
+	// bypass rate limits by triggering map-capacity eviction.
+	for k, b := range l.buckets {
+		if b.tokens >= l.burst {
+			delete(l.buckets, k)
+			removed++
+			if removed >= limit {
+				return
+			}
+		}
+	}
+	for k, b := range l.buckets {
+		if b.tokens >= 1 {
+			delete(l.buckets, k)
+			removed++
+			if removed >= limit {
+				return
+			}
+		}
+	}
 	for k := range l.buckets {
 		delete(l.buckets, k)
 		removed++
 		if removed >= limit {
-			break
+			return
 		}
 	}
 }

@@ -106,6 +106,14 @@ func (f *githubFeed) refreshStats(ctx context.Context) {
 	ctx, cancel := context.WithTimeout(ctx, 4*time.Second)
 	defer cancel()
 
+	// Always advance statsUpdated on return (success or failure) so network/decode
+	// errors back off for statsTTL instead of spawning a goroutine per request.
+	defer func() {
+		f.mu.Lock()
+		f.statsUpdated = time.Now()
+		f.mu.Unlock()
+	}()
+
 	req, err := http.NewRequestWithContext(ctx, http.MethodGet, f.repoAPIURL, nil)
 	if err != nil {
 		return
@@ -120,10 +128,7 @@ func (f *githubFeed) refreshStats(ctx context.Context) {
 	defer resp.Body.Close()
 
 	if resp.StatusCode != http.StatusOK {
-		// Back off for a short interval on rate limits so we don't hammer GitHub.
-		f.mu.Lock()
-		f.statsUpdated = time.Now()
-		f.mu.Unlock()
+		_, _ = io.Copy(io.Discard, io.LimitReader(resp.Body, 64<<10))
 		return
 	}
 
@@ -142,7 +147,6 @@ func (f *githubFeed) refreshStats(ctx context.Context) {
 	f.stats.Stars = raw.StargazersCount
 	f.stats.Forks = raw.ForksCount
 	f.stats.Cached = false
-	f.statsUpdated = time.Now()
 	f.mu.Unlock()
 }
 
@@ -190,6 +194,12 @@ func (f *githubFeed) refreshStarSVG(ctx context.Context) {
 	ctx, cancel := context.WithTimeout(ctx, 4*time.Second)
 	defer cancel()
 
+	defer func() {
+		f.mu.Lock()
+		f.starSVGUpdated = time.Now()
+		f.mu.Unlock()
+	}()
+
 	req, err := http.NewRequestWithContext(ctx, http.MethodGet, f.starSVGURL, nil)
 	if err != nil {
 		return
@@ -203,9 +213,7 @@ func (f *githubFeed) refreshStarSVG(ctx context.Context) {
 	defer resp.Body.Close()
 
 	if resp.StatusCode != http.StatusOK {
-		f.mu.Lock()
-		f.starSVGUpdated = time.Now()
-		f.mu.Unlock()
+		_, _ = io.Copy(io.Discard, io.LimitReader(resp.Body, 64<<10))
 		return
 	}
 
@@ -220,6 +228,5 @@ func (f *githubFeed) refreshStarSVG(ctx context.Context) {
 
 	f.mu.Lock()
 	f.starSVG = trimmed
-	f.starSVGUpdated = time.Now()
 	f.mu.Unlock()
 }

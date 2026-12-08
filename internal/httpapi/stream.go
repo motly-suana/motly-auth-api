@@ -190,11 +190,14 @@ func (a *App) directStreamRedirect(r *http.Request, s *store.Session, urn string
 		return "", err
 	}
 	defer resp.Body.Close()
-	if loc := resp.Header.Get("Location"); resp.StatusCode/100 == 3 && loc != "" {
-		if isPreviewURL(loc) {
-			return "", errNoStream
+	if resp.StatusCode/100 == 3 {
+		if target, locErr := resp.Location(); locErr == nil {
+			loc := target.String()
+			if isPreviewURL(loc) {
+				return "", errNoStream
+			}
+			return loc, nil
 		}
-		return loc, nil
 	}
 	if resp.StatusCode == http.StatusNotFound || resp.StatusCode == http.StatusForbidden {
 		return "", errNoStream

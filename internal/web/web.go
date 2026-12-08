@@ -5,6 +5,7 @@ import (
 	"embed"
 	"io/fs"
 	"net/http"
+	"path"
 	"strings"
 )
 
@@ -52,8 +53,14 @@ func RegisterRoutes(mux *http.ServeMux) {
 	})
 
 	mux.Handle("GET /assets/", http.StripPrefix("/assets/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		clean := strings.TrimPrefix(path.Clean("/"+r.URL.Path), "/")
+		info, statErr := fs.Stat(assetsFS, clean)
+		if statErr != nil || info.IsDir() {
+			http.NotFound(w, r)
+			return
+		}
 		// Revalidate JS and CSS on every load (including CDN edges) so UI copy/styles never drift from HTML across deploys.
-		if strings.HasSuffix(r.URL.Path, ".js") || strings.HasSuffix(r.URL.Path, ".css") {
+		if strings.HasSuffix(clean, ".js") || strings.HasSuffix(clean, ".css") {
 			w.Header().Set("Cache-Control", "no-cache")
 			w.Header().Set("CDN-Cache-Control", "no-cache")
 		} else {

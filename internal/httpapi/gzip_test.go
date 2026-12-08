@@ -68,3 +68,51 @@ func TestGzipMiddleware(t *testing.T) {
 		t.Fatalf("stream path compressed unexpectedly: %q", got)
 	}
 }
+
+func TestGzipRejectsQZeroSkipsRangeAndDoesNotCommitStatusOnPanic(t *testing.T) {
+	if acceptsGzip("gzip;q=0.0") || acceptsGzip("gzip;q=0.00") || acceptsGzip("gzip;q=0") {
+		t.Fatalf("acceptsGzip should reject q=0 / q=0.0")
+	}
+	if !acceptsGzip("gzip;q=0.5") {
+		t.Fatalf("acceptsGzip should accept q=0.5")
+	}
+
+	rangeHandler := gzipMiddleware(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
+		w.Header().Set("Content-Type", "text/plain")
+		w.Header().Set("Content-Range", "bytes 0-3/10")
+		w.WriteHeader(http.StatusPartialContent)
+		_, _ = w.Write([]byte("abcd"))
+	}))
+	req := httptest.NewRequest(http.MethodGet, "/assets/app.js", nil)
+	req.Header.Set("Accept-Encoding", "gzip")
+	req.Header.Set("Range", "bytes=0-3")
+	rec := httptest.NewRecorder()
+	rangeHandler.ServeHTTP(rec, req)
+	if rec.Code != http.StatusPartialContent || rec.Header().Get("Content-Encoding") != "" || rec.Body.String() != "abcd" {
+		t.Fatalf("Range response corrupted: code=%d enc=%q body=%q", rec.Code, rec.Header().Get("Content-Encoding"), rec.Body.String())
+	}
+
+	panicking := gzipMiddleware(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
+		w.WriteHeader(http.StatusOK)
+		panic("boom")
+	}))
+	pReq := httptest.NewRequest(http.MethodGet, "/me", nil)
+	pReq.Header.Set("Accept-Encoding", "gzip")
+	pRec := httptest.NewRecorder()
+	recovered := false
+	func() {
+		defer func() {
+			if recover() != nil {
+				recovered = true
+			}
+		}()
+		panicking.ServeHTTP(pRec, pReq)
+	}()
+	if !recovered {
+		t.Fatalf("expected panic to propagate to outer recover middleware")
+	}
+	pRec.WriteHeader(http.StatusInternalServerError)
+	if pRec.Code != http.StatusInternalServerError {
+		t.Fatalf("expected outer 500 after panic unwind, got %d", pRec.Code)
+	}
+}

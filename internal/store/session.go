@@ -1,6 +1,7 @@
 package store
 
 import (
+	"strings"
 	"sync"
 	"time"
 )
@@ -89,4 +90,15 @@ func (s *Session) SetCursor(key, href string) {
 		s.cursors = make(map[string]string)
 	}
 	s.cursors[key] = href
+}
+
+// ClearCursorsPrefix removes all cached pagination cursors whose keys start with prefix.
+func (s *Session) ClearCursorsPrefix(prefix string) {
+	s.curMu.Lock()
+	defer s.curMu.Unlock()
+	for k := range s.cursors {
+		if strings.HasPrefix(k, prefix) {
+			delete(s.cursors, k)
+		}
+	}
 }

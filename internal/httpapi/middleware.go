@@ -90,9 +90,18 @@ func (a *App) chain(next http.Handler) http.Handler {
 
 func (a *App) clientIP(r *http.Request) string {
 	if a.Cfg.TrustProxy {
-		for _, hdr := range []string{"Fly-Client-IP", "CF-Connecting-IP", "X-Real-IP"} {
+		if hdr := a.Cfg.TrustedProxyHeader; hdr != "" {
 			if v := strings.TrimSpace(r.Header.Get(hdr)); v != "" && net.ParseIP(v) != nil {
 				return v
+			}
+		} else {
+			// Check CF-Connecting-IP before Fly-Client-IP so Cloudflare-fronted
+			// deployments (e.g. Railway behind Cloudflare) cannot be spoofed via
+			// an attacker-supplied Fly-Client-IP header.
+			for _, hdr := range []string{"CF-Connecting-IP", "Fly-Client-IP", "X-Real-IP"} {
+				if v := strings.TrimSpace(r.Header.Get(hdr)); v != "" && net.ParseIP(v) != nil {
+					return v
+				}
 			}
 		}
 		if v := r.Header.Get("X-Forwarded-For"); v != "" {

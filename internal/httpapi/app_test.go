@@ -751,6 +751,16 @@ func TestSecurityHeadersAndClientIPHardening(t *testing.T) {
 	if ip := app.clientIP(req); ip != "192.0.2.55" {
 		t.Fatalf("clientIP with Fly-Client-IP = %q, want 192.0.2.55", ip)
 	}
+	// CF-Connecting-IP must beat attacker-spoofed Fly-Client-IP on Cloudflare deployments.
+	req.Header.Set("CF-Connecting-IP", "198.51.100.88")
+	if ip := app.clientIP(req); ip != "198.51.100.88" {
+		t.Fatalf("clientIP with CF-Connecting-IP + Fly-Client-IP = %q, want 198.51.100.88", ip)
+	}
+	appPinned := &App{Cfg: &config.Config{TrustProxy: true, TrustedProxyHeader: "X-Real-IP"}}
+	req.Header.Set("X-Real-IP", "203.0.113.42")
+	if ip := appPinned.clientIP(req); ip != "203.0.113.42" {
+		t.Fatalf("clientIP with TrustedProxyHeader = %q, want 203.0.113.42", ip)
+	}
 }
 
 func TestRootLandingPageAndCSPPolicies(t *testing.T) {

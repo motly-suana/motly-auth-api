@@ -131,7 +131,8 @@ func (a *App) paged(kind, path string) func(http.ResponseWriter, *http.Request, 
 }
 
 func (a *App) fetchPage(r *http.Request, s *store.Session, kind, path string, limit, page int) ([]json.RawMessage, bool, error) {
-	cursorKey := func(p int) string { return fmt.Sprintf("%s|%d|%d", kind, limit, p) }
+	cursorPrefix := fmt.Sprintf("%s|%d|", kind, limit)
+	cursorKey := func(p int) string { return fmt.Sprintf("%s%d", cursorPrefix, p) }
 	first := a.SC.URL(path, url.Values{
 		"limit":               {strconv.Itoa(limit)},
 		"linked_partitioning": {"true"},
@@ -139,10 +140,15 @@ func (a *App) fetchPage(r *http.Request, s *store.Session, kind, path string, li
 	})
 
 	start, cur := 0, first
-	for p := page; p >= 1; p-- {
-		if href, ok := s.Cursor(cursorKey(p)); ok {
-			start, cur = p, href
-			break
+	if page == 0 {
+		// Refreshing page 0 invalidates any stale higher-page cursors from an earlier snapshot.
+		s.ClearCursorsPrefix(cursorPrefix)
+	} else {
+		for p := page; p >= 1; p-- {
+			if href, ok := s.Cursor(cursorKey(p)); ok {
+				start, cur = p, href
+				break
+			}
 		}
 	}
 	for p := start; ; p++ {
@@ -152,6 +158,8 @@ func (a *App) fetchPage(r *http.Request, s *store.Session, kind, path string, li
 		}
 		if next != "" {
 			s.SetCursor(cursorKey(p+1), next)
+		} else {
+			s.ClearCursorsPrefix(cursorPrefix)
 		}
 		if p == page {
 			return items, next != "", nil

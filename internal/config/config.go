@@ -32,11 +32,12 @@ type Config struct {
 	DataDir       string
 	UpstashURL    string
 	UpstashToken  string
-	SessionTTL    time.Duration
-	LoginTTL      time.Duration
-	TrustProxy    bool
-	AuthBaseURL   string
-	APIBaseURL    string
+	SessionTTL         time.Duration
+	LoginTTL           time.Duration
+	TrustProxy         bool
+	TrustedProxyHeader string // optional explicit proxy IP header (e.g. CF-Connecting-IP)
+	AuthBaseURL        string
+	APIBaseURL         string
 }
 
 // RedirectURI is the OAuth callback that must be registered on the SoundCloud app.
@@ -62,9 +63,10 @@ func Load(getenv func(string) string) (*Config, error) {
 		DataDir:       get("DATA_DIR", ""),
 		UpstashURL:    strings.TrimRight(get("UPSTASH_REDIS_REST_URL", ""), "/"),
 		UpstashToken:  get("UPSTASH_REDIS_REST_TOKEN", ""),
-		AuthBaseURL:   strings.TrimRight(get("SC_AUTH_BASE_URL", DefaultAuthBaseURL), "/"),
-		APIBaseURL:    strings.TrimRight(get("SC_API_BASE_URL", DefaultAPIBaseURL), "/"),
-		TrustProxy:    strings.EqualFold(get("TRUST_PROXY", "true"), "true"),
+		AuthBaseURL:        strings.TrimRight(get("SC_AUTH_BASE_URL", DefaultAuthBaseURL), "/"),
+		APIBaseURL:         strings.TrimRight(get("SC_API_BASE_URL", DefaultAPIBaseURL), "/"),
+		TrustProxy:         strings.EqualFold(get("TRUST_PROXY", "true"), "true"),
+		TrustedProxyHeader: get("TRUSTED_PROXY_HEADER", ""),
 	}
 
 	// Only SoundCloud app credentials are strictly required on host env; all fixed settings have defaults.

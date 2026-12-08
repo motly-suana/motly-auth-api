@@ -137,7 +137,10 @@ func (c *Client) postToken(ctx context.Context, form url.Values) (*TokenSet, err
 		return nil, err
 	}
 	defer resp.Body.Close()
-	body, _ := io.ReadAll(io.LimitReader(resp.Body, 1<<20))
+	body, err := io.ReadAll(io.LimitReader(resp.Body, 1<<20))
+	if err != nil {
+		return nil, err
+	}
 
 	if resp.StatusCode != http.StatusOK {
 		var e struct {
@@ -169,7 +172,13 @@ func (c *Client) ExchangeCode(ctx context.Context, code, verifier string) (*Toke
 
 // refreshLocked refreshes tokens; the caller must hold the session's refresh lock.
 func (c *Client) refreshLocked(ctx context.Context, s *store.Session, stale string) (string, error) {
-	if c.store.ReloadSession(ctx, s, stale) {
+	// Detach from the caller's request context BEFORE posting to /oauth/token so a
+	// mid-refresh client disconnect never aborts after SoundCloud rotates the
+	// single-use refresh token and drops the new token before PersistSession runs.
+	rctx, cancel := context.WithTimeout(context.WithoutCancel(ctx), 15*time.Second)
+	defer cancel()
+
+	if c.store.ReloadSession(rctx, s, stale) {
 		acc, _, _ := s.Tokens()
 		return acc, nil
 	}
@@ -181,10 +190,16 @@ func (c *Client) refreshLocked(ctx context.Context, s *store.Session, stale stri
 	form := url.Values{}
 	form.Set("grant_type", "refresh_token")
 	form.Set("refresh_token", refresh)
-	ts, err := c.postToken(ctx, form)
+	ts, err := c.postToken(rctx, form)
 	if err != nil {
 		var te *TokenError
 		if errors.As(err, &te) && te.Revoked() {
+			// Another replica may have rotated the single-use refresh token concurrently;
+			// reload before deleting so we never wipe a freshly rotated valid session.
+			if c.store.ReloadSession(rctx, s, stale) {
+				acc, _, _ := s.Tokens()
+				return acc, nil
+			}
 			c.store.DeleteSession(s.ID)
 			return "", ErrSessionRevoked
 		}
@@ -194,11 +209,7 @@ func (c *Client) refreshLocked(ctx context.Context, s *store.Session, stale stri
 		ts.Refresh = refresh
 	}
 	s.SetTokens(ts.Access, ts.Refresh, time.Now().Add(ts.ExpiresIn))
-	// Detach from the caller's request context so a mid-refresh client disconnect
-	// never drops a rotated single-use refresh token before it reaches the store.
-	pctx, cancel := context.WithTimeout(context.WithoutCancel(ctx), 5*time.Second)
-	defer cancel()
-	_ = c.store.PersistSession(pctx, s)
+	_ = c.store.PersistSession(rctx, s)
 	return ts.Access, nil
 }
 
@@ -276,6 +287,7 @@ func (c *Client) Do(ctx context.Context, s *store.Session, r Request) (*http.Res
 	if err != nil || resp.StatusCode != http.StatusUnauthorized {
 		return resp, err
 	}
+	_, _ = io.Copy(io.Discard, io.LimitReader(resp.Body, 64<<10))
 	resp.Body.Close()
 	token, err = c.forceRefresh(ctx, s, token)
 	if err != nil {

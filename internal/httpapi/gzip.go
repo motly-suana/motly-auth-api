@@ -4,6 +4,7 @@ import (
 	"compress/gzip"
 	"io"
 	"net/http"
+	"strconv"
 	"strings"
 	"sync"
 )
@@ -20,7 +21,7 @@ var gzipWriterPool = sync.Pool{
 // image formats (WebP/PNG/JPEG) are passed through untouched.
 func gzipMiddleware(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		if r.Method == http.MethodHead || !acceptsGzip(r.Header.Get("Accept-Encoding")) {
+		if r.Method == http.MethodHead || r.Header.Get("Range") != "" || !acceptsGzip(r.Header.Get("Accept-Encoding")) {
 			next.ServeHTTP(w, r)
 			return
 		}
@@ -30,20 +31,29 @@ func gzipMiddleware(next http.Handler) http.Handler {
 		}
 
 		gw := &gzipResponseWriter{ResponseWriter: w}
-		defer gw.Close()
+		completed := false
+		defer func() { gw.Close(completed) }()
 		next.ServeHTTP(gw, r)
+		completed = true
 	})
 }
 
 func acceptsGzip(header string) bool {
 	for _, part := range strings.Split(header, ",") {
 		enc := strings.TrimSpace(part)
-		name, params, _ := strings.Cut(enc, ";")
+		name, params, hasParams := strings.Cut(enc, ";")
 		if !strings.EqualFold(strings.TrimSpace(name), "gzip") {
 			continue
 		}
-		if strings.Contains(strings.ToLower(params), "q=0") && !strings.Contains(strings.ToLower(params), "q=0.") {
-			return false
+		if hasParams {
+			for _, p := range strings.Split(params, ";") {
+				k, v, ok := strings.Cut(strings.TrimSpace(p), "=")
+				if ok && strings.EqualFold(strings.TrimSpace(k), "q") {
+					if q, err := strconv.ParseFloat(strings.TrimSpace(v), 64); err == nil && q <= 0 {
+						return false
+					}
+				}
+			}
 		}
 		return true
 	}
@@ -85,11 +95,11 @@ func (w *gzipResponseWriter) decide(status int, sample []byte) {
 	w.status = status
 
 	h := w.Header()
-	if status == http.StatusNoContent || status == http.StatusNotModified || (status >= 100 && status < 200) {
+	if status == http.StatusNoContent || status == http.StatusNotModified || status == http.StatusPartialContent || (status >= 100 && status < 200) {
 		w.ResponseWriter.WriteHeader(status)
 		return
 	}
-	if h.Get("Content-Encoding") != "" {
+	if h.Get("Content-Encoding") != "" || h.Get("Content-Range") != "" {
 		w.ResponseWriter.WriteHeader(status)
 		return
 	}
@@ -120,7 +130,11 @@ func (w *gzipResponseWriter) WriteHeader(code int) {
 	if w.decided {
 		return
 	}
-	if code == http.StatusNoContent || code == http.StatusNotModified || (code >= 100 && code < 200) {
+	if code >= 100 && code < 200 {
+		w.ResponseWriter.WriteHeader(code)
+		return
+	}
+	if code == http.StatusNoContent || code == http.StatusNotModified || code == http.StatusPartialContent {
 		w.decide(code, nil)
 		return
 	}
@@ -141,8 +155,22 @@ func (w *gzipResponseWriter) Write(p []byte) (int, error) {
 	return w.ResponseWriter.Write(p)
 }
 
-func (w *gzipResponseWriter) Close() {
-	if !w.decided && w.status != 0 {
+func (w *gzipResponseWriter) Flush() {
+	if !w.decided {
+		status := w.status
+		if status == 0 {
+			status = http.StatusOK
+		}
+		w.decide(status, nil)
+	}
+	if w.gz != nil {
+		_ = w.gz.Flush()
+	}
+	_ = http.NewResponseController(w.ResponseWriter).Flush()
+}
+
+func (w *gzipResponseWriter) Close(commitBufferedStatus bool) {
+	if commitBufferedStatus && !w.decided && w.status != 0 {
 		w.ResponseWriter.WriteHeader(w.status)
 		w.decided = true
 	}

@@ -116,6 +116,61 @@ func TestRefreshPersistsRotatedTokenEvenIfCallerContextCancels(t *testing.T) {
 	}
 }
 
+func TestRefreshRevokedReloadsConcurrentlyRotatedSessionInsteadOfDeleting(t *testing.T) {
+	key := sha256.Sum256([]byte("test-key-32-bytes-long-0123456789"))
+	remote := &ctxCheckingRemote{}
+
+	// Replica A and Replica B share the same remote backend.
+	stA := store.New(10*time.Minute, 24*time.Hour)
+	stA.ConfigurePersistence(key, remote)
+	stB := store.New(10*time.Minute, 24*time.Hour)
+	stB.ConfigurePersistence(key, remote)
+
+	sessA, err := stA.CreateSession("stale-access", "single-use-refresh-1", -time.Minute)
+	if err != nil {
+		t.Fatalf("CreateSession: %v", err)
+	}
+	sessB, ok := stB.GetSession(sessA.ID)
+	if !ok {
+		t.Fatalf("Replica B did not load session from remote")
+	}
+
+	// Simulate Replica A succeeding and persisting the rotated token while Replica B's
+	// /oauth/token call is in flight and gets 400 invalid_grant.
+	authSrv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		sessA.SetTokens("fresh-access-from-A", "single-use-refresh-2", time.Now().Add(time.Hour))
+		_ = stA.PersistSession(context.Background(), sessA)
+		w.WriteHeader(http.StatusBadRequest)
+		_, _ = w.Write([]byte(`{"error":"invalid_grant"}`))
+	}))
+	defer authSrv.Close()
+
+	scB, err := New(Config{
+		ClientID:     "cid",
+		ClientSecret: "csec",
+		RedirectURI:  authSrv.URL + "/auth/callback",
+		AuthBase:     authSrv.URL,
+		APIBase:      authSrv.URL,
+	}, stB)
+	if err != nil {
+		t.Fatalf("New: %v", err)
+	}
+
+	tok, err := scB.freshToken(context.Background(), sessB)
+	if err != nil {
+		t.Fatalf("expected reload fallback instead of revocation error, got: %v", err)
+	}
+	if tok != "fresh-access-from-A" {
+		t.Fatalf("got token %q, want fresh-access-from-A", tok)
+	}
+	remote.mu.Lock()
+	_, stillPresent := remote.blobs[sessA.ID]
+	remote.mu.Unlock()
+	if !stillPresent {
+		t.Fatalf("Replica B deleted Replica A's freshly rotated session from remote backend!")
+	}
+}
+
 type roundTripFunc func(*http.Request) (*http.Response, error)
 
 func (f roundTripFunc) RoundTrip(r *http.Request) (*http.Response, error) { return f(r) }
