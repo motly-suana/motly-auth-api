@@ -2,6 +2,8 @@
   const dict = {
     en: {
       skip: "Skip to content",
+      nav_live: "Live Audio",
+      nav_themes: "Themes",
       nav_bench: "Benchmarks",
       nav_showcase: "Showcase",
       nav_arch: "Architecture",
@@ -17,10 +19,49 @@
       hero_lead:
         "MotlySCL is a pure Native Rust SoundCloud desktop app for Windows, Linux & macOS \u2014 featuring Wi-Fi Speakers (Google Cast & DLNA), Discord Rich Presence, 14 modular performance toggles, non-DRM Go+ HQ (256kbps AAC/Opus/AES-128 HLS) streaming, 30s official previews for Widevine CENC tracks, 10-band EQ, DPAPI / Secret Service / ChaCha20-Poly1305 credential protection, and a 2.0\u20138 MB tray footprint.",
       cta_download: "Download (.exe / AppImage / .dmg)",
+      cta_listen: "Try Live Audio + EQ",
       cta_repo: "MotlySCL on GitHub",
       cta_api_repo: "Gateway API Source",
       hero_meta:
         "GPL-3.0 (MIT attribution) \u00b7 Pure Rust OpenGL & Go stdlib \u00b7 Zero Electron \u00b7 Zero WebView2",
+      pause_ticker: "Pause",
+      play_ticker: "Resume",
+      live_eyebrow: "Interactive Audio Engine",
+      live_title: "Hear the real 10-band EQ & synced lyrics.",
+      live_lede:
+        "Press Play to hear an actual 30-second audio preview of Modern Talking \u2014 Cheri Cheri Lady routed live through 10 Web Audio RBJ biquad filters, a real-time FFT spectrum analyzer, and clickable time-synced lyrics.",
+      audio_ready: "Ready \u00b7 Click Play for real sound + live 10-band EQ",
+      audio_loading: "Decoding MP3 through 10-band Web Audio EQ...",
+      audio_playing: "Playing live \u00b7 Web Audio 10-band Biquad DSP active",
+      audio_paused: "Paused \u00b7 Press Play or click any lyric line",
+      audio_error: "Could not decode audio preview in this browser.",
+      lyrics_tip: "Click any line to seek",
+      eq_live_title: "Live 10-Band RBJ Biquad EQ (31 Hz \u2013 16 kHz)",
+      eq_desc_flat: "Flat \u00b7 Transparent reference response (0 dB across all bands)",
+      eq_desc_bass: "Bass Boost \u00b7 Deep sub-bass punch (+7.5 dB @ 31\u201362 Hz) with Auto-Headroom",
+      eq_desc_club: "Club \u00b7 Warm punchy bass + crisp hi-hat air",
+      eq_desc_vocal: "Vocal \u00b7 Forward presence (+6 dB @ 1\u20132 kHz) for crisp lyrics",
+      eq_desc_night: "Late Night \u00b7 Gentle low-end warmth, tamed upper treble",
+      themes_eyebrow: "6 Native Materials & Themes",
+      themes_title: "True Liquid Glass, OLED Black, and 4 studio palettes.",
+      themes_lede:
+        "Click any theme card below to transform the entire website's optical material live \u2014 from refractive Liquid Glass with chromatic specular rims to pitch-black OLED and zero-blur Flat Minimal.",
+      th_liquid_d: "Refractive glass \u00b7 caustic rim",
+      th_oled_d: "Pure #000000 \u00b7 razor ember",
+      th_navy_d: "Deep sapphire \u00b7 cyan ice",
+      th_nord_d: "Polar frost \u00b7 aurora slate",
+      th_rose_d: "Twilight velvet \u00b7 rose iris",
+      th_flat_d: "Zero-blur matte \u00b7 crisp UI",
+      vu_mode_tray: "Tray Idle",
+      vu_mode_play: "Playing Audio",
+      vu_mode_size: "Binary Size",
+      vu_replay: "Replay meter",
+      vu_foot_tray:
+        "LED scale: each lit segment represents ~12 MB working set. Lower bar = cleaner background audio footprint.",
+      vu_foot_play:
+        "LED scale: active open-window playback snapshot (each segment ~15 MB). MotlySCL stays under 90 MB.",
+      vu_foot_size:
+        "LED scale: portable binary footprint (each segment ~6 MiB). MotlySCL ships without an embedded browser.",
       stats_heading: "Key measurements",
       stat_tray: "RAM in system tray (0% CPU)",
       stat_play: "RAM with window open (under 90 MB)",
@@ -93,6 +134,10 @@
       arch_title: "What is motlysuana.org?",
       arch_lede:
         "You are visiting the primary OAuth 2.1 (PKCE) & API gateway built in pure Go stdlib (net/http) with zero third-party Go dependencies. Audio bytes never pass through this server \u2014 stream requests 302-redirect directly to SoundCloud's CDN.",
+      node_gl: "Native GPU UI \u00b7 0% idle CPU",
+      node_audio: "256k AAC / Opus / HLS DSP",
+      node_gw: "Go PKCE OAuth \u00b7 AES-256-GCM",
+      node_cdn: "HTTP 302 direct \u00b7 0 proxy bytes",
       arch_client_p:
         "Standalone OpenGL native UI (winit + glutin + egui_glow) for Windows, Linux, and macOS paired with rodio/symphonia and rustls. Connects directly to SoundCloud (oauth_token), or uses motlysuana.org for 1-click browser sign-in.",
       arch_sec_link: "Read Security Policy (SECURITY.md) \u2192",
@@ -101,7 +146,8 @@
       arch_api_p:
         "Seals OAuth tokens at rest with AES-256-GCM (random nonce), never logs tokens or query strings, revokes immediately on POST /auth/logout, enforces strict SSRF allowlists, and 302-redirects streams straight to SoundCloud CDNs.",
       dl_title: "Download MotlySCL v1.8.1",
-      dl_sub: "Portable Windows x64 MSVC (.exe), Linux x86_64 AppImage (GLIBC 2.30+ \u00b7 PipeWire/ALSA safe) & macOS 11+ Universal (.dmg / .zip) \u00b7 Includes Discord Rich Presence \u00b7 No installer required",
+      dl_sub:
+        "Portable Windows x64 MSVC (.exe), Linux x86_64 AppImage (GLIBC 2.30+ \u00b7 PipeWire/ALSA safe) & macOS 11+ Universal (.dmg / .zip) \u00b7 Includes Discord Rich Presence \u00b7 No installer required",
       dl_btn: "Download Latest Release",
       dl_vt_win: "SHA-256 v1.8.1 (Windows .exe)",
       dl_vt_linux: "SHA-256 v1.8.1 (Linux AppImage)",
@@ -115,10 +161,10 @@
       privacy_h1: "Privacy Policy",
       terms_h1: "Terms of Use & Service",
       legal_updated: "Last Updated: December 7, 2026 \u00b7 Applies to MotlySCL & motlysuana.org (motly-auth-api)",
-      cli_cap: "CLI Install · SHA-256 Verified",
-      cli_win_note: "Installs verified motly-scl.exe → %LOCALAPPDATA%\\Programs\\MotlySCL",
-      cli_mac_note: "Installs verified Universal app → /Applications/MotlySCL.app",
-      cli_linux_note: "Installs verified AppImage → ~/.local/bin/motly-scl",
+      cli_cap: "CLI Install \u00b7 SHA-256 Verified",
+      cli_win_note: "Installs verified motly-scl.exe \u2192 %LOCALAPPDATA%\\Programs\\MotlySCL",
+      cli_mac_note: "Installs verified Universal app \u2192 /Applications/MotlySCL.app",
+      cli_linux_note: "Installs verified AppImage \u2192 ~/.local/bin/motly-scl",
       build_cap: "Build natively from source (Cargo / macOS Universal script)",
       copy_btn: "Copy",
       copied_short: "Copied",
@@ -128,12 +174,11 @@
       contrib_title: "Star History & Contributors",
       contrib_lede:
         "Built in the open under GPL-3.0. Every merged pull request keeps full author commit attribution and is credited here alongside our GitHub Star History and Contributors graph.",
-      themes_strip_label: "6 Native Themes:",
       star_title: "GitHub Star History",
-      star_sub: "Live growth chart for motly-suana/MotlySCL — cached server-side with zero third-party browser tracking.",
+      star_sub: "Live growth chart for motly-suana/MotlySCL \u2014 cached server-side with zero third-party browser tracking.",
       star_label: "Stars",
       fork_label: "Forks",
-      star_cta: "Star on GitHub →",
+      star_cta: "Star on GitHub \u2192",
       contrib_role_owner: "Creator & Maintainer",
       contrib_owner_p:
         "Designed and architected MotlySCL's zero-spin OpenGL engine, audio seek/HLS decoder pipeline, Windows DPAPI hardening, on-demand font/memory optimization, and the open-source Go OAuth 2.1 gateway (motly-auth-api).",
@@ -179,6 +224,8 @@
     },
     vi: {
       skip: "Chuy\u1ec3n t\u1edbi n\u1ed9i dung ch\u00ednh",
+      nav_live: "Nghe th\u1eed",
+      nav_themes: "Ch\u1ee7 \u0111\u1ec1",
       nav_bench: "\u0110o RAM",
       nav_showcase: "Giao di\u1ec7n",
       nav_arch: "Ki\u1ebfn tr\u00fac",
@@ -194,10 +241,49 @@
       hero_lead:
         "MotlySCL l\u00e0 tr\u00ecnh nghe nh\u1ea1c SoundCloud thu\u1ea7n Native Rust cho Windows, Linux & macOS \u2014 h\u1ed7 tr\u1ee3 Loa Wi-Fi (Google Cast & DLNA), Discord Rich Presence, 14 c\u00f4ng t\u1eafc hi\u1ec7u n\u0103ng \u0111\u1ed9c l\u1eadp, nh\u1ea1c th\u01b0\u1eddng & Go+ HQ 256kbps kh\u00f4ng DRM, Equalizer 10 d\u1ea3i, m\u00e3 h\u00f3a DPAPI / Secret Service / ChaCha20-Poly1305 v\u1edbi m\u1ee9c RAM ch\u1ec9 2.0\u20138 MB khi \u1ea9n khay.",
       cta_download: "T\u1ea3i v\u1ec1 (.exe / AppImage / .dmg)",
+      cta_listen: "Nghe th\u1eed nh\u1ea1c & EQ",
       cta_repo: "Source MotlySCL",
       cta_api_repo: "Source Gateway API",
       hero_meta:
         "GPL-3.0 (k\u00e8m th\u00f4ng b\u00e1o MIT g\u1ed1c) \u00b7 Thu\u1ea7n Rust OpenGL & Go stdlib \u00b7 Kh\u00f4ng Electron \u00b7 Kh\u00f4ng WebView2",
+      pause_ticker: "D\u1eebng",
+      play_ticker: "Ch\u1ea1y",
+      live_eyebrow: "Tr\u1ea3i nghi\u1ec7m \u00c2m thanh Th\u1ef1c",
+      live_title: "Nghe th\u1eed Equalizer 10 d\u1ea3i & l\u1eddi b\u00e0i h\u00e1t \u0111\u1ed3ng b\u1ed9.",
+      live_lede:
+        "B\u1ea5m Ph\u00e1t \u0111\u1ec3 nghe b\u1ea3n nh\u1ea1c th\u1eadt 30 gi\u00e2y Modern Talking \u2014 Cheri Cheri Lady \u0111i qua 10 b\u1ed9 l\u1ecdc RBJ Biquad Web Audio th\u1ef1c, ph\u1ed5 FFT th\u1eddi gian th\u1ef1c v\u00e0 l\u1eddi b\u00e0i h\u00e1t b\u1ea5m \u0111\u1ec3 tua.",
+      audio_ready: "S\u1eb5n s\u00e0ng \u00b7 B\u1ea5m Ph\u00e1t \u0111\u1ec3 nghe nh\u1ea1c th\u1eadt + EQ 10 d\u1ea3i",
+      audio_loading: "\u0110ang gi\u1ea3i m\u00e3 MP3 qua 10 b\u1ed9 l\u1ecdc EQ Web Audio...",
+      audio_playing: "\u0110ang ph\u00e1t tr\u1ef1c ti\u1ebfp \u00b7 DSP EQ 10 d\u1ea3i \u0111ang ho\u1ea1t \u0111\u1ed9ng",
+      audio_paused: "\u0110\u00e3 t\u1ea1m d\u1eebng \u00b7 B\u1ea5m Ph\u00e1t ho\u1eb7c ch\u1ecdn d\u00f2ng l\u1eddi b\u00e0i h\u00e1t",
+      audio_error: "Tr\u00ecnh duy\u1ec7t kh\u00f4ng th\u1ec3 gi\u1ea3i m\u00e3 \u0111o\u1ea1n nh\u1ea1c th\u1eed.",
+      lyrics_tip: "B\u1ea5m d\u00f2ng b\u1ea5t k\u1ef3 \u0111\u1ec3 tua",
+      eq_live_title: "Equalizer 10 D\u1ea3i RBJ Tr\u1ef1c Ti\u1ebfp (31 Hz \u2013 16 kHz)",
+      eq_desc_flat: "Flat \u00b7 \u00c2m thanh nguy\u00ean b\u1ea3n (0 dB tr\u00ean c\u1ea3 10 d\u1ea3i)",
+      eq_desc_bass: "Bass Boost \u00b7 Si\u00eau tr\u1ea7m m\u1ea1nh m\u1ebd (+7.5 dB @ 31\u201362 Hz) c\u00f3 Auto-Headroom",
+      eq_desc_club: "Club \u00b7 Bass ch\u1eafc \u1ea5m + d\u1ea3i cao s\u00e1ng s\u1eafc n\u00e9t",
+      eq_desc_vocal: "Vocal \u00b7 N\u1ed5i b\u1eadt gi\u1ecdng h\u00e1t (+6 dB @ 1\u20132 kHz)",
+      eq_desc_night: "Late Night \u00b7 \u00c2m thanh \u00eam \u00e1i ban \u0111\u00eam, gi\u1ea3m treble g\u1eaft",
+      themes_eyebrow: "6 Ch\u1ea5t Li\u1ec7u & Giao Di\u1ec7n G\u1ed1c",
+      themes_title: "K\u00ednh l\u1ecfng Liquid Glass, OLED \u0110en v\u00e0 4 b\u1ed9 m\u00e0u studio.",
+      themes_lede:
+        "B\u1ea5m ch\u1ecdn b\u1ea5t k\u1ef3 th\u1ebb ch\u1ee7 \u0111\u1ec1 n\u00e0o \u0111\u1ec3 \u0111\u1ed5i ch\u1ea5t li\u1ec7u quang h\u1ecdc to\u00e0n trang ngay l\u1eadp t\u1ee9c \u2014 t\u1eeb k\u00ednh l\u1ecfng Liquid Glass ph\u1ea3n x\u1ea1 vi\u1ec1n s\u00e1ng t\u1edbi OLED #000000 v\u00e0 Flat Minimal.",
+      th_liquid_d: "K\u00ednh l\u1ecfng ph\u1ea3n x\u1ea1 \u00b7 vi\u1ec1n s\u00e1ng",
+      th_oled_d: "\u0110en tuy\u1ec1n #000 \u00b7 s\u1eafc n\u00e9t",
+      th_navy_d: "Xanh \u0111\u1ea1i d\u01b0\u01a1ng \u00b7 b\u0103ng cyan",
+      th_nord_d: "B\u1eafc C\u1ef1c \u00b7 s\u01b0\u01a1ng m\u1edd",
+      th_rose_d: "Nhung t\u00edm \u00b7 h\u1ed3ng ho\u00e0ng h\u00f4n",
+      th_flat_d: "Ph\u1eb3ng t\u1ed1i gi\u1ea3n \u00b7 kh\u00f4ng m\u1edd",
+      vu_mode_tray: "\u1ea8n khay (Idle)",
+      vu_mode_play: "\u0110ang ph\u00e1t nh\u1ea1c",
+      vu_mode_size: "Dung l\u01b0\u1ee3ng file",
+      vu_replay: "Ch\u1ea1y l\u1ea1i thanh \u0111o",
+      vu_foot_tray:
+        "Thang LED: m\u1ed7i \u0111\u00e8n t\u01b0\u01a1ng \u0111\u01b0\u01a1ng ~12 MB RAM. Thanh c\u00e0ng ng\u1eafn c\u00e0ng nh\u1eb9 m\u00e1y khi ch\u1ea1y n\u1ec1n.",
+      vu_foot_play:
+        "Thang LED: \u0111o khi m\u1edf c\u1eeda s\u1ed5 ph\u00e1t nh\u1ea1c (m\u1ed7i \u0111\u00e8n ~15 MB). MotlySCL lu\u00f4n gi\u1eef d\u01b0\u1edbi 90 MB.",
+      vu_foot_size:
+        "Thang LED: dung l\u01b0\u1ee3ng g\u00f3i portable (m\u1ed7i \u0111\u00e8n ~6 MiB). MotlySCL kh\u00f4ng k\u00e8m nh\u00e2n tr\u00ecnh duy\u1ec7t.",
       stats_heading: "Th\u00f4ng s\u1ed1 \u0111o \u0111\u1ea1c th\u1ef1c t\u1ebf",
       stat_tray: "RAM khi \u1ea9n khay h\u1ec7 th\u1ed1ng (0% CPU)",
       stat_play: "RAM khi m\u1edf c\u1eeda s\u1ed5 (d\u01b0\u1edbi 90 MB)",
@@ -225,7 +311,7 @@
       row_dl: "Dung l\u01b0\u1ee3ng t\u1ea3i xu\u1ed1ng",
       val_dl: "10.47 MiB (.exe) \u00b7 9.02 MiB (AppImage) \u00b7 11.26 MiB (.dmg)",
       web_dl: "C\u1ea7n c\u00e0i tr\u00ecnh duy\u1ec7t",
-      elec_dl: "B\u1ed9 c\u00e0i k\u00e8m runtime \u0111\u1ea7y \u0111\u0129a",
+      elec_dl: "B\u1ed9 c\u00e0i k\u00e8m runtime \u0111\u1ea7y \u0111\u1ee7",
       row_disk: "Dung l\u01b0\u1ee3ng tr\u00ean \u1ed5 \u0111\u0129a",
       val_disk: "10.47 MiB (.exe) / 9.02 MiB (AppImage) / 10.47 MiB (.zip)",
       web_disk: "B\u1ed9 c\u00e0i tr\u00ecnh duy\u1ec7t + cache",
@@ -270,6 +356,10 @@
       arch_title: "motlysuana.org l\u00e0 trang g\u00ec?",
       arch_lede:
         "B\u1ea1n \u0111ang truy c\u1eadp c\u1ed5ng OAuth 2.1 (PKCE) & API Gateway ch\u00ednh ch\u1ee7 vi\u1ebft b\u1eb1ng Go thu\u1ea7n stdlib (net/http, kh\u00f4ng th\u01b0 vi\u1ec7n ngo\u00e0i). D\u1eef li\u1ec7u nh\u1ea1c kh\u00f4ng bao gi\u1edd \u0111i qua server n\u00e0y \u2014 request stream ch\u1ec9 tr\u1ea3 302 tr\u1ef1c ti\u1ebfp v\u1ec1 CDN SoundCloud.",
+      node_gl: "Giao di\u1ec7n GPU thu\u1ea7n \u00b7 0% CPU r\u1ea3nh",
+      node_audio: "Gi\u1ea3i m\u00e3 256k AAC / Opus / HLS",
+      node_gw: "Go PKCE OAuth \u00b7 AES-256-GCM",
+      node_cdn: "HTTP 302 th\u1eb3ng \u00b7 0 byte proxy",
       arch_client_p:
         "\u1ee8ng d\u1ee5ng desktop OpenGL \u0111\u1ed9c l\u1eadp (winit + glutin + egui_glow) cho Windows, Linux & macOS k\u1ebft h\u1ee3p rodio/symphonia v\u00e0 rustls. K\u1ebft n\u1ed1i th\u1eb3ng t\u1edbi SoundCloud (oauth_token), ho\u1eb7c qua motlysuana.org khi \u0111\u0103ng nh\u1eadp 1-click.",
       arch_sec_link: "\u0110\u1ecdc Ch\u00ednh s\u00e1ch B\u1ea3o m\u1eadt (SECURITY.md) \u2192",
@@ -278,7 +368,8 @@
       arch_api_p:
         "M\u00e3 h\u00f3a OAuth token b\u1eb1ng AES-256-GCM (nonce ng\u1eabu nhi\u00ean), kh\u00f4ng bao gi\u1edd ghi log token/query string, x\u00f3a phi\u00ean ngay khi POST /auth/logout, ch\u1eb7n SSRF v\u00e0 tr\u1ea3 HTTP 302 th\u1eb3ng t\u1edbi CDN SoundCloud.",
       dl_title: "T\u1ea3i MotlySCL v1.8.1",
-      dl_sub: "B\u1ea3n portable Windows x64 MSVC (.exe), Linux x86_64 AppImage (GLIBC 2.30+ \u00b7 Chu\u1ea9n PipeWire/ALSA) & macOS 11+ Universal (.dmg / .zip) \u00b7 K\u00e8m Discord Rich Presence \u00b7 Kh\u00f4ng c\u1ea7n c\u00e0i \u0111\u1eb7t",
+      dl_sub:
+        "B\u1ea3n portable Windows x64 MSVC (.exe), Linux x86_64 AppImage (GLIBC 2.30+ \u00b7 Chu\u1ea9n PipeWire/ALSA) & macOS 11+ Universal (.dmg / .zip) \u00b7 K\u00e8m Discord Rich Presence \u00b7 Kh\u00f4ng c\u1ea7n c\u00e0i \u0111\u1eb7t",
       dl_btn: "T\u1ea3i b\u1ea3n ph\u00e1t h\u00e0nh m\u1edbi nh\u1ea5t",
       dl_vt_win: "SHA-256 v1.8.1 (Windows .exe)",
       dl_vt_linux: "SHA-256 v1.8.1 (Linux AppImage)",
@@ -305,7 +396,6 @@
       contrib_title: "L\u1ecbch s\u1eed Sao & \u0110\u00f3ng g\u00f3p",
       contrib_lede:
         "Ph\u00e1t tri\u1ec3n c\u00f4ng khai theo gi\u1ea5y ph\u00e9p GPL-3.0. M\u1ecdi Pull Request \u0111\u01b0\u1ee3c g\u1ed9p \u0111\u1ec1u gi\u1eef nguy\u00ean t\u00e1c gi\u1ea3 commit v\u00e0 \u0111\u01b0\u1ee3c ghi nh\u1eadn tr\u1ef1c ti\u1ebfp t\u1ea1i \u0111\u00e2y c\u00f9ng bi\u1ec3u \u0111\u1ed3 GitHub Star History v\u00e0 Contributors.",
-      themes_strip_label: "6 Giao di\u1ec7n g\u1ed1c:",
       star_title: "Bi\u1ec3u \u0111\u1ed3 Sao GitHub (Star History)",
       star_sub: "Bi\u1ec3u \u0111\u1ed3 t\u0103ng tr\u01b0\u1edfng c\u1ee7a motly-suana/MotlySCL \u2014 cache ngay t\u1ea1i server, kh\u00f4ng theo d\u00f5i b\u00ean th\u1ee9 ba tr\u00ean tr\u00ecnh duy\u1ec7t.",
       star_label: "Sao",
@@ -358,6 +448,18 @@
 
   let curLang = "en";
   let liveSessions = null;
+  let curVuMode = "tray";
+  let curEqPreset = "club";
+  let curAudioState = "ready";
+
+  const themeNames = {
+    liquid: "Liquid Glass",
+    oled: "OLED Pitch Black",
+    navy: "Midnight Navy",
+    nord: "Nord Arctic",
+    rose: "Ros\u00e9 Pine",
+    flat: "Flat Minimal"
+  };
 
   function applyLang(lang, persist) {
     curLang = lang === "vi" ? "vi" : "en";
@@ -365,9 +467,7 @@
     const t = dict[curLang];
     const page = document.body ? document.body.getAttribute("data-page") : "";
     const nextTitle = page === "privacy" ? t.privacy_title : page === "terms" ? t.terms_title : t.page_title;
-    if (nextTitle) {
-      document.title = nextTitle;
-    }
+    if (nextTitle) document.title = nextTitle;
 
     document.querySelectorAll("[data-lang-view]").forEach((el) => {
       el.hidden = el.getAttribute("data-lang-view") !== curLang;
@@ -375,9 +475,7 @@
 
     document.querySelectorAll("[data-i18n]").forEach((el) => {
       const k = el.getAttribute("data-i18n");
-      if (t[k]) {
-        el.textContent = t[k];
-      }
+      if (t[k]) el.textContent = t[k];
     });
 
     const toggle = document.getElementById("lang-toggle");
@@ -389,26 +487,457 @@
         curLang === "en" ? "Switch language to Vietnamese" : "Chuy\u1ec3n giao di\u1ec7n sang ti\u1ebfng Anh"
       );
     }
+
     if (persist) {
       try {
         localStorage.setItem("motly_lang", curLang);
       } catch {}
     }
+
     renderGatewayBadge();
+    syncVuFoot();
+    syncEqDesc();
+    syncAudioStatus();
+    syncMarqueeLabel();
   }
 
   function renderGatewayBadge() {
     const badge = document.getElementById("gateway-status");
     if (!badge) return;
     const t = dict[curLang];
-    if (liveSessions !== null) {
-      badge.textContent = t.gateway_ok.replace("{sessions}", String(liveSessions));
-    } else {
-      badge.textContent = t.gateway_offline;
+    badge.textContent =
+      liveSessions !== null
+        ? t.gateway_ok.replace("{sessions}", String(liveSessions))
+        : t.gateway_offline;
+  }
+
+  // Accessible Marquee Pause Control (WCAG 2.2.2)
+  const marqueeWrap = document.getElementById("marquee-wrap");
+  const marqueePauseBtn = document.getElementById("marquee-pause");
+
+  function syncMarqueeLabel() {
+    if (!marqueeWrap || !marqueePauseBtn) return;
+    const paused = marqueeWrap.classList.contains("is-paused");
+    marqueePauseBtn.textContent = paused ? dict[curLang].play_ticker : dict[curLang].pause_ticker;
+    marqueePauseBtn.setAttribute("aria-label", paused ? "Resume scrolling ticker" : "Pause scrolling ticker");
+  }
+
+  if (marqueeWrap && marqueePauseBtn) {
+    marqueePauseBtn.addEventListener("click", () => {
+      marqueeWrap.classList.toggle("is-paused");
+      syncMarqueeLabel();
+    });
+  }
+
+  // Mobile popover close on link navigation
+  const mobileNav = document.getElementById("mobile-nav");
+  if (mobileNav) {
+    mobileNav.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        if (typeof mobileNav.hidePopover === "function") {
+          try {
+            mobileNav.hidePopover();
+          } catch {}
+        }
+      });
+    });
+  }
+
+  // Pointer-tracking specular Liquid Glass caustic highlight
+  if (window.matchMedia && window.matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)").matches) {
+    document.querySelectorAll(".glass-spotlight").forEach((card) => {
+      let rafId = 0;
+      card.addEventListener("pointermove", (e) => {
+        if (rafId) return;
+        rafId = requestAnimationFrame(() => {
+          rafId = 0;
+          const r = card.getBoundingClientRect();
+          card.style.setProperty("--mx", `${Math.round(e.clientX - r.left)}px`);
+          card.style.setProperty("--my", `${Math.round(e.clientY - r.top)}px`);
+        });
+      });
+    });
+  }
+
+  // =========================================================================
+  // REAL WEB AUDIO ENGINE — Modern Talking: Cheri Cheri Lady (30s Preview)
+  // 10 real cascaded BiquadFilterNodes + GainNode + AnalyserNode FFT Canvas
+  // =========================================================================
+  const soundboard = document.getElementById("soundboard");
+  const playBtn = document.getElementById("audio-play-btn");
+  const seekEl = document.getElementById("audio-seek");
+  const volEl = document.getElementById("audio-vol");
+  const curTimeEl = document.getElementById("audio-cur");
+  const durTimeEl = document.getElementById("audio-dur");
+  const statusEl = document.getElementById("audio-status");
+  const eqCanvas = document.getElementById("eq-canvas");
+  const lyricEls = Array.from(document.querySelectorAll("#lyrics-list .lyric-line"));
+
+  const EQ_FREQS = [31, 62, 125, 250, 500, 1000, 2000, 4000, 8000, 16000];
+  const EQ_CURVES = {
+    flat:  [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    bass:  [7.5, 6.8, 4.5, 1.5, -0.5, -0.8, 0, 1.0, 1.5, 2.0],
+    club:  [5.0, 6.2, 3.4, -0.6, 0.8, 2.0, 3.8, 5.2, 4.0, 2.8],
+    vocal: [-3.2, -2.4, -1.0, 2.0, 5.2, 6.4, 5.6, 2.8, 0.5, -0.4],
+    night: [1.5, 2.2, 1.6, 0.8, -0.4, -1.0, -2.0, -3.5, -5.0, -6.0]
+  };
+
+  let audioCtx = null;
+  let audioBuffer = null;
+  let sourceNode = null;
+  let filterNodes = [];
+  let gainNode = null;
+  let analyserNode = null;
+  let freqData = null;
+
+  let isPlaying = false;
+  let isLoadingAudio = false;
+  let startCtxTime = 0;
+  let pauseOffset = 0;
+  let totalDuration = 29.99;
+  let activeLyricIdx = -1;
+  const lyricsScroller = document.getElementById("lyrics-list");
+
+  function fmtTime(sec) {
+    const s = Math.max(0, Math.floor(sec));
+    const m = Math.floor(s / 60);
+    const r = s % 60;
+    return `${m}:${r < 10 ? "0" : ""}${r}`;
+  }
+
+  function syncAudioStatus() {
+    if (!statusEl) return;
+    const key = "audio_" + curAudioState;
+    if (dict[curLang][key]) statusEl.textContent = dict[curLang][key];
+  }
+
+  function syncEqDesc() {
+    const el = document.getElementById("eq-preset-desc");
+    const key = "eq_desc_" + curEqPreset;
+    if (el && dict[curLang][key]) el.textContent = dict[curLang][key];
+  }
+
+  function applyEqGains(preset) {
+    curEqPreset = EQ_CURVES[preset] ? preset : "club";
+    if (soundboard) soundboard.setAttribute("data-eq-preset", curEqPreset);
+    syncEqDesc();
+
+    const gains = EQ_CURVES[curEqPreset];
+    if (audioCtx && filterNodes.length === EQ_FREQS.length) {
+      const now = audioCtx.currentTime;
+      let maxPos = 0;
+      for (let i = 0; i < gains.length; i++) {
+        if (gains[i] > maxPos) maxPos = gains[i];
+        filterNodes[i].gain.setTargetAtTime(gains[i], now, 0.035);
+      }
+      // Auto-Headroom prevents digital clipping on heavy Bass Boost
+      if (gainNode) {
+        const userVol = volEl ? Number(volEl.value) / 100 : 0.8;
+        const headroom = Math.pow(10, -Math.max(0, maxPos - 2) / 28);
+        gainNode.gain.setTargetAtTime(userVol * headroom, now, 0.04);
+      }
     }
   }
 
-  // Accessible roving-tabindex tabs matching modern-web-guidance/tabs
+  async function ensureAudioGraph() {
+    if (!audioCtx) {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      audioCtx = new Ctx();
+      filterNodes = EQ_FREQS.map((freq, idx) => {
+        const f = audioCtx.createBiquadFilter();
+        f.type = idx === 0 ? "lowshelf" : idx === EQ_FREQS.length - 1 ? "highshelf" : "peaking";
+        f.frequency.value = freq;
+        f.Q.value = 1.4;
+        f.gain.value = EQ_CURVES[curEqPreset][idx] || 0;
+        return f;
+      });
+      gainNode = audioCtx.createGain();
+      analyserNode = audioCtx.createAnalyser();
+      analyserNode.fftSize = 128;
+      analyserNode.smoothingTimeConstant = 0.78;
+      freqData = new Uint8Array(analyserNode.frequencyBinCount);
+
+      for (let i = 0; i < filterNodes.length - 1; i++) {
+        filterNodes[i].connect(filterNodes[i + 1]);
+      }
+      filterNodes[filterNodes.length - 1].connect(gainNode);
+      gainNode.connect(analyserNode);
+      analyserNode.connect(audioCtx.destination);
+    }
+
+    if (audioCtx.state === "suspended") {
+      await audioCtx.resume();
+    }
+
+    if (!audioBuffer) {
+      isLoadingAudio = true;
+      curAudioState = "loading";
+      syncAudioStatus();
+      const resp = await fetch("/assets/cheri-preview.mp3");
+      if (!resp.ok) throw new Error("audio fetch failed");
+      const raw = await resp.arrayBuffer();
+      audioBuffer = await audioCtx.decodeAudioData(raw);
+      totalDuration = audioBuffer.duration || 30.0;
+      if (durTimeEl) durTimeEl.textContent = fmtTime(totalDuration);
+      isLoadingAudio = false;
+    }
+
+    applyEqGains(curEqPreset);
+  }
+
+  function stopSourceNode() {
+    if (sourceNode) {
+      sourceNode.onended = null;
+      try {
+        sourceNode.stop();
+      } catch {}
+      try {
+        sourceNode.disconnect();
+      } catch {}
+      sourceNode = null;
+    }
+  }
+
+  function getPlaybackPosition() {
+    if (!isPlaying || !audioCtx) return pauseOffset;
+    const raw = audioCtx.currentTime - startCtxTime;
+    const dur = totalDuration > 0 ? totalDuration : 29.99;
+    return ((raw % dur) + dur) % dur;
+  }
+
+  async function startPlaybackAt(offsetSec) {
+    if (isLoadingAudio) return;
+    try {
+      await ensureAudioGraph();
+      stopSourceNode();
+      pauseOffset = Math.max(0, Math.min(offsetSec, Math.max(0, totalDuration - 0.05)));
+
+      const src = audioCtx.createBufferSource();
+      src.buffer = audioBuffer;
+      src.loop = true;
+      src.connect(filterNodes[0]);
+      src.start(0, pauseOffset);
+      sourceNode = src;
+      startCtxTime = audioCtx.currentTime - pauseOffset;
+      isPlaying = true;
+      curAudioState = "playing";
+      if (soundboard) soundboard.setAttribute("data-playing", "true");
+      document.documentElement.setAttribute("data-music-playing", "true");
+      if (playBtn) playBtn.setAttribute("aria-label", "Pause Cheri Cheri Lady");
+      updateLyricsUI(pauseOffset);
+      syncAudioStatus();
+      wakeSpectrum();
+    } catch {
+      isLoadingAudio = false;
+      isPlaying = false;
+      curAudioState = "error";
+      document.documentElement.removeAttribute("data-music-playing");
+      syncAudioStatus();
+    }
+  }
+
+  function pausePlayback() {
+    if (!isPlaying) return;
+    pauseOffset = getPlaybackPosition();
+    stopSourceNode();
+    isPlaying = false;
+    curAudioState = "paused";
+    if (soundboard) soundboard.setAttribute("data-playing", "false");
+    document.documentElement.removeAttribute("data-music-playing");
+    if (playBtn) playBtn.setAttribute("aria-label", "Play Cheri Cheri Lady");
+    syncAudioStatus();
+  }
+
+  function updateLyricsUI(pos) {
+    if (lyricEls.length === 0) return;
+    let nextIdx = 0;
+    for (let i = 0; i < lyricEls.length; i++) {
+      const t = parseFloat(lyricEls[i].getAttribute("data-time") || "0");
+      if (pos + 0.08 >= t) nextIdx = i;
+    }
+    if (nextIdx !== activeLyricIdx) {
+      activeLyricIdx = nextIdx;
+      lyricEls.forEach((el, i) => {
+        el.classList.toggle("is-active", i === nextIdx);
+        el.classList.toggle("is-past", i < nextIdx);
+      });
+      if (lyricsScroller && isPlaying) {
+        const el = lyricEls[nextIdx];
+        const targetTop = Math.max(0, el.offsetTop - lyricsScroller.clientHeight * 0.36 + el.offsetHeight * 0.5);
+        lyricsScroller.scrollTo({ top: targetTop, behavior: "smooth" });
+      }
+    }
+  }
+
+  if (soundboard && playBtn) {
+    playBtn.addEventListener("click", () => {
+      if (isPlaying) pausePlayback();
+      else startPlaybackAt(pauseOffset);
+    });
+
+    if (seekEl) {
+      seekEl.addEventListener("input", () => {
+        const target = (Number(seekEl.value) / 1000) * totalDuration;
+        if (curTimeEl) curTimeEl.textContent = fmtTime(target);
+        updateLyricsUI(target);
+        if (isPlaying) startPlaybackAt(target);
+        else pauseOffset = target;
+      });
+    }
+
+    if (volEl) {
+      volEl.addEventListener("input", () => {
+        applyEqGains(curEqPreset);
+      });
+    }
+
+    lyricEls.forEach((el) => {
+      el.addEventListener("click", () => {
+        const t = parseFloat(el.getAttribute("data-time") || "0");
+        startPlaybackAt(t);
+      });
+    });
+
+    const eqButtons = Array.from(soundboard.querySelectorAll("[data-eq-select]"));
+    eqButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const preset = btn.getAttribute("data-eq-select") || "club";
+        applyEqGains(preset);
+        eqButtons.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle("is-active", active);
+          b.setAttribute("aria-pressed", String(active));
+        });
+      });
+    });
+  }
+
+  // Real-time 60fps FFT Spectrum Canvas Renderer (Zero-spin when paused)
+  let spectrumRaf = 0;
+  let spectrumAccent = "#ff5c1a";
+  let spectrumAccentSoft = "#ff9c5c";
+  let spectrumAccent2 = "#ff3b6b";
+
+  function refreshSpectrumPalette() {
+    const cs = getComputedStyle(document.documentElement);
+    spectrumAccent = cs.getPropertyValue("--accent").trim() || "#ff5c1a";
+    spectrumAccentSoft = cs.getPropertyValue("--accent-soft").trim() || "#ff9c5c";
+    spectrumAccent2 = cs.getPropertyValue("--accent-2").trim() || "#ff3b6b";
+  }
+
+  function drawSpectrumFrame() {
+    if (!eqCanvas) return;
+    const ctx2d = eqCanvas.getContext("2d");
+    if (!ctx2d) return;
+    const w = eqCanvas.width;
+    const h = eqCanvas.height;
+    ctx2d.clearRect(0, 0, w, h);
+
+    const grad = ctx2d.createLinearGradient(0, h, 0, 8);
+    grad.addColorStop(0, spectrumAccent);
+    grad.addColorStop(0.65, spectrumAccentSoft);
+    grad.addColorStop(1, spectrumAccent2);
+
+    const bars = 40;
+    const gap = 4;
+    const barW = (w - gap * (bars - 1)) / bars;
+
+    if (isPlaying && analyserNode && freqData) {
+      analyserNode.getByteFrequencyData(freqData);
+      const pos = getPlaybackPosition() % totalDuration;
+      if (seekEl) seekEl.value = String(Math.round((pos / totalDuration) * 1000));
+      if (curTimeEl) curTimeEl.textContent = fmtTime(pos);
+      updateLyricsUI(pos);
+    }
+
+    for (let i = 0; i < bars; i++) {
+      let norm;
+      if (isPlaying && freqData) {
+        const bin = Math.min(freqData.length - 1, Math.floor((i / bars) * (freqData.length * 0.82)));
+        norm = Math.max(0.08, freqData[bin] / 255);
+      } else {
+        const wave = Math.sin(i * 0.34 + 0.8) * 0.25 + Math.cos(i * 0.19 - 0.5) * 0.2 + 0.45;
+        norm = 0.14 + wave * 0.36;
+      }
+      const barH = Math.max(8, norm * (h - 14));
+      const x = i * (barW + gap);
+      const y = h - barH;
+
+      ctx2d.fillStyle = grad;
+      ctx2d.beginPath();
+      if (typeof ctx2d.roundRect === "function") {
+        ctx2d.roundRect(x, y, barW, barH, [4, 4, 2, 2]);
+      } else {
+        ctx2d.rect(x, y, barW, barH);
+      }
+      ctx2d.fill();
+    }
+
+    if (isPlaying) {
+      spectrumRaf = requestAnimationFrame(drawSpectrumFrame);
+    } else {
+      spectrumRaf = 0;
+    }
+  }
+
+  function wakeSpectrum() {
+    if (!eqCanvas) return;
+    if (!spectrumRaf) {
+      spectrumRaf = requestAnimationFrame(drawSpectrumFrame);
+    }
+  }
+
+  if (eqCanvas) {
+    refreshSpectrumPalette();
+    drawSpectrumFrame();
+  }
+
+  // =========================================================================
+  // 6 Native Themes Material Gallery Switcher (with View Transition support)
+  // =========================================================================
+  const themeButtons = Array.from(document.querySelectorAll("[data-theme-preview]"));
+  const navThemeName = document.getElementById("nav-theme-name");
+
+  function setTheme(theme, persist) {
+    const clean = themeNames[theme] ? theme : "liquid";
+    if (clean === "liquid") {
+      document.documentElement.removeAttribute("data-preview-theme");
+    } else {
+      document.documentElement.setAttribute("data-preview-theme", clean);
+    }
+    themeButtons.forEach((b) => {
+      const active = b.getAttribute("data-theme-preview") === clean;
+      b.classList.toggle("is-active", active);
+      b.setAttribute("aria-pressed", String(active));
+    });
+    if (navThemeName) navThemeName.textContent = themeNames[clean];
+    refreshSpectrumPalette();
+    if (!isPlaying) drawSpectrumFrame();
+
+    if (persist) {
+      try {
+        localStorage.setItem("motly_theme", clean);
+      } catch {}
+    }
+  }
+
+  let savedTheme = null;
+  try {
+    savedTheme = localStorage.getItem("motly_theme");
+  } catch {}
+  if (savedTheme && themeNames[savedTheme]) {
+    setTheme(savedTheme, false);
+  }
+
+  themeButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      setTheme(btn.getAttribute("data-theme-preview") || "liquid", true);
+    });
+  });
+
+  // =========================================================================
+  // Accessible Roving-Tabindex Tabs (modern-web-guidance/tabs)
+  // =========================================================================
   const shellLabels = {
     "cli-tab-win": "PowerShell \u00b7 SHA-256",
     "cli-tab-mac": "Zsh / Sh \u00b7 SHA-256",
@@ -429,11 +958,8 @@
         const panel = panelId ? document.getElementById(panelId) : null;
         if (panel) {
           if (useUntilFound) {
-            if (selected) {
-              panel.removeAttribute("hidden");
-            } else {
-              panel.setAttribute("hidden", "until-found");
-            }
+            if (selected) panel.removeAttribute("hidden");
+            else panel.setAttribute("hidden", "until-found");
           } else {
             panel.hidden = !selected;
           }
@@ -447,9 +973,7 @@
       if (shellLabelEl && shellLabels[nextTab.id]) {
         shellLabelEl.textContent = shellLabels[nextTab.id];
       }
-      if (focusTab) {
-        nextTab.focus();
-      }
+      if (focusTab) nextTab.focus();
       if (scrollTab) {
         try {
           nextTab.scrollIntoView({ block: "nearest", inline: "nearest", container: "nearest" });
@@ -490,6 +1014,111 @@
     }
   });
 
+  // =========================================================================
+  // Interactive LED VU-Meter Memory Benchmark
+  // =========================================================================
+  const vuBench = document.getElementById("vu-bench");
+  const LED_COUNT = 32;
+  const vuPresets = {
+    tray: {
+      motly: { leds: 2, val: "5.2", unit: "MB" },
+      elec: { leds: 20, val: "240", unit: "MB" },
+      web: { leds: 31, val: "380", unit: "MB" },
+      footKey: "vu_foot_tray"
+    },
+    play: {
+      motly: { leds: 3, val: "35.2", unit: "MB" },
+      elec: { leds: 19, val: "285", unit: "MB" },
+      web: { leds: 31, val: "460", unit: "MB" },
+      footKey: "vu_foot_play"
+    },
+    size: {
+      motly: { leds: 2, val: "10.5", unit: "MiB" },
+      elec: { leds: 20, val: "118", unit: "MiB" },
+      web: { leds: 30, val: "180+", unit: "MiB" },
+      footKey: "vu_foot_size"
+    }
+  };
+  let vuTimers = [];
+
+  function syncVuFoot() {
+    const foot = document.getElementById("vu-foot");
+    const preset = vuPresets[curVuMode];
+    if (foot && preset && dict[curLang][preset.footKey]) {
+      foot.textContent = dict[curLang][preset.footKey];
+    }
+  }
+
+  function buildLedTrack(id) {
+    const el = document.getElementById(id);
+    if (!el || el.childElementCount > 0) return el;
+    const frag = document.createDocumentFragment();
+    for (let i = 0; i < LED_COUNT; i++) {
+      const dot = document.createElement("span");
+      dot.className = "vu-led";
+      frag.append(dot);
+    }
+    el.append(frag);
+    return el;
+  }
+
+  function runVuMeter(mode, animate) {
+    curVuMode = vuPresets[mode] ? mode : "tray";
+    const preset = vuPresets[curVuMode];
+    vuTimers.forEach((t) => clearTimeout(t));
+    vuTimers = [];
+
+    const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const shouldAnim = animate && !reduced;
+
+    ["motly", "elec", "web"].forEach((key) => {
+      const track = buildLedTrack("vu-track-" + key);
+      const valEl = document.getElementById("vu-val-" + key);
+      const unitEl = document.getElementById("vu-unit-" + key);
+      const cfg = preset[key];
+      if (valEl) valEl.textContent = cfg.val;
+      if (unitEl) unitEl.textContent = cfg.unit;
+      if (!track) return;
+
+      const leds = Array.from(track.children);
+      leds.forEach((d) => d.classList.remove("is-lit"));
+      for (let i = 0; i < cfg.leds; i++) {
+        if (shouldAnim) {
+          vuTimers.push(
+            setTimeout(() => {
+              if (leds[i]) leds[i].classList.add("is-lit");
+            }, i * 22)
+          );
+        } else if (leds[i]) {
+          leds[i].classList.add("is-lit");
+        }
+      }
+    });
+
+    if (vuBench) {
+      vuBench.setAttribute("data-vu-mode", curVuMode);
+      vuBench.querySelectorAll("[data-vu-select]").forEach((btn) => {
+        const active = btn.getAttribute("data-vu-select") === curVuMode;
+        btn.classList.toggle("is-active", active);
+        btn.setAttribute("aria-pressed", String(active));
+      });
+    }
+    syncVuFoot();
+  }
+
+  if (vuBench) {
+    runVuMeter("tray", false);
+    vuBench.querySelectorAll("[data-vu-select]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        runVuMeter(btn.getAttribute("data-vu-select") || "tray", true);
+      });
+    });
+    const replayBtn = document.getElementById("vu-replay");
+    if (replayBtn) {
+      replayBtn.addEventListener("click", () => runVuMeter(curVuMode, true));
+    }
+  }
+
   // Bilingual switcher
   const langBtn = document.getElementById("lang-toggle");
   if (langBtn) {
@@ -498,7 +1127,6 @@
     });
   }
 
-  // Restore user preference if saved; otherwise default to Vietnamese on Vietnamese browsers
   let savedLang = null;
   try {
     savedLang = localStorage.getItem("motly_lang");
@@ -623,29 +1251,39 @@
     })
     .catch(() => {});
 
-  // 6 Built-in Themes accent preview switcher
-  const themeButtons = Array.from(document.querySelectorAll("[data-theme-preview]"));
-  themeButtons.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const theme = btn.getAttribute("data-theme-preview") || "liquid";
-      if (theme === "liquid") {
-        document.documentElement.removeAttribute("data-preview-theme");
-      } else {
-        document.documentElement.setAttribute("data-preview-theme", theme);
-      }
-      themeButtons.forEach((b) => {
-        const active = b === btn;
-        b.classList.toggle("is-active", active);
-        b.setAttribute("aria-pressed", String(active));
-      });
-    });
-  });
-
-  // Fallback header condense state for browsers without CSS scroll-driven animations
-  const siteHeader = document.querySelector(".site-header");
-  if (siteHeader && !CSS.supports("(animation-timeline: scroll()) and (animation-range: 0% 100%)")) {
-    const syncHeader = () => siteHeader.classList.toggle("is-scrolled", window.scrollY > 24);
-    syncHeader();
-    window.addEventListener("scroll", syncHeader, { passive: true });
+  // Scrollspy aria-current sync + IntersectionObserver fallback (modern-web-guidance/scrollspy)
+  const navLinks = Array.from(document.querySelectorAll('.primary-nav a[href^="#"]'));
+  if (navLinks.length > 0) {
+    if (CSS.supports("scroll-target-group: auto")) {
+      const syncAriaCurrent = () => {
+        const currentLink = document.querySelector(".primary-nav a:target-current");
+        navLinks.forEach((link) => {
+          link.setAttribute("aria-current", link === currentLink ? "true" : "false");
+        });
+      };
+      syncAriaCurrent();
+      document.addEventListener("scrollend", syncAriaCurrent);
+    } else {
+      const sections = navLinks
+        .map((l) => document.getElementById(l.getAttribute("href").slice(1)))
+        .filter(Boolean);
+      const setActive = (id) => {
+        navLinks.forEach((link) => {
+          const isActive = link.getAttribute("href") === "#" + id;
+          link.classList.toggle("target-current", isActive);
+          link.setAttribute("aria-current", String(isActive));
+        });
+      };
+      if (sections[0]) setActive(sections[0].id);
+      const observer = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting) setActive(entry.target.id);
+          }
+        },
+        { rootMargin: "-40% 0px -50% 0px", threshold: 0 }
+      );
+      sections.forEach((sec) => observer.observe(sec));
+    }
   }
 })();

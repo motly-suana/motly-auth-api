@@ -7,18 +7,20 @@
   <meta name="description" content="MotlySCL is an ultra-lightweight native Rust SoundCloud desktop client for Windows, Linux, and macOS (2.0–8 MB tray RAM, under 90 MB open window). Served alongside the official Motly Auth OAuth 2.1 gateway at motlysuana.org.">
   <meta name="author" content="Motlysuana">
   <meta name="color-scheme" content="dark">
-  <meta name="theme-color" content="#0b090e">
+  <meta name="theme-color" content="#09070d">
   <link rel="canonical" href="https://motlysuana.org/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="MotlySCL">
   <meta property="og:title" content="MotlySCL — SoundCloud, without the browser.">
-  <meta property="og:description" content="Pure Native Rust SoundCloud desktop app for Windows, Linux & macOS. 2.0–8 MB tray RAM, Wi-Fi Speakers, Discord Rich Presence, 10-band EQ, zero Electron.">
+  <meta property="og:description" content="Pure Native Rust SoundCloud desktop app for Windows, Linux &amp; macOS. 2.0–8 MB tray RAM, Wi-Fi Speakers, Discord Rich Presence, 10-band EQ, zero Electron.">
   <meta property="og:url" content="https://motlysuana.org/">
   <meta property="og:image" content="https://motlysuana.org/assets/showcase-hero-1600.webp">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/icon-32.png">
   <link rel="apple-touch-icon" href="/assets/icon-192.png">
-  <link rel="preload" as="image" href="/assets/showcase-hero-1600.webp?v=1.7.7-3d" imagesrcset="/assets/showcase-hero-800.webp?v=1.7.7-3d 800w, /assets/showcase-hero-1600.webp?v=1.7.7-3d 1600w" imagesizes="(max-width: 900px) 94vw, 1120px" fetchpriority="high">
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/bricolage-latin.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/instrument-latin.woff2" crossorigin>
+  <link rel="preload" as="image" href="/assets/showcase-hero-1600.webp?v=1.7.7-3d" imagesrcset="/assets/showcase-hero-800.webp?v=1.7.7-3d 800w, /assets/showcase-hero-1600.webp?v=1.7.7-3d 1600w" imagesizes="(max-width: 960px) 94vw, 1120px" fetchpriority="high">
   <link rel="stylesheet" href="/assets/app.css?v=1.8.1-rel">
   <script src="/assets/app.js?v=1.8.1-rel" defer></script>
   <script type="application/ld+json">
@@ -36,19 +38,43 @@
   }
   </script>
 </head>
-<body>
+<body data-page="home">
   <a class="skip-link" href="#hero-title" data-i18n="skip">Skip to content</a>
 
-  <div class="ambient" aria-hidden="true"></div>
+  <!-- Hidden SVG Liquid Glass Refractive Filter (feTurbulence + feDisplacementMap) -->
+  <svg class="svg-defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <filter id="liquid-refract" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.012 0.018" numOctaves="2" seed="7" result="noise"/>
+        <feGaussianBlur in="noise" stdDeviation="1.6" result="softNoise"/>
+        <feDisplacementMap in="SourceGraphic" in2="softNoise" scale="14" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+    </defs>
+  </svg>
 
-  <header class="site-header">
-    <div class="header-inner">
+  <!-- Apple Music-Style Swirling Color Mesh Canvas — visible & refracted through Liquid Glass -->
+  <div class="ambient-stage" aria-hidden="true">
+    <span class="apple-mesh apple-mesh--primary"></span>
+    <span class="apple-mesh apple-mesh--counter"></span>
+    <span class="orb orb--1"></span>
+    <span class="orb orb--2"></span>
+    <span class="orb orb--3"></span>
+    <span class="orb orb--4"></span>
+    <span class="ambient-grid"></span>
+  </div>
+
+  <!-- Floating Liquid Glass Navigation Bar (ytm-rs fluid bar + native CSS scrollspy) -->
+  <header class="site-header" id="site-header">
+    <div class="header-pill glass-surface">
       <a class="brand" href="#top" aria-label="MotlySCL home">
-        <img src="/assets/icon-192.png" alt="" width="30" height="30">
-        <span>MotlySCL</span>
+        <img src="/assets/icon-192.png" alt="" width="28" height="28">
+        <span class="brand-name">MotlySCL</span>
+        <span class="brand-eq" aria-hidden="true"><i></i><i></i><i></i></span>
       </a>
 
       <nav class="primary-nav" aria-label="Primary">
+        <a href="#live-demo" data-i18n="nav_live">Live Audio</a>
+        <a href="#themes" data-i18n="nav_themes">Themes</a>
         <a href="#benchmarks" data-i18n="nav_bench">Benchmarks</a>
         <a href="#showcase" data-i18n="nav_showcase">Showcase</a>
         <a href="#architecture" data-i18n="nav_arch">Architecture</a>
@@ -58,43 +84,71 @@
       </nav>
 
       <div class="header-actions">
-        <button type="button" class="lang-btn" id="lang-toggle" aria-label="Switch language to Vietnamese">
-          <span aria-hidden="true">🌐</span>
+        <a class="pill-btn theme-jump-pill" href="#themes" id="nav-theme-badge" aria-label="Choose theme">
+          <i class="swatch-dot" aria-hidden="true"></i>
+          <span id="nav-theme-name">Liquid Glass</span>
+        </a>
+
+        <button type="button" class="pill-btn lang-btn" id="lang-toggle" aria-label="Switch language to Vietnamese">
+          <svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.6"/><ellipse cx="10" cy="10" rx="3.4" ry="7.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path fill="none" stroke="currentColor" stroke-width="1.4" d="M2.8 10h14.4M3.9 6.5h12.2M3.9 13.5h12.2"/></svg>
           <span id="lang-label">VI</span>
         </button>
-        <a class="pill-link gh-star-pill" href="https://github.com/motly-suana/MotlySCL" rel="noopener noreferrer" target="_blank" aria-label="Star MotlySCL on GitHub">
-          <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+
+        <a class="pill-btn gh-star-pill" href="https://github.com/motly-suana/MotlySCL" rel="noopener noreferrer" target="_blank" aria-label="Star MotlySCL on GitHub">
+          <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
           <span class="gh-star-count"><span class="star-glyph" aria-hidden="true">&#9733;</span><span data-gh-stars>89</span></span>
         </a>
+
         <a class="btn btn-sm btn-primary" href="#download" data-i18n="nav_cta">Get v1.8.1</a>
+
+        <button type="button" class="pill-btn menu-btn" id="mobile-menu-btn" popovertarget="mobile-nav" popovertargetaction="toggle" aria-controls="mobile-nav" aria-label="Open navigation menu">
+          <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M3 5.5h14M3 10h14M3 14.5h14"/></svg>
+        </button>
       </div>
     </div>
+
+    <nav id="mobile-nav" class="mobile-nav glass-surface" popover="auto" aria-label="Mobile navigation">
+      <a href="#live-demo" data-i18n="nav_live">Live Audio</a>
+      <a href="#themes" data-i18n="nav_themes">Themes</a>
+      <a href="#benchmarks" data-i18n="nav_bench">Benchmarks</a>
+      <a href="#showcase" data-i18n="nav_showcase">Showcase</a>
+      <a href="#architecture" data-i18n="nav_arch">Architecture</a>
+      <a href="#download" data-i18n="nav_download">Download</a>
+      <a href="#contributors" data-i18n="nav_contrib">Contributors</a>
+      <a href="#faq" data-i18n="nav_faq">FAQ</a>
+    </nav>
   </header>
 
   <main id="main">
+    <!-- Cinematic Music Hero (ytm-rs sweep + Liquid Glass stage) -->
     <section class="hero" id="top">
+      <div class="hero-backdrop" aria-hidden="true"></div>
       <div class="container hero-copy">
-        <a class="release-chip" href="https://github.com/motly-suana/MotlySCL/releases/tag/v1.8.1" rel="noopener noreferrer" target="_blank">
+        <a class="release-chip glass-pill" href="https://github.com/motly-suana/MotlySCL/releases/tag/v1.8.1" rel="noopener noreferrer" target="_blank">
           <span class="chip-dot" aria-hidden="true"></span>
           <span data-i18n="hero_chip">MotlySCL v1.8.1 (Windows, Linux &amp; macOS) live</span>
           <span class="chip-arrow" aria-hidden="true">&rarr;</span>
         </a>
 
-        <h1 id="hero-title" tabindex="-1" data-i18n="hero_title">SoundCloud, without the browser.</h1>
+        <h1 id="hero-title" class="karaoke-title" tabindex="-1" data-i18n="hero_title">SoundCloud, without the browser.</h1>
 
         <p class="hero-lead" data-i18n="hero_lead">
           MotlySCL is a pure Native Rust SoundCloud desktop app for Windows, Linux &amp; macOS — featuring Wi-Fi Speakers (Google Cast &amp; DLNA), Discord Rich Presence, 14 modular performance toggles, non-DRM Go+ HQ (256kbps AAC/Opus/AES-128 HLS) streaming, 30s official previews for Widevine CENC tracks, 10-band EQ, DPAPI / Secret Service / ChaCha20-Poly1305 credential protection, and a 2.0–8 MB tray footprint.
         </p>
 
         <div class="hero-actions">
-          <a class="btn btn-lg btn-primary" href="https://github.com/motly-suana/MotlySCL/releases/latest" rel="noopener noreferrer" target="_blank">
+          <a class="btn btn-lg btn-primary" href="#download">
             <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 3v11.17l4.59-4.58L18 11l-6 6-6-6 1.41-1.41L11 14.17V3zM5 19h14v2H5z"/></svg>
             <span data-i18n="cta_download">Download (.exe / AppImage / .dmg)</span>
           </a>
-          <a class="btn btn-lg btn-ghost" href="https://github.com/motly-suana/MotlySCL" rel="noopener noreferrer" target="_blank" data-i18n="cta_repo">
+          <a class="btn btn-lg btn-glass" href="#live-demo">
+            <svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true"><path fill="currentColor" d="M6 4.2v11.6L16 10 6 4.2Z"/></svg>
+            <span data-i18n="cta_listen">Try Live Audio + EQ</span>
+          </a>
+          <a class="btn btn-lg btn-glass" href="https://github.com/motly-suana/MotlySCL" rel="noopener noreferrer" target="_blank" data-i18n="cta_repo">
             MotlySCL on GitHub
           </a>
-          <a class="btn btn-lg btn-ghost" href="https://github.com/motly-suana/motly-auth-api" rel="noopener noreferrer" target="_blank" data-i18n="cta_api_repo">
+          <a class="btn btn-lg btn-glass" href="https://github.com/motly-suana/motly-auth-api" rel="noopener noreferrer" target="_blank" data-i18n="cta_api_repo">
             Gateway API Source
           </a>
         </div>
@@ -105,7 +159,7 @@
       </div>
 
       <div class="container">
-        <figure class="hero-stage">
+        <figure class="hero-stage glass-surface glass-spotlight">
           <div class="stage-chrome" aria-hidden="true">
             <span class="stage-dots"><i></i><i></i><i></i></span>
             <span class="stage-title">MotlySCL v1.8.1 &middot; Rust OpenGL &middot; 0% Idle CPU</span>
@@ -114,7 +168,7 @@
           <img
             src="/assets/showcase-hero-1600.webp?v=1.7.7-3d"
             srcset="/assets/showcase-hero-800.webp?v=1.7.7-3d 800w, /assets/showcase-hero-1600.webp?v=1.7.7-3d 1600w"
-            sizes="(max-width: 900px) 94vw, 1120px"
+            sizes="(max-width: 960px) 94vw, 1120px"
             width="1600"
             height="900"
             fetchpriority="high"
@@ -122,26 +176,58 @@
           >
         </figure>
       </div>
+
+      <!-- Smooth Kinetic Capability Ribbon (with accessible pause button per WCAG 2.2.2) -->
+      <div class="container">
+        <div class="marquee-wrap glass-pill" id="marquee-wrap">
+          <div class="marquee-strip" aria-label="Core audio capabilities">
+            <div class="marquee-track">
+              <span>AutoMix BPM</span><i class="diamond" aria-hidden="true"></i>
+              <span>10-Band RBJ EQ</span><i class="diamond" aria-hidden="true"></i>
+              <span>256kbps AAC &amp; Opus</span><i class="diamond" aria-hidden="true"></i>
+              <span>Google Cast &amp; DLNA</span><i class="diamond" aria-hidden="true"></i>
+              <span>Synced LRCLib Lyrics</span><i class="diamond" aria-hidden="true"></i>
+              <span>Discord Rich Presence</span><i class="diamond" aria-hidden="true"></i>
+              <span>2.0–8 MB Tray RAM</span><i class="diamond" aria-hidden="true"></i>
+              <span>14 Ultra-Lite Switches</span><i class="diamond" aria-hidden="true"></i>
+              <span>6 Native Themes</span><i class="diamond" aria-hidden="true"></i>
+              <span>Zero Electron</span><i class="diamond" aria-hidden="true"></i>
+              <span aria-hidden="true">AutoMix BPM</span><i class="diamond" aria-hidden="true"></i>
+              <span aria-hidden="true">10-Band RBJ EQ</span><i class="diamond" aria-hidden="true"></i>
+              <span aria-hidden="true">256kbps AAC &amp; Opus</span><i class="diamond" aria-hidden="true"></i>
+              <span aria-hidden="true">Google Cast &amp; DLNA</span><i class="diamond" aria-hidden="true"></i>
+              <span aria-hidden="true">Synced LRCLib Lyrics</span><i class="diamond" aria-hidden="true"></i>
+              <span aria-hidden="true">Discord Rich Presence</span><i class="diamond" aria-hidden="true"></i>
+              <span aria-hidden="true">2.0–8 MB Tray RAM</span><i class="diamond" aria-hidden="true"></i>
+              <span aria-hidden="true">14 Ultra-Lite Switches</span><i class="diamond" aria-hidden="true"></i>
+              <span aria-hidden="true">6 Native Themes</span><i class="diamond" aria-hidden="true"></i>
+              <span aria-hidden="true">Zero Electron</span><i class="diamond" aria-hidden="true"></i>
+            </div>
+          </div>
+          <button type="button" class="marquee-pause-btn" id="marquee-pause" aria-label="Pause scrolling ticker" data-i18n="pause_ticker">Pause</button>
+        </div>
+      </div>
     </section>
 
+    <!-- Oversized ytm-rs-style Stat Band -->
     <section class="stats-band reveal" aria-labelledby="stats-heading">
       <div class="container">
         <h2 id="stats-heading" class="visually-hidden" data-i18n="stats_heading">Key measurements</h2>
-        <div class="stats-grid">
+        <div class="stats-grid glass-surface">
           <article class="stat-card">
-            <p class="stat-num">2.0–8 <small>MB</small></p>
+            <p class="stat-num doto-num doto-num--accent">2.0–8 <small>MB</small></p>
             <p class="stat-label" data-i18n="stat_tray">RAM in system tray (0% CPU)</p>
           </article>
           <article class="stat-card">
-            <p class="stat-num">&lt;90 <small>MB</small></p>
+            <p class="stat-num doto-num doto-num--accent">&lt;90 <small>MB</small></p>
             <p class="stat-label" data-i18n="stat_play">RAM with window open (under 90 MB)</p>
           </article>
           <article class="stat-card">
-            <p class="stat-num">10.47 <small>MiB</small></p>
+            <p class="stat-num doto-num">10.47 <small>MiB</small></p>
             <p class="stat-label" data-i18n="stat_exe">Windows .exe (AppImage 9.02 MiB &middot; macOS .dmg 11.26 MiB)</p>
           </article>
           <article class="stat-card">
-            <p class="stat-num">256 <small>kbps</small></p>
+            <p class="stat-num doto-num">256 <small>kbps</small></p>
             <p class="stat-label" data-i18n="stat_audio">AAC 256k &middot; Opus &middot; HLS Audio</p>
           </article>
         </div>
@@ -151,7 +237,206 @@
       </div>
     </section>
 
-    <section class="section deferred-section reveal" id="benchmarks" aria-labelledby="bench-title">
+    <!-- SHOWSTOPPER 1: Real Web Audio Player ("Cheri Cheri Lady") + Live 10-Band Biquad EQ + Synced Lyrics -->
+    <section class="section reveal" id="live-demo" tabindex="-1" aria-labelledby="live-demo-title">
+      <div class="container">
+        <div class="section-head section-head--center">
+          <p class="eyebrow" data-i18n="live_eyebrow">Interactive Audio Engine</p>
+          <h2 id="live-demo-title" data-i18n="live_title">Hear the real 10-band EQ &amp; synced lyrics.</h2>
+          <p class="section-lede" data-i18n="live_lede">
+            Press Play to hear an actual 30-second audio preview of Modern Talking &mdash; Cheri Cheri Lady routed live through 10 Web Audio RBJ biquad filters, a real-time FFT spectrum analyzer, and clickable time-synced lyrics.
+          </p>
+        </div>
+
+        <div class="soundboard-deck glass-surface glass-spotlight" id="soundboard" data-playing="false" data-eq-preset="club">
+          <div class="player-grid">
+            <!-- Left: Album Art + Real Transport + Real-Time Spectrum Canvas -->
+            <div class="player-left">
+              <div class="player-track-head">
+                <div class="cover-wrap">
+                  <img src="/assets/cheri-cover.jpg" width="120" height="120" loading="lazy" decoding="async" alt="Modern Talking — Cheri Cheri Lady album artwork">
+                  <span class="cover-ring" aria-hidden="true"></span>
+                </div>
+                <div class="track-meta">
+                  <span class="preview-pill">PREVIEW 30S &middot; REAL WEB AUDIO</span>
+                  <h3>Cheri Cheri Lady</h3>
+                  <p class="track-artist">Modern Talking &middot; 1985 Synth-Pop Classic</p>
+                  <p class="audio-status" id="audio-status" data-i18n="audio_ready">Ready &middot; Click Play for real sound + live 10-band EQ</p>
+                </div>
+              </div>
+
+              <!-- Live FFT Audio-Reactive Spectrum Canvas (0 inline styles, CSP-clean) -->
+              <div class="spectrum-stage">
+                <canvas id="eq-canvas" width="520" height="124" aria-label="Real-time audio frequency spectrum visualizer"></canvas>
+              </div>
+
+              <!-- Real Seekbar & Volume Transport -->
+              <div class="transport-bar">
+                <button type="button" class="play-orb" id="audio-play-btn" aria-label="Play Cheri Cheri Lady">
+                  <svg class="icon-play" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M8 5.14v13.72L19 12 8 5.14Z"/></svg>
+                  <svg class="icon-pause" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M6.5 5h4v14h-4V5Zm7 0h4v14h-4V5Z"/></svg>
+                </button>
+
+                <div class="seek-col">
+                  <div class="seek-times">
+                    <span id="audio-cur">0:00</span>
+                    <span id="audio-dur">0:30</span>
+                  </div>
+                  <input type="range" id="audio-seek" class="audio-range" min="0" max="1000" value="0" aria-label="Seek playback position">
+                </div>
+
+                <div class="vol-col">
+                  <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M3 7.5h3.2L10.5 4v12l-4.3-3.5H3v-5Zm10.2-.4a4.6 4.6 0 0 1 0 5.8l-1.1-1a3.1 3.1 0 0 0 0-3.8l1.1-1Zm2.3-2.2a7.6 7.6 0 0 1 0 10.2l-1.1-1a6.1 6.1 0 0 0 0-8.2l1.1-1Z"/></svg>
+                  <input type="range" id="audio-vol" class="audio-range audio-range--vol" min="0" max="100" value="80" aria-label="Playback volume">
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: Clickable Time-Synced Lyrics (ytm-rs inspired glowing blur-to-sharp stage) -->
+            <div class="player-lyrics" aria-label="Synced lyrics preview">
+              <div class="lyrics-head">
+                <span class="lyrics-badge">LRCLib Synced</span>
+                <span class="lyrics-tip" data-i18n="lyrics_tip">Click any line to seek</span>
+              </div>
+              <div class="lyrics-scroller" id="lyrics-list" role="list">
+                <button type="button" class="lyric-line is-active" data-time="0.00" role="listitem">Love is where you find it</button>
+                <button type="button" class="lyric-line" data-time="2.15" role="listitem">Listen to your heart</button>
+                <button type="button" class="lyric-line" data-time="4.25" role="listitem">Cheri, cheri lady</button>
+                <button type="button" class="lyric-line" data-time="6.35" role="listitem">Living in devotion</button>
+                <button type="button" class="lyric-line" data-time="8.40" role="listitem">It&apos;s always like the first time</button>
+                <button type="button" class="lyric-line" data-time="10.50" role="listitem">Let me take a part</button>
+                <button type="button" class="lyric-line" data-time="12.60" role="listitem">Cheri, cheri lady</button>
+                <button type="button" class="lyric-line" data-time="14.70" role="listitem">Like there&apos;s no tomorrow</button>
+                <button type="button" class="lyric-line" data-time="16.80" role="listitem">Take my heart, don&apos;t lose it</button>
+                <button type="button" class="lyric-line" data-time="18.90" role="listitem">Listen to your heart</button>
+                <button type="button" class="lyric-line" data-time="21.00" role="listitem">Cheri, cheri lady</button>
+                <button type="button" class="lyric-line" data-time="23.10" role="listitem">To know you is to love you</button>
+                <button type="button" class="lyric-line" data-time="25.20" role="listitem">If you call me baby</button>
+                <button type="button" class="lyric-line" data-time="27.30" role="listitem">I&apos;ll be always yours</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom Dock: Real 10-Band RBJ Biquad EQ Preset Switcher + Live 10-Band Curve -->
+          <div class="eq-dock">
+            <div class="eq-dock-head">
+              <div class="eq-dock-title">
+                <strong data-i18n="eq_live_title">Live 10-Band RBJ Biquad EQ (31 Hz &ndash; 16 kHz)</strong>
+                <span id="eq-preset-desc" data-i18n="eq_desc_club">Club &middot; Warm punchy bass + crisp hi-hat air</span>
+              </div>
+              <div class="eq-presets" role="group" aria-label="10-Band EQ preset">
+                <button type="button" class="eq-btn" data-eq-select="flat" aria-pressed="false">Flat</button>
+                <button type="button" class="eq-btn" data-eq-select="bass" aria-pressed="false">Bass Boost</button>
+                <button type="button" class="eq-btn is-active" data-eq-select="club" aria-pressed="true">Club</button>
+                <button type="button" class="eq-btn" data-eq-select="vocal" aria-pressed="false">Vocal</button>
+                <button type="button" class="eq-btn" data-eq-select="night" aria-pressed="false">Late Night</button>
+              </div>
+            </div>
+
+            <div class="eq-visualizer" aria-hidden="true">
+              <div class="eq-col"><div class="eq-bar eq-b1"></div><span>31</span></div>
+              <div class="eq-col"><div class="eq-bar eq-b2"></div><span>62</span></div>
+              <div class="eq-col"><div class="eq-bar eq-b3"></div><span>125</span></div>
+              <div class="eq-col"><div class="eq-bar eq-b4"></div><span>250</span></div>
+              <div class="eq-col"><div class="eq-bar eq-b5"></div><span>500</span></div>
+              <div class="eq-col"><div class="eq-bar eq-b6"></div><span>1k</span></div>
+              <div class="eq-col"><div class="eq-bar eq-b7"></div><span>2k</span></div>
+              <div class="eq-col"><div class="eq-bar eq-b8"></div><span>4k</span></div>
+              <div class="eq-col"><div class="eq-bar eq-b9"></div><span>8k</span></div>
+              <div class="eq-col"><div class="eq-bar eq-b10"></div><span>16k</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SHOWSTOPPER 2: True Liquid Glass ("Kính Lỏng") & 6-Theme Interactive Material Gallery -->
+    <section class="section reveal" id="themes" tabindex="-1" aria-labelledby="themes-title">
+      <div class="container">
+        <div class="section-head section-head--center">
+          <p class="eyebrow" data-i18n="themes_eyebrow">6 Native Materials &amp; Themes</p>
+          <h2 id="themes-title" data-i18n="themes_title">True Liquid Glass, OLED Black, and 4 studio palettes.</h2>
+          <p class="section-lede" data-i18n="themes_lede">
+            Click any theme card below to transform the entire website&apos;s optical material live &mdash; from refractive Liquid Glass with chromatic specular rims to pitch-black OLED and zero-blur Flat Minimal.
+          </p>
+        </div>
+
+        <div class="theme-gallery" role="group" aria-label="Choose live website theme">
+          <button type="button" class="theme-card is-active" data-theme-preview="liquid" aria-pressed="true">
+            <span class="theme-mini theme-mini--liquid" aria-hidden="true">
+              <span class="mini-orbs"></span>
+              <span class="mini-glass-bar"><i></i><i></i><i></i></span>
+              <span class="mini-glass-wave"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+            </span>
+            <span class="theme-card-meta">
+              <strong>Liquid Glass</strong>
+              <small data-i18n="th_liquid_d">Refractive glass &middot; caustic rim</small>
+            </span>
+          </button>
+
+          <button type="button" class="theme-card" data-theme-preview="oled" aria-pressed="false">
+            <span class="theme-mini theme-mini--oled" aria-hidden="true">
+              <span class="mini-glass-bar"><i></i><i></i><i></i></span>
+              <span class="mini-glass-wave"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+            </span>
+            <span class="theme-card-meta">
+              <strong>OLED Pitch Black</strong>
+              <small data-i18n="th_oled_d">Pure #000000 &middot; razor ember</small>
+            </span>
+          </button>
+
+          <button type="button" class="theme-card" data-theme-preview="navy" aria-pressed="false">
+            <span class="theme-mini theme-mini--navy" aria-hidden="true">
+              <span class="mini-orbs"></span>
+              <span class="mini-glass-bar"><i></i><i></i><i></i></span>
+              <span class="mini-glass-wave"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+            </span>
+            <span class="theme-card-meta">
+              <strong>Midnight Navy</strong>
+              <small data-i18n="th_navy_d">Deep sapphire &middot; cyan ice</small>
+            </span>
+          </button>
+
+          <button type="button" class="theme-card" data-theme-preview="nord" aria-pressed="false">
+            <span class="theme-mini theme-mini--nord" aria-hidden="true">
+              <span class="mini-orbs"></span>
+              <span class="mini-glass-bar"><i></i><i></i><i></i></span>
+              <span class="mini-glass-wave"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+            </span>
+            <span class="theme-card-meta">
+              <strong>Nord Arctic</strong>
+              <small data-i18n="th_nord_d">Polar frost &middot; aurora slate</small>
+            </span>
+          </button>
+
+          <button type="button" class="theme-card" data-theme-preview="rose" aria-pressed="false">
+            <span class="theme-mini theme-mini--rose" aria-hidden="true">
+              <span class="mini-orbs"></span>
+              <span class="mini-glass-bar"><i></i><i></i><i></i></span>
+              <span class="mini-glass-wave"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+            </span>
+            <span class="theme-card-meta">
+              <strong>Ros&eacute; Pine</strong>
+              <small data-i18n="th_rose_d">Twilight velvet &middot; rose iris</small>
+            </span>
+          </button>
+
+          <button type="button" class="theme-card" data-theme-preview="flat" aria-pressed="false">
+            <span class="theme-mini theme-mini--flat" aria-hidden="true">
+              <span class="mini-glass-bar"><i></i><i></i><i></i></span>
+              <span class="mini-glass-wave"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+            </span>
+            <span class="theme-card-meta">
+              <strong>Flat Minimal</strong>
+              <small data-i18n="th_flat_d">Zero-blur matte &middot; crisp UI</small>
+            </span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Benchmarks (RustyFiles interactive LED meter UX + ytm-rs fluid glass polish) -->
+    <section class="section deferred-section reveal" id="benchmarks" tabindex="-1" aria-labelledby="bench-title">
       <div class="container">
         <div class="section-head">
           <p class="eyebrow" data-i18n="bench_eyebrow">Benchmarks</p>
@@ -161,13 +446,57 @@
           </p>
         </div>
 
-        <div tabindex="0" role="region" aria-labelledby="bench-caption" class="table-wrap">
+        <div class="vu-bench glass-surface glass-spotlight" id="vu-bench" data-vu-mode="tray">
+          <div class="vu-bench-top">
+            <div class="vu-mode-group" role="group" aria-label="Benchmark scenario">
+              <button type="button" class="vu-mode-btn is-active" data-vu-select="tray" aria-pressed="true" data-i18n="vu_mode_tray">Tray Idle</button>
+              <button type="button" class="vu-mode-btn" data-vu-select="play" aria-pressed="false" data-i18n="vu_mode_play">Playing Audio</button>
+              <button type="button" class="vu-mode-btn" data-vu-select="size" aria-pressed="false" data-i18n="vu_mode_size">Binary Size</button>
+            </div>
+            <button type="button" class="pill-btn vu-replay-btn" id="vu-replay" data-i18n="vu_replay">Replay meter</button>
+          </div>
+
+          <div class="vu-rows">
+            <div class="vu-row vu-row--accent">
+              <div class="vu-row-meta">
+                <strong>MotlySCL</strong>
+                <span class="vu-row-sub">0% CPU &middot; Native Rust</span>
+              </div>
+              <div class="vu-led-track" id="vu-track-motly" aria-hidden="true"></div>
+              <div class="vu-readout"><span class="doto-num doto-num--accent" id="vu-val-motly">5.2</span><small id="vu-unit-motly">MB</small></div>
+            </div>
+
+            <div class="vu-row">
+              <div class="vu-row-meta">
+                <strong>Electron Wrapper</strong>
+                <span class="vu-row-sub">Embedded Chromium</span>
+              </div>
+              <div class="vu-led-track" id="vu-track-elec" aria-hidden="true"></div>
+              <div class="vu-readout"><span class="doto-num" id="vu-val-elec">240</span><small id="vu-unit-elec">MB</small></div>
+            </div>
+
+            <div class="vu-row">
+              <div class="vu-row-meta">
+                <strong>SoundCloud Web</strong>
+                <span class="vu-row-sub">Browser Tab + JS VM</span>
+              </div>
+              <div class="vu-led-track" id="vu-track-web" aria-hidden="true"></div>
+              <div class="vu-readout"><span class="doto-num" id="vu-val-web">380</span><small id="vu-unit-web">MB</small></div>
+            </div>
+          </div>
+
+          <p class="vu-foot" id="vu-foot" data-i18n="vu_foot_tray">
+            LED scale: each lit segment represents ~12 MB working set. Lower bar = cleaner background audio footprint.
+          </p>
+        </div>
+
+        <div tabindex="0" role="region" aria-labelledby="bench-caption" class="table-wrap glass-surface">
           <table class="bench-table">
             <caption id="bench-caption" class="visually-hidden" data-i18n="bench_caption">MotlySCL resource usage compared against browser-based players</caption>
             <thead>
               <tr>
                 <th scope="col" data-i18n="col_metric">Metric</th>
-                <th scope="col" data-i18n="col_motly">MotlySCL (v1.8.1)</th>
+                <th scope="col" class="col-motly-head" data-i18n="col_motly">MotlySCL (v1.8.1)</th>
                 <th scope="col" data-i18n="col_web">SoundCloud Web (Browser Tab)</th>
                 <th scope="col" data-i18n="col_electron">Electron / WebView2 Wrappers</th>
               </tr>
@@ -208,11 +537,11 @@
         </div>
 
         <div class="ram-proof-grid">
-          <figure class="ram-proof-card">
+          <figure class="ram-proof-card glass-surface">
             <figcaption data-i18n="cap_tray">Windows 11 Pro PC &middot; Minimized to System Tray: 5.2 MB capture (2.0–8 MB typical) &middot; 0% CPU</figcaption>
             <img src="/assets/ram-tray.png" width="686" height="33" loading="lazy" decoding="async" alt="Windows 11 Pro Task Manager showing MotlySCL at 0 percent CPU and 5.2 MB RAM in tray">
           </figure>
-          <figure class="ram-proof-card">
+          <figure class="ram-proof-card glass-surface">
             <figcaption data-i18n="cap_play">Windows 11 Pro PC &middot; Playback Snapshot: 35.2 MB RAM &middot; &lt; 90 MB open window</figcaption>
             <img src="/assets/ram-playing.png" width="685" height="37" loading="lazy" decoding="async" alt="Windows 11 Pro Task Manager showing MotlySCL at 0 percent CPU and 35.2 MB RAM while playing">
           </figure>
@@ -220,9 +549,10 @@
       </div>
     </section>
 
-    <section class="section deferred-section reveal" id="showcase" aria-labelledby="showcase-title">
+    <!-- Interface Showcase & Feature Bento (ytm-rs fluid cards) -->
+    <section class="section deferred-section reveal" id="showcase" tabindex="-1" aria-labelledby="showcase-title">
       <div class="container">
-        <div class="section-head">
+        <div class="section-head section-head--center">
           <p class="eyebrow" data-i18n="show_eyebrow">Interface &amp; Features</p>
           <h2 id="showcase-title" data-i18n="show_title">Liquid Glass desktop workspace.</h2>
           <p class="section-lede" data-i18n="show_lede">
@@ -230,8 +560,8 @@
           </p>
         </div>
 
-        <div class="tabs-shell">
-          <div class="tablist" role="tablist" aria-label="Application screens">
+        <div class="tabs-shell showcase-shell">
+          <div class="tablist glass-pill" role="tablist" aria-label="Application screens">
             <button type="button" role="tab" id="tab-all" aria-selected="true" tabindex="0" data-tab="panel-all" data-i18n="tab_all">6-View Showcase</button>
             <button type="button" role="tab" id="tab-lib" aria-selected="false" tabindex="-1" data-tab="panel-lib" data-i18n="tab_lib">Liked Tracks</button>
             <button type="button" role="tab" id="tab-disc" aria-selected="false" tabindex="-1" data-tab="panel-disc" data-i18n="tab_disc">Discover</button>
@@ -243,91 +573,109 @@
           </div>
 
           <div role="tabpanel" id="panel-all" aria-labelledby="tab-all" tabindex="0">
-            <figure class="panel-frame">
-              <img src="/assets/showcase-features-1600.webp?v=1.7.7-3d" srcset="/assets/showcase-features-800.webp?v=1.7.7-3d 800w, /assets/showcase-features-1600.webp?v=1.7.7-3d 1600w" sizes="(max-width: 900px) 94vw, 1120px" width="1600" height="1283" loading="lazy" decoding="async" alt="Six-panel 3D multi-theme showcase of MotlySCL Quick Audio Controls, Discover Charts, Playlist Importer, Synced Lyrics, ODESZA Artist Profile, and 10-Band Equalizer">
+            <figure class="panel-frame glass-surface">
+              <img src="/assets/showcase-features-1600.webp?v=1.7.7-3d" srcset="/assets/showcase-features-800.webp?v=1.7.7-3d 800w, /assets/showcase-features-1600.webp?v=1.7.7-3d 1600w" sizes="(max-width: 960px) 94vw, 1120px" width="1600" height="1283" loading="lazy" decoding="async" alt="Six-panel 3D multi-theme showcase of MotlySCL Quick Audio Controls, Discover Charts, Playlist Importer, Synced Lyrics, ODESZA Artist Profile, and 10-Band Equalizer">
             </figure>
           </div>
           <div role="tabpanel" id="panel-lib" aria-labelledby="tab-lib" hidden>
-            <figure class="panel-frame">
+            <figure class="panel-frame glass-surface">
               <img src="/assets/preview-library.webp?v=1.7.7-3d" width="1180" height="760" loading="lazy" decoding="async" alt="MotlySCL Liked Tracks library with real artist covers, waveform seekbar, and AutoMix badge">
             </figure>
           </div>
           <div role="tabpanel" id="panel-disc" aria-labelledby="tab-disc" hidden>
-            <figure class="panel-frame">
+            <figure class="panel-frame glass-surface">
               <img src="/assets/preview-discover.webp?v=1.7.7-3d" width="1180" height="760" loading="lazy" decoding="async" alt="MotlySCL Discover tab in Midnight Navy theme with Trending charts and Buzzing playlists">
             </figure>
           </div>
           <div role="tabpanel" id="panel-imp" aria-labelledby="tab-imp" hidden>
-            <figure class="panel-frame">
+            <figure class="panel-frame glass-surface">
               <img src="/assets/preview-import.webp?v=1.7.7-3d" width="1180" height="760" loading="lazy" decoding="async" alt="MotlySCL Playlists view in Nord Arctic theme with 3rd-Party Playlist Importer for Spotify, Apple Music, Deezer, Tidal, Amazon Music, and Resso">
             </figure>
           </div>
           <div role="tabpanel" id="panel-np" aria-labelledby="tab-np" hidden>
-            <figure class="panel-frame">
+            <figure class="panel-frame glass-surface">
               <img src="/assets/preview-nowplaying.webp?v=1.7.7-3d" width="1180" height="760" loading="lazy" decoding="async" alt="MotlySCL immersive Now Playing view with Up Next queue and A-B Loop">
             </figure>
           </div>
           <div role="tabpanel" id="panel-lyr" aria-labelledby="tab-lyr" hidden>
-            <figure class="panel-frame">
+            <figure class="panel-frame glass-surface">
               <img src="/assets/preview-lyrics.webp?v=1.7.7-3d" width="1180" height="760" loading="lazy" decoding="async" alt="MotlySCL Now Playing stage playing ILLENIUM Good Things Fall Apart with clickable time-synced LRCLib lyrics">
             </figure>
           </div>
           <div role="tabpanel" id="panel-prof" aria-labelledby="tab-prof" hidden>
-            <figure class="panel-frame">
+            <figure class="panel-frame glass-surface">
               <img src="/assets/preview-profile.webp?v=1.7.7-3d" width="1180" height="760" loading="lazy" decoding="async" alt="MotlySCL Verified Artist Profile view for ODESZA with 784K followers and Rosé Pine theme">
             </figure>
           </div>
           <div role="tabpanel" id="panel-eq" aria-labelledby="tab-eq" hidden>
-            <figure class="panel-frame">
+            <figure class="panel-frame glass-surface">
               <img src="/assets/preview-equalizer.webp?v=1.7.7-3d" width="1180" height="760" loading="lazy" decoding="async" alt="MotlySCL 10-Band Graphic Equalizer in Midnight Navy theme with Auto-Headroom and custom presets">
             </figure>
           </div>
         </div>
 
-        <div class="theme-strip" aria-label="Built-in desktop themes">
-          <span class="theme-strip-label" data-i18n="themes_strip_label">6 Native Themes:</span>
-          <div class="theme-pills" role="group" aria-label="Preview theme accent">
-            <button type="button" class="theme-pill is-active" data-theme-preview="liquid" aria-pressed="true"><i class="swatch swatch--liquid" aria-hidden="true"></i><span>Liquid Glass</span></button>
-            <button type="button" class="theme-pill" data-theme-preview="oled" aria-pressed="false"><i class="swatch swatch--oled" aria-hidden="true"></i><span>OLED Pitch Black</span></button>
-            <button type="button" class="theme-pill" data-theme-preview="navy" aria-pressed="false"><i class="swatch swatch--navy" aria-hidden="true"></i><span>Midnight Navy</span></button>
-            <button type="button" class="theme-pill" data-theme-preview="nord" aria-pressed="false"><i class="swatch swatch--nord" aria-hidden="true"></i><span>Nord Arctic</span></button>
-            <button type="button" class="theme-pill" data-theme-preview="rose" aria-pressed="false"><i class="swatch swatch--rose" aria-hidden="true"></i><span>Ros&eacute; Pine</span></button>
-            <button type="button" class="theme-pill" data-theme-preview="flat" aria-pressed="false"><i class="swatch swatch--flat" aria-hidden="true"></i><span>Flat Minimal</span></button>
-          </div>
-        </div>
-
         <div class="bento-grid">
-          <article class="bento-card">
+          <article class="bento-card glass-surface glass-spotlight">
+            <span class="bento-icon" aria-hidden="true">
+              <svg viewBox="0 0 20 20" width="18" height="18"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M3 13.5 7.5 9l3.2 3L17 5.5M13 5.5h4v4"/></svg>
+            </span>
             <h3 data-i18n="feat1_t">Discover Charts, Radio &amp; Go+ Audio</h3>
             <p data-i18n="feat1_p">Browse Trending / Top 50 charts across 11 genres, spin Related Tracks Radio, and play MP3, pure-Rust Opus, AES-128 HLS, and non-DRM Go+ HQ (256kbps AAC). Widevine DRM tracks play official 30s previews with a PREVIEW 30S badge.</p>
+            <div class="cell-tags"><span>AAC 256k</span><span>Opus</span><span>HLS</span><span>PREVIEW 30S</span></div>
           </article>
-          <article class="bento-card">
+
+          <article class="bento-card glass-surface glass-spotlight">
+            <span class="bento-icon" aria-hidden="true">
+              <svg viewBox="0 0 20 20" width="18" height="18"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" d="M3 14.5a5 5 0 0 1 5 0M3 10.5a9 9 0 0 1 9 0M3 6.5a13 13 0 0 1 13 0"/><circle cx="4" cy="15.5" r="1.3" fill="currentColor"/></svg>
+            </span>
             <h3 data-i18n="feat2_t">AutoMix Beat-Sync, Loudness &amp; Wi-Fi Speakers</h3>
             <p data-i18n="feat2_p">Equal-power Crossfade &amp; AutoMix BPM matching, -14 dBFS Normalization, A–B Loop, Sleep Timer, WSOLA Speed (0.50x–2.00x), live Opus Pitch Shift, plus Google Cast &amp; DLNA Wi-Fi Speakers (0 heap RAM &amp; 0 background sockets when idle, suspending local audio sink while casting).</p>
+            <div class="cell-tags"><span>AutoMix</span><span>-14 dBFS</span><span>Google Cast</span><span>DLNA</span></div>
           </article>
-          <article class="bento-card">
+
+          <article class="bento-card glass-surface glass-spotlight">
+            <span class="bento-icon" aria-hidden="true">
+              <svg viewBox="0 0 20 20" width="18" height="18"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M10 3v9m0 0-3-3m3 3 3-3M4 15.5h12"/></svg>
+            </span>
             <h3 data-i18n="feat3_t">Playlist Importer &amp; Flexible Auth</h3>
             <p data-i18n="feat3_p">Import public playlists from Spotify, Apple Music, Deezer, Tidal, Amazon Music, Resso or CSV with SSRF-guarded redirects; sign in via 1-click Browser OAuth, Firefox/Zen cookie import, or manual oauth_token.</p>
+            <div class="cell-tags"><span>Spotify</span><span>Apple Music</span><span>CSV</span><span>PKCE OAuth</span></div>
           </article>
-          <article class="bento-card">
+
+          <article class="bento-card glass-surface glass-spotlight">
+            <span class="bento-icon" aria-hidden="true">
+              <svg viewBox="0 0 20 20" width="18" height="18"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" d="M4 16V8M10 16V4M16 16v-6"/><circle cx="4" cy="8" r="1.8" fill="currentColor"/><circle cx="10" cy="4" r="1.8" fill="currentColor"/><circle cx="16" cy="10" r="1.8" fill="currentColor"/></svg>
+            </span>
             <h3 data-i18n="feat4_t">10-Band EQ &amp; 6 Themes (OLED Black)</h3>
             <p data-i18n="feat4_p">Real-time 31 Hz–16 kHz RBJ biquad equalizer with Auto-Headroom and custom saved presets, paired with Liquid Glass, OLED Pitch Black, Midnight Navy, Nord Arctic, Rosé Pine, and Flat Minimal themes.</p>
+            <div class="cell-tags"><span>31Hz–16kHz</span><span>Auto-Headroom</span><span>6 Themes</span></div>
           </article>
-          <article class="bento-card">
+
+          <article class="bento-card glass-surface glass-spotlight">
+            <span class="bento-icon" aria-hidden="true">
+              <svg viewBox="0 0 20 20" width="18" height="18"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" d="M4 5.5h12M4 10h9M4 14.5h6"/><circle cx="15" cy="13.5" r="2.2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+            </span>
             <h3 data-i18n="feat5_t">Overlays, History, URLs &amp; Lyrics</h3>
             <p data-i18n="feat5_p">Quick Audio Popover, Slide-Out Queue &amp; Recently Played Drawer (50 tracks locally), right-click Play Next / reorder, Direct SoundCloud URL paste (Ctrl+V), 72-bar waveform seekbar, Shortcuts modal (?), LRCLib lyrics &amp; Miniplayer (Ctrl+M).</p>
+            <div class="cell-tags"><kbd>Ctrl</kbd><kbd>V</kbd><kbd>Ctrl</kbd><kbd>M</kbd><span>LRCLib</span></div>
           </article>
-          <article class="bento-card">
+
+          <article class="bento-card glass-surface glass-spotlight">
+            <span class="bento-icon" aria-hidden="true">
+              <svg viewBox="0 0 20 20" width="18" height="18"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M10 2.8v3.4M6.2 4.6a6.5 6.5 0 1 0 7.6 0"/></svg>
+            </span>
             <h3 data-i18n="feat6_t">Zero-Spin Tray &amp; 14 Modular Performance Toggles</h3>
             <p data-i18n="feat6_p">ControlFlow::Wait keeps tray idle at 2.0–8 MB RAM (0% CPU) with idle sink auto-suspend, Condvar playback watcher, minimize deep sleep, 1-shot 0-byte HEAD release check, and 14 independent Ultra-Lite switches (separating EQ, Speed/Pitch, AutoMix, Discover, Radio, Cast, Discord Rich Presence, and more).</p>
+            <div class="cell-tags"><span>0% CPU</span><span>14 Switches</span><span>Discord RPC</span></div>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="section deferred-section reveal" id="architecture" aria-labelledby="arch-title">
+    <!-- Under the Hood: ytm-rs-inspired Glowing Beam Architecture Diagram -->
+    <section class="section deferred-section reveal" id="architecture" tabindex="-1" aria-labelledby="arch-title">
       <div class="container">
-        <div class="section-head">
+        <div class="section-head section-head--center">
           <p class="eyebrow" data-i18n="arch_eyebrow">Under the Hood</p>
           <h2 id="arch-title" data-i18n="arch_title">What is motlysuana.org?</h2>
           <p class="section-lede" data-i18n="arch_lede">
@@ -335,8 +683,58 @@
           </p>
         </div>
 
+        <!-- Animated Signal-Beam Engine Diagram (ytm-rs homage) -->
+        <div class="engine-hub glass-surface" aria-label="Architecture signal flow">
+          <div class="engine-col">
+            <div class="engine-node glass-pill">
+              <span class="node-dot" aria-hidden="true"></span>
+              <div>
+                <strong>egui_glow + OpenGL</strong>
+                <span data-i18n="node_gl">Native GPU UI &middot; 0% idle CPU</span>
+              </div>
+            </div>
+            <div class="engine-node glass-pill">
+              <span class="node-dot" aria-hidden="true"></span>
+              <div>
+                <strong>rodio + Symphonia</strong>
+                <span data-i18n="node_audio">256k AAC / Opus / HLS DSP</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="engine-center">
+            <svg class="beam-svg" viewBox="0 0 220 120" aria-hidden="true">
+              <path class="beam-base" d="M0 30 C 60 30, 60 60, 110 60 C 160 60, 160 30, 220 30"/>
+              <path class="beam-base" d="M0 90 C 60 90, 60 60, 110 60 C 160 60, 160 90, 220 90"/>
+              <path class="beam-pulse" d="M0 30 C 60 30, 60 60, 110 60 C 160 60, 160 30, 220 30"/>
+              <path class="beam-pulse beam-pulse--2" d="M0 90 C 60 90, 60 60, 110 60 C 160 60, 160 90, 220 90"/>
+            </svg>
+            <div class="engine-core glass-surface">
+              <img src="/assets/icon-192.png" alt="" width="54" height="54" loading="lazy">
+              <span>MotlySCL</span>
+            </div>
+          </div>
+
+          <div class="engine-col">
+            <div class="engine-node glass-pill">
+              <span class="node-dot node-dot--ok" aria-hidden="true"></span>
+              <div>
+                <strong>motlysuana.org</strong>
+                <span data-i18n="node_gw">Go PKCE OAuth &middot; AES-256-GCM</span>
+              </div>
+            </div>
+            <div class="engine-node glass-pill">
+              <span class="node-dot" aria-hidden="true"></span>
+              <div>
+                <strong>SoundCloud CDN</strong>
+                <span data-i18n="node_cdn">HTTP 302 direct &middot; 0 proxy bytes</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
         <div class="arch-grid">
-          <article class="arch-card">
+          <article class="arch-card glass-surface glass-spotlight">
             <div class="arch-card-head">
               <h3>MotlySCL Desktop</h3>
               <span class="badge-chip">Rust &middot; GPL-3.0</span>
@@ -352,7 +750,7 @@
             </div>
           </article>
 
-          <article class="arch-card">
+          <article class="arch-card glass-surface glass-spotlight">
             <div class="arch-card-head">
               <h3>motly-auth-api</h3>
               <span class="badge-chip badge-live" id="gateway-status">Go &middot; Checking /healthz...</span>
@@ -366,39 +764,37 @@
       </div>
     </section>
 
-    <section class="section deferred-section reveal" id="download" aria-labelledby="dl-title">
+    <!-- Download: ytm-rs 3 Big OS Cards + RustyFiles Verified CLI Copy Bar -->
+    <section class="section deferred-section reveal" id="download" tabindex="-1" aria-labelledby="dl-title">
       <div class="container">
-        <div class="dl-card">
-          <img class="dl-icon" src="/assets/icon-192.png" alt="" width="76" height="76" loading="lazy" decoding="async">
-          <h2 id="dl-title" data-i18n="dl_title">Download MotlySCL v1.8.1</h2>
-          <p class="dl-sub" data-i18n="dl_sub">Portable Windows x64 MSVC (.exe), Linux x86_64 AppImage (GLIBC 2.30+ &middot; PipeWire/ALSA safe) &amp; macOS 11+ Universal (.dmg / .zip) &middot; Includes Discord Rich Presence &middot; No installer required</p>
-
-          <div class="hero-actions">
-            <a class="btn btn-lg btn-primary" href="https://github.com/motly-suana/MotlySCL/releases/latest" rel="noopener noreferrer" target="_blank">
-              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 3v11.17l4.59-4.58L18 11l-6 6-6-6 1.41-1.41L11 14.17V3zM5 19h14v2H5z"/></svg>
-              <span data-i18n="dl_btn">Download Latest Release</span>
-            </a>
-            <a class="btn btn-lg btn-ghost" href="https://github.com/motly-suana/MotlySCL/releases" rel="noopener noreferrer" target="_blank" data-i18n="dl_all">
-              View All Releases &amp; SHA256
-            </a>
+        <div class="dl-card glass-surface glass-spotlight">
+          <div class="dl-head">
+            <img class="dl-icon" src="/assets/icon-192.png" alt="" width="64" height="64" loading="lazy" decoding="async">
+            <h2 id="dl-title" data-i18n="dl_title">Download MotlySCL v1.8.1</h2>
+            <p class="dl-sub" data-i18n="dl_sub">Portable Windows x64 MSVC (.exe), Linux x86_64 AppImage (GLIBC 2.30+ &middot; PipeWire/ALSA safe) &amp; macOS 11+ Universal (.dmg / .zip) &middot; Includes Discord Rich Presence &middot; No installer required</p>
           </div>
 
           <div class="cli-installer tabs-shell" id="cli-installer" data-until-found>
-            <div class="cli-top">
-              <div class="os-tabs" role="tablist" aria-label="Choose operating system">
-                <button type="button" role="tab" class="os-tab" id="cli-tab-win" aria-selected="true" tabindex="0" data-tab="cli-panel-win">
-                  <img class="os-tab-icon" src="/assets/os-windows.svg" width="15" height="15" alt="">
-                  <span class="os-tab-label">Windows</span>
-                </button>
-                <button type="button" role="tab" class="os-tab" id="cli-tab-mac" aria-selected="false" tabindex="-1" data-tab="cli-panel-mac">
-                  <img class="os-tab-icon" src="/assets/os-macos.svg" width="15" height="15" alt="">
-                  <span class="os-tab-label">macOS</span>
-                </button>
-                <button type="button" role="tab" class="os-tab" id="cli-tab-linux" aria-selected="false" tabindex="-1" data-tab="cli-panel-linux">
-                  <img class="os-tab-icon" src="/assets/os-linux.svg" width="16" height="16" alt="">
-                  <span class="os-tab-label">Linux</span>
-                </button>
-              </div>
+            <div class="os-cards" role="tablist" aria-label="Choose operating system">
+              <button type="button" role="tab" class="os-card" id="cli-tab-win" aria-selected="true" tabindex="0" data-tab="cli-panel-win">
+                <img class="os-tab-icon" src="/assets/os-windows.svg" width="26" height="26" alt="">
+                <strong>Windows</strong>
+                <span>10.47 MiB &middot; x64 MSVC .exe</span>
+              </button>
+              <button type="button" role="tab" class="os-card" id="cli-tab-mac" aria-selected="false" tabindex="-1" data-tab="cli-panel-mac">
+                <img class="os-tab-icon" src="/assets/os-macos.svg" width="26" height="26" alt="">
+                <strong>macOS</strong>
+                <span>11.26 MiB &middot; Universal .dmg</span>
+              </button>
+              <button type="button" role="tab" class="os-card" id="cli-tab-linux" aria-selected="false" tabindex="-1" data-tab="cli-panel-linux">
+                <img class="os-tab-icon" src="/assets/os-linux.svg" width="28" height="28" alt="">
+                <strong>Linux</strong>
+                <span>9.02 MiB &middot; x86_64 AppImage</span>
+              </button>
+            </div>
+
+            <div class="cli-box-head">
+              <span class="cli-box-cap" data-i18n="cli_cap">CLI Install &middot; SHA-256 Verified</span>
               <span class="term-shell-badge" id="term-shell-label">PowerShell &middot; SHA-256</span>
             </div>
 
@@ -463,6 +859,16 @@
                 </div>
               </div>
             </div>
+          </div>
+
+          <div class="hero-actions">
+            <a class="btn btn-lg btn-primary" href="https://github.com/motly-suana/MotlySCL/releases/latest" rel="noopener noreferrer" target="_blank">
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 3v11.17l4.59-4.58L18 11l-6 6-6-6 1.41-1.41L11 14.17V3zM5 19h14v2H5z"/></svg>
+              <span data-i18n="dl_btn">Download Latest Release</span>
+            </a>
+            <a class="btn btn-lg btn-glass" href="https://github.com/motly-suana/MotlySCL/releases" rel="noopener noreferrer" target="_blank" data-i18n="dl_all">
+              View All Releases &amp; SHA256
+            </a>
           </div>
 
           <details class="build-collapse">
@@ -541,7 +947,8 @@
       </div>
     </section>
 
-    <section class="section deferred-section reveal" id="contributors" aria-labelledby="contrib-title">
+    <!-- Community: Star History & Contributors -->
+    <section class="section deferred-section reveal" id="contributors" tabindex="-1" aria-labelledby="contrib-title">
       <div class="container">
         <div class="section-head">
           <p class="eyebrow" data-i18n="contrib_eyebrow">Open Source Community</p>
@@ -551,7 +958,7 @@
           </p>
         </div>
 
-        <article class="star-history-card" aria-labelledby="star-history-heading">
+        <article class="star-history-card glass-surface glass-spotlight" aria-labelledby="star-history-heading">
           <header class="star-history-head">
             <div>
               <h3 id="star-history-heading" data-i18n="star_title">GitHub Star History</h3>
@@ -560,7 +967,7 @@
             <div class="star-metrics">
               <span class="badge-chip badge-star"><span aria-hidden="true">&#9733;</span> <strong data-gh-stars>89</strong> <span data-i18n="star_label">Stars</span></span>
               <span class="badge-chip"><strong data-gh-forks>13</strong> <span data-i18n="fork_label">Forks</span></span>
-              <a class="btn btn-sm btn-ghost" href="https://github.com/motly-suana/MotlySCL" rel="noopener noreferrer" target="_blank" data-i18n="star_cta">Star on GitHub &rarr;</a>
+              <a class="btn btn-sm btn-glass" href="https://github.com/motly-suana/MotlySCL" rel="noopener noreferrer" target="_blank" data-i18n="star_cta">Star on GitHub &rarr;</a>
             </div>
           </header>
           <a class="star-chart-frame" href="https://www.star-history.com/#motly-suana/MotlySCL&amp;Date" rel="noopener noreferrer" target="_blank" aria-label="Open interactive Star History chart for motly-suana/MotlySCL">
@@ -569,7 +976,7 @@
         </article>
 
         <div class="contributors-grid">
-          <article class="contributor-card">
+          <article class="contributor-card glass-surface glass-spotlight">
             <header class="contrib-head">
               <div class="contrib-id">
                 <div class="contrib-avatar">
@@ -590,7 +997,7 @@
             </footer>
           </article>
 
-          <article class="contributor-card">
+          <article class="contributor-card glass-surface glass-spotlight">
             <header class="contrib-head">
               <div class="contrib-id">
                 <div class="contrib-avatar">
@@ -612,7 +1019,7 @@
             </footer>
           </article>
 
-          <article class="contributor-card">
+          <article class="contributor-card glass-surface glass-spotlight">
             <header class="contrib-head">
               <div class="contrib-id">
                 <div class="contrib-avatar">
@@ -634,7 +1041,7 @@
             </footer>
           </article>
 
-          <article class="contributor-card">
+          <article class="contributor-card glass-surface glass-spotlight">
             <header class="contrib-head">
               <div class="contrib-id">
                 <div class="contrib-avatar">
@@ -657,7 +1064,7 @@
             </footer>
           </article>
 
-          <article class="contributor-card">
+          <article class="contributor-card glass-surface glass-spotlight">
             <header class="contrib-head">
               <div class="contrib-id">
                 <div class="contrib-avatar">
@@ -679,7 +1086,7 @@
             </footer>
           </article>
 
-          <article class="contributor-card">
+          <article class="contributor-card glass-surface glass-spotlight">
             <header class="contrib-head">
               <div class="contrib-id">
                 <div class="contrib-avatar">
@@ -704,45 +1111,46 @@
       </div>
     </section>
 
-    <section class="section deferred-section reveal" id="faq" aria-labelledby="faq-title">
+    <!-- FAQ -->
+    <section class="section deferred-section reveal" id="faq" tabindex="-1" aria-labelledby="faq-title">
       <div class="container">
-        <div class="section-head">
+        <div class="section-head section-head--center">
           <p class="eyebrow">FAQ</p>
           <h2 id="faq-title" data-i18n="faq_title">Frequently asked questions.</h2>
         </div>
 
         <div class="faq-list">
-          <details open>
+          <details class="glass-surface" open>
             <summary data-i18n="q1_t">Why does motlysuana.org exist?</summary>
             <div class="faq-body">
               <p data-i18n="q1_b">motlysuana.org is the official OAuth 2.1 + PKCE gateway (motly-auth-api) for MotlySCL. It lets users authorize SoundCloud safely inside their own browser with 1 click while keeping SoundCloud app secrets off desktop binaries.</p>
             </div>
           </details>
-          <details>
+          <details class="glass-surface">
             <summary data-i18n="q2_t">Is MotlySCL free and open source?</summary>
             <div class="faq-body">
               <p data-i18n="q2_b">Yes. MotlySCL is open source under GPLv3 (preserving original MIT notices for adapted foundations from LazerProOk1/soundcloud_mod). motly-auth-api is also open source under GPLv3 so anyone can self-host or audit it.</p>
             </div>
           </details>
-          <details>
+          <details class="glass-surface">
             <summary data-i18n="q3_t">Do I need a paid SoundCloud subscription to listen?</summary>
             <div class="faq-body">
               <p data-i18n="q3_b">No. You can play public SoundCloud tracks right away without signing in. Signing in syncs your library and supports non-DRM Go+ HQ streams (256kbps/160kbps AAC). However, Go+ catalog locked with Widevine/PlayReady CENC DRM requires a browser CDM, so MotlySCL plays SoundCloud's 30s official preview with a PREVIEW 30S badge.</p>
             </div>
           </details>
-          <details>
+          <details class="glass-surface">
             <summary data-i18n="q4_t">Why is RAM usage under 90 MB (2.0–8 MB in tray)?</summary>
             <div class="faq-body">
               <p data-i18n="q4_b">Instead of shipping Chromium or WebView2, MotlySCL renders directly via Rust OpenGL (egui_glow), streams audio with rodio/symphonia, loads heavy CJK/Emoji fallback fonts lazily only on demand, releases GPU textures, artwork channels, search/discover lists, and optional fonts on minimize, skips swap buffers when occluded, and trims OS memory (Win32 K32EmptyWorkingSet, Linux malloc_trim, macOS malloc_zone_pressure_relief) when parked in the tray/menu bar. Settings -&gt; Performance provides Ultra-Lite Mode plus 14 independent switches (Backdrop, Artwork mode, CJK fonts, EQ, Speed/Pitch, Crossfade/AutoMix, Normalization, Discover, Radio, Lyrics, Miniplayer, Importer, Wi-Fi Speakers, and Discord Rich Presence) so disabled modules run zero background tasks and hold zero buffers.</p>
             </div>
           </details>
-          <details>
+          <details class="glass-surface">
             <summary data-i18n="q5_t">Does motlysuana.org log or read my token? What about Privacy &amp; Security?</summary>
             <div class="faq-body">
               <p data-i18n="q5_b">No. motly-auth-api is 100% open source (GPL-3.0): it never logs tokens or query strings, seals refresh tokens at rest with AES-256-GCM, deletes sessions server-side on POST /auth/logout, and returns HTTP 302 directly to SoundCloud CDNs. Optional Synced Lyrics (https://lrclib.net), Playlist Importer (SSRF-guarded hosts, 2 MiB cap), 1-shot HEAD update check, Discord Rich Presence (local IPC only, zero sockets when disabled), and LAN-only Wi-Fi Speakers (mDNS/SSDP only when opened, RFC1918 LAN speakers only, 128-bit token HTTP relay, 0 SoundCloud auth headers sent to speakers) maintain strict isolation; history stays local, secrets use Windows DPAPI, Linux Secret Service, or macOS ChaCha20-Poly1305 (0600 secrets.key), and builds enforce Cargo.lock (--locked).</p>
             </div>
           </details>
-          <details>
+          <details class="glass-surface">
             <summary data-i18n="q6_t">What is planned next on the Roadmap to v2.0?</summary>
             <div class="faq-body">
               <p data-i18n="q6_b">v1.7.5 shipped Windows DPAPI, MSVC builds, PREVIEW 30S, and Linux AppImage; v1.7.6–v1.7.8 added Discover/Radio, 6 themes, WSOLA Speed/Pitch DSP, LRCLib lyrics, Miniplayer, Importer, and AutoMix; v1.7.9–v1.7.10 added zero-RAM-idle Wi-Fi Speakers, Fedora 45 PipeWire-ALSA master volume routing, cross-app audio contention recovery, WASAPI friendly endpoint names, and cross-platform single-instance activation. v1.8.0–v1.8.1 ship prebuilt macOS 11+ Universal .dmg/.zip bundles (PR #5 &amp; #7) with App Nap background playback hardening, Discord Rich Presence, 14 Performance toggles, read-only OS mmap fonts (zero embedded default font bloat), persistent guest/signed-in history &amp; local library cache, Linux ChaCha20-Poly1305 fallback keystore, relative upload age, artwork CDN fallbacks, and audio/Cast/Discord concurrency hardening — with native .deb/.rpm packages and an optional GPU visualizer next on Roadmap v2.0.</p>
