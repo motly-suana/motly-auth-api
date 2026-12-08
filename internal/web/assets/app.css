@@ -602,21 +602,9 @@
     transition: opacity 320ms ease-out;
   }
 
-  /* Pointer-tracking refractive caustic highlight */
-  .glass-spotlight::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    pointer-events: none;
-    z-index: 0;
-    opacity: 0;
-    background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 20%), color-mix(in oklab, var(--accent-soft) 24%, rgba(255, 255, 255, 0.16)), transparent 68%);
-    transition: opacity 280ms ease-out;
-  }
-
-  .glass-spotlight:hover::after {
-    opacity: var(--glass-sheen);
+  /* Subtle Liquid Glass rim brightening on hover (no pointer spotlight) */
+  .glass-spotlight:hover {
+    border-color: color-mix(in oklab, var(--border-strong) 46%, var(--border));
   }
 
   .glass-surface > * {

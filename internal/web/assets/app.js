@@ -543,22 +543,6 @@
     });
   }
 
-  // Pointer-tracking specular Liquid Glass caustic highlight
-  if (window.matchMedia && window.matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)").matches) {
-    document.querySelectorAll(".glass-spotlight").forEach((card) => {
-      let rafId = 0;
-      card.addEventListener("pointermove", (e) => {
-        if (rafId) return;
-        rafId = requestAnimationFrame(() => {
-          rafId = 0;
-          const r = card.getBoundingClientRect();
-          card.style.setProperty("--mx", `${Math.round(e.clientX - r.left)}px`);
-          card.style.setProperty("--my", `${Math.round(e.clientY - r.top)}px`);
-        });
-      });
-    });
-  }
-
   // =========================================================================
   // REAL WEB AUDIO ENGINE — Modern Talking: Cheri Cheri Lady (30s Preview)
   // 10 real cascaded BiquadFilterNodes + GainNode + AnalyserNode FFT Canvas
