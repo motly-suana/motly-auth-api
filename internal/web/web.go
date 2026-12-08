@@ -59,8 +59,8 @@ func RegisterRoutes(mux *http.ServeMux) {
 			http.NotFound(w, r)
 			return
 		}
-		// Revalidate JS and CSS on every load (including CDN edges) so UI copy/styles never drift from HTML across deploys.
-		if strings.HasSuffix(clean, ".js") || strings.HasSuffix(clean, ".css") {
+		// Revalidate JS, CSS, and lazy i18n JSON packs on every load (including CDN edges) so UI copy/styles never drift from HTML across deploys.
+		if strings.HasSuffix(clean, ".js") || strings.HasSuffix(clean, ".css") || strings.HasSuffix(clean, ".json") {
 			w.Header().Set("Cache-Control", "no-cache")
 			w.Header().Set("CDN-Cache-Control", "no-cache")
 		} else {

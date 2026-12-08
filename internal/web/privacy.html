@@ -12,8 +12,8 @@
   <link rel="apple-touch-icon" href="/assets/icon-192.png">
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/bricolage-latin.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/instrument-latin.woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/app.css?v=1.8.1-rel">
-  <script src="/assets/app.js?v=1.8.1-rel" defer></script>
+  <link rel="stylesheet" href="/assets/app.css?v=1.8.1-i18n">
+  <script src="/assets/app.js?v=1.8.1-i18n" defer></script>
 </head>
 <body data-page="privacy">
   <a class="skip-link" href="#legal-title" data-i18n="skip">Skip to content</a>
@@ -44,12 +44,20 @@
       </nav>
 
       <div class="header-actions">
-        <button type="button" class="pill-btn lang-btn" id="lang-toggle" aria-label="Switch language to Vietnamese">
+        <button type="button" class="pill-btn lang-btn" id="lang-toggle" popovertarget="lang-menu" popovertargetaction="toggle" aria-controls="lang-menu" aria-haspopup="menu" aria-label="Language: English">
           <svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.6"/><ellipse cx="10" cy="10" rx="3.4" ry="7.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path fill="none" stroke="currentColor" stroke-width="1.4" d="M2.8 10h14.4M3.9 6.5h12.2M3.9 13.5h12.2"/></svg>
-          <span id="lang-label">VI</span>
+          <span id="lang-label">EN</span>
         </button>
         <a class="btn btn-sm btn-primary" href="/#download" data-i18n="nav_cta">Get v1.8.1</a>
       </div>
+    </div>
+    <div id="lang-menu" class="lang-menu glass-surface" popover="auto" role="menu" aria-label="Language">
+      <button type="button" class="lang-opt is-active" role="menuitemradio" aria-checked="true" data-lang-select="en"><span>English</span><span class="lang-opt-code">EN</span></button>
+      <button type="button" class="lang-opt" role="menuitemradio" aria-checked="false" data-lang-select="vi"><span>Tiếng Việt</span><span class="lang-opt-code">VI</span></button>
+      <button type="button" class="lang-opt" role="menuitemradio" aria-checked="false" data-lang-select="de"><span>Deutsch</span><span class="lang-opt-code">DE</span></button>
+      <button type="button" class="lang-opt" role="menuitemradio" aria-checked="false" data-lang-select="ru"><span>Русский</span><span class="lang-opt-code">RU</span></button>
+      <button type="button" class="lang-opt" role="menuitemradio" aria-checked="false" data-lang-select="es"><span>Español</span><span class="lang-opt-code">ES</span></button>
+      <button type="button" class="lang-opt" role="menuitemradio" aria-checked="false" data-lang-select="zh-CN"><span>简体中文</span><span class="lang-opt-code">中文</span></button>
     </div>
   </header>
 
@@ -69,7 +77,7 @@
           </p>
           <ul class="legal-list">
             <li><strong>Zero telemetry or analytics:</strong> No advertising SDKs, behavioral trackers, usage telemetry, or hidden background crash uploaders.</li>
-            <li><strong>No tracking cookies:</strong> <code>motlysuana.org</code> sets zero ad/tracking cookies. Your <code>EN</code> / <code>VI</code> display preference is stored locally in browser <code>localStorage</code> (<code>motly_lang</code>) only when you toggle languages.</li>
+            <li><strong>No tracking cookies:</strong> <code>motlysuana.org</code> sets zero ad/tracking cookies. Your display language preference (<code>en</code> / <code>vi</code> / <code>de</code> / <code>ru</code> / <code>es</code> / <code>zh-CN</code>) is stored locally in browser <code>localStorage</code> (<code>motly_lang</code>) only when you switch languages.</li>
             <li><strong>No password collection &amp; no audio proxying:</strong> OAuth sign-in uses SoundCloud&apos;s own browser authorization page (PKCE), and audio stream requests redirect (HTTP <code>302 Found</code>) straight to SoundCloud&apos;s CDN — audio files never transit <code>motlysuana.org</code>.</li>
           </ul>
         </section>
@@ -111,7 +119,7 @@
           </p>
           <ul class="legal-list">
             <li><strong>Không telemetry hay analytics:</strong> Không chứa SDK quảng cáo, không theo dõi thói quen nghe nhạc, không tự động tải báo cáo lỗi về máy chủ.</li>
-            <li><strong>Không cookie theo dõi:</strong> <code>motlysuana.org</code> không đặt cookie theo dõi. Tùy chọn ngôn ngữ <code>EN</code> / <code>VI</code> chỉ lưu trong <code>localStorage</code> trình duyệt (<code>motly_lang</code>) khi bạn bấm chuyển.</li>
+            <li><strong>Không cookie theo dõi:</strong> <code>motlysuana.org</code> không đặt cookie theo dõi. Tùy chọn ngôn ngữ (<code>EN</code> / <code>VI</code> / <code>DE</code> / <code>RU</code> / <code>ES</code> / <code>简体中文</code>) chỉ lưu trong <code>localStorage</code> trình duyệt (<code>motly_lang</code>) khi bạn bấm chuyển.</li>
             <li><strong>Không thu mật khẩu &amp; không proxy âm thanh:</strong> Đăng nhập OAuth mở trang xác nhận chính thức của SoundCloud (PKCE); luồng phát nhạc trả HTTP <code>302 Found</code> thẳng về CDN SoundCloud nên byte âm thanh không bao giờ đi qua <code>motlysuana.org</code>.</li>
           </ul>
         </section>

@@ -1,6 +1,7 @@
 package web
 
 import (
+	"encoding/json"
 	"net/http"
 	"net/http/httptest"
 	"strings"
@@ -31,8 +32,17 @@ func TestLandingAndStaticAssets(t *testing.T) {
 		{"/", http.StatusOK, "DPAPI"},
 		{"/", http.StatusOK, "ChaCha20-Poly1305"},
 		{"/", http.StatusOK, "PREVIEW 30S"},
-		{"/", http.StatusOK, "/assets/app.css?v=1.8.1-rel"},
-		{"/", http.StatusOK, "/assets/app.js?v=1.8.1-rel"},
+		{"/", http.StatusOK, "/assets/app.css?v=1.8.1-i18n"},
+		{"/", http.StatusOK, "/assets/app.js?v=1.8.1-i18n"},
+		{"/", http.StatusOK, "id=\"lang-menu\""},
+		{"/", http.StatusOK, "data-lang-select=\"de\""},
+		{"/", http.StatusOK, "data-lang-select=\"ru\""},
+		{"/", http.StatusOK, "data-lang-select=\"es\""},
+		{"/", http.StatusOK, "data-lang-select=\"zh-CN\""},
+		{"/assets/i18n/de.json", http.StatusOK, "SoundCloud, ganz ohne Browser."},
+		{"/assets/i18n/ru.json", http.StatusOK, "SoundCloud — без браузера."},
+		{"/assets/i18n/es.json", http.StatusOK, "SoundCloud, sin el navegador."},
+		{"/assets/i18n/zh-CN.json", http.StatusOK, "SoundCloud，无需浏览器。"},
 		{"/", http.StatusOK, "AutoMix"},
 		{"/", http.StatusOK, "Google Cast"},
 		{"/", http.StatusOK, "Discord Rich Presence"},
@@ -138,6 +148,10 @@ func TestLandingAndStaticAssets(t *testing.T) {
 		{"/install.ps1", "no-cache"},
 		{"/assets/app.js", "no-cache"},
 		{"/assets/app.css", "no-cache"},
+		{"/assets/i18n/de.json", "no-cache"},
+		{"/assets/i18n/ru.json", "no-cache"},
+		{"/assets/i18n/es.json", "no-cache"},
+		{"/assets/i18n/zh-CN.json", "no-cache"},
 		{"/assets/showcase-hero-1600.webp", "public, max-age=86400"},
 	} {
 		req := httptest.NewRequest(http.MethodGet, hdrCase.path, nil)
@@ -145,6 +159,39 @@ func TestLandingAndStaticAssets(t *testing.T) {
 		mux.ServeHTTP(rec, req)
 		if got := rec.Header().Get("Cache-Control"); got != hdrCase.want {
 			t.Errorf("%s: Cache-Control=%q, want %q", hdrCase.path, got, hdrCase.want)
+		}
+	}
+
+	// Verify all lazy i18n JSON packs decode cleanly and share identical key sets.
+	var refKeys map[string]string
+	for _, langPath := range []string{
+		"/assets/i18n/de.json",
+		"/assets/i18n/ru.json",
+		"/assets/i18n/es.json",
+		"/assets/i18n/zh-CN.json",
+	} {
+		req := httptest.NewRequest(http.MethodGet, langPath, nil)
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, req)
+		if rec.Code != http.StatusOK {
+			t.Fatalf("%s: status=%d, want 200", langPath, rec.Code)
+		}
+		var pack map[string]string
+		if err := json.Unmarshal(rec.Body.Bytes(), &pack); err != nil {
+			t.Fatalf("%s: invalid JSON: %v", langPath, err)
+		}
+		if len(pack) < 180 {
+			t.Errorf("%s: expected >=180 keys, got %d", langPath, len(pack))
+		}
+		if refKeys == nil {
+			refKeys = pack
+		} else if len(pack) != len(refKeys) {
+			t.Errorf("%s: key count=%d, want %d", langPath, len(pack), len(refKeys))
+		}
+		for k, v := range pack {
+			if strings.TrimSpace(v) == "" {
+				t.Errorf("%s: empty value for key %q", langPath, k)
+			}
 		}
 	}
 }

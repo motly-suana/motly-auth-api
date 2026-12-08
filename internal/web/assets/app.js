@@ -103,7 +103,7 @@
       show_eyebrow: "Interface & Features",
       show_title: "Liquid Glass desktop workspace.",
       show_lede:
-        "Discover charts, 3rd-party Playlist Importer, Synced LRCLib Lyrics, Quick Audio Controls, verified artist profiles, 10-band RBJ biquad equalizer, and bilingual English / Vietnamese UI.",
+        "Discover charts, 3rd-party Playlist Importer, Synced LRCLib Lyrics, Quick Audio Controls, verified artist profiles, 10-band RBJ biquad equalizer, and 6 UI languages (EN \u00b7 VI \u00b7 DE \u00b7 RU \u00b7 ES \u00b7 \u7b80\u4f53\u4e2d\u6587) with zero-RAM unused language architecture.",
       tab_all: "6-View Showcase",
       tab_lib: "Liked Tracks",
       tab_disc: "Discover",
@@ -325,7 +325,7 @@
       show_eyebrow: "Giao di\u1ec7n & T\u00ednh n\u0103ng",
       show_title: "Kh\u00f4ng gian Liquid Glass m\u01b0\u1ee3t m\u00e0.",
       show_lede:
-        "Trang Kh\u00e1m ph\u00e1, Nh\u1eadp Playlist \u0111a n\u1ec1n t\u1ea3ng, L\u1eddi b\u00e0i h\u00e1t \u0111\u1ed3ng b\u1ed9 LRCLib, B\u1ea3ng \u00c2m thanh nhanh, H\u1ed3 s\u01a1 Ngh\u1ec7 s\u0129 x\u00e1c minh, Equalizer 10 d\u1ea3i v\u00e0 giao di\u1ec7n song ng\u1eef Anh / Vi\u1ec7t.",
+        "Trang Kh\u00e1m ph\u00e1, Nh\u1eadp Playlist \u0111a n\u1ec1n t\u1ea3ng, L\u1eddi b\u00e0i h\u00e1t \u0111\u1ed3ng b\u1ed9 LRCLib, B\u1ea3ng \u00c2m thanh nhanh, H\u1ed3 s\u01a1 Ngh\u1ec7 s\u0129 x\u00e1c minh, Equalizer 10 d\u1ea3i v\u00e0 6 ng\u00f4n ng\u1eef (EN \u00b7 VI \u00b7 DE \u00b7 RU \u00b7 ES \u00b7 \u7b80\u4f53\u4e2d\u6587) 0 RAM ng\u1ea7m.",
       tab_all: "T\u1ed5ng h\u1ee3p 6 g\u00f3c",
       tab_lib: "Th\u01b0 vi\u1ec7n & Likes",
       tab_disc: "Kh\u00e1m ph\u00e1",
@@ -446,7 +446,17 @@
     }
   };
 
+  const LANG_META = {
+    en: { code: "EN", name: "English" },
+    vi: { code: "VI", name: "Ti\u1ebfng Vi\u1ec7t" },
+    de: { code: "DE", name: "Deutsch" },
+    ru: { code: "RU", name: "\u0420\u0443\u0441\u0441\u043a\u0438\u0439" },
+    es: { code: "ES", name: "Espa\u00f1ol" },
+    "zh-CN": { code: "\u4e2d\u6587", name: "\u7b80\u4f53\u4e2d\u6587" }
+  };
+
   let curLang = "en";
+  let langReqId = 0;
   let liveSessions = null;
   let curVuMode = "tray";
   let curEqPreset = "club";
@@ -461,16 +471,38 @@
     flat: "Flat Minimal"
   };
 
-  function applyLang(lang, persist) {
-    curLang = lang === "vi" ? "vi" : "en";
+  function normalizeLang(raw) {
+    if (!raw) return "en";
+    const s = String(raw).trim().toLowerCase();
+    if (s === "vi" || s.startsWith("vi-")) return "vi";
+    if (s === "de" || s.startsWith("de-")) return "de";
+    if (s === "ru" || s.startsWith("ru-")) return "ru";
+    if (s === "es" || s.startsWith("es-")) return "es";
+    if (s === "zh" || s.startsWith("zh-") || s === "zh_cn") return "zh-CN";
+    return "en";
+  }
+
+  function evictUnusedLazyLangs(keepLang) {
+    for (const key of Object.keys(dict)) {
+      if (key !== "en" && key !== "vi" && key !== keepLang) {
+        delete dict[key];
+      }
+    }
+  }
+
+  function commitLang(target, persist) {
+    curLang = dict[target] ? target : "en";
+    evictUnusedLazyLangs(curLang);
     document.documentElement.lang = curLang;
     const t = dict[curLang];
     const page = document.body ? document.body.getAttribute("data-page") : "";
     const nextTitle = page === "privacy" ? t.privacy_title : page === "terms" ? t.terms_title : t.page_title;
     if (nextTitle) document.title = nextTitle;
 
+    // Privacy & Terms articles are authored in EN and VI; other UI languages fall back cleanly to EN legal copy.
+    const legalLang = curLang === "vi" ? "vi" : "en";
     document.querySelectorAll("[data-lang-view]").forEach((el) => {
-      el.hidden = el.getAttribute("data-lang-view") !== curLang;
+      el.hidden = el.getAttribute("data-lang-view") !== legalLang;
     });
 
     document.querySelectorAll("[data-i18n]").forEach((el) => {
@@ -480,13 +512,17 @@
 
     const toggle = document.getElementById("lang-toggle");
     const label = document.getElementById("lang-label");
+    const meta = LANG_META[curLang] || LANG_META.en;
     if (toggle && label) {
-      label.textContent = curLang === "en" ? "VI" : "EN";
-      toggle.setAttribute(
-        "aria-label",
-        curLang === "en" ? "Switch language to Vietnamese" : "Chuy\u1ec3n giao di\u1ec7n sang ti\u1ebfng Anh"
-      );
+      label.textContent = meta.code;
+      toggle.setAttribute("aria-label", `Language: ${meta.name}`);
     }
+
+    document.querySelectorAll("[data-lang-select]").forEach((btn) => {
+      const active = btn.getAttribute("data-lang-select") === curLang;
+      btn.classList.toggle("is-active", active);
+      btn.setAttribute("aria-checked", String(active));
+    });
 
     if (persist) {
       try {
@@ -499,6 +535,29 @@
     syncEqDesc();
     syncAudioStatus();
     syncMarqueeLabel();
+  }
+
+  function applyLang(lang, persist) {
+    const target = normalizeLang(lang);
+    const reqId = ++langReqId;
+    if (dict[target]) {
+      commitLang(target, persist);
+      return;
+    }
+    fetch(`/assets/i18n/${encodeURIComponent(target)}.json`, { cache: "no-cache" })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((pack) => {
+        if (reqId !== langReqId) return;
+        if (pack && typeof pack === "object") {
+          dict[target] = Object.assign({}, dict.en, pack);
+          commitLang(target, persist);
+        } else {
+          commitLang("en", persist);
+        }
+      })
+      .catch(() => {
+        if (reqId === langReqId) commitLang("en", persist);
+      });
   }
 
   function renderGatewayBadge() {
@@ -1103,9 +1162,46 @@
     }
   }
 
-  // Bilingual switcher
+  // 6-language popover switcher (lazy-loads DE/RU/ES/zh-CN on demand)
   const langBtn = document.getElementById("lang-toggle");
-  if (langBtn) {
+  const langMenu = document.getElementById("lang-menu");
+  const supportsPopover = typeof HTMLElement !== "undefined" && "showPopover" in HTMLElement.prototype;
+
+  function closeLangMenu() {
+    if (!langMenu) return;
+    if (supportsPopover && typeof langMenu.hidePopover === "function") {
+      try {
+        langMenu.hidePopover();
+      } catch {}
+    } else {
+      langMenu.classList.remove("is-open");
+    }
+  }
+
+  if (langBtn && langMenu) {
+    if (!supportsPopover) {
+      langBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        langMenu.classList.toggle("is-open");
+      });
+      document.addEventListener("click", (e) => {
+        if (!langMenu.contains(e.target) && e.target !== langBtn) {
+          langMenu.classList.remove("is-open");
+        }
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") langMenu.classList.remove("is-open");
+      });
+    }
+
+    langMenu.querySelectorAll("[data-lang-select]").forEach((item) => {
+      item.addEventListener("click", () => {
+        const chosen = item.getAttribute("data-lang-select") || "en";
+        applyLang(chosen, true);
+        closeLangMenu();
+      });
+    });
+  } else if (langBtn) {
     langBtn.addEventListener("click", () => {
       applyLang(curLang === "en" ? "vi" : "en", true);
     });
@@ -1115,10 +1211,15 @@
   try {
     savedLang = localStorage.getItem("motly_lang");
   } catch {}
-  if (savedLang === "vi" || savedLang === "en") {
+  if (savedLang && LANG_META[normalizeLang(savedLang)]) {
     applyLang(savedLang, false);
-  } else if ((navigator.language || "").toLowerCase().startsWith("vi")) {
-    applyLang("vi", false);
+  } else {
+    const detected = normalizeLang(navigator.language || "");
+    if (detected !== "en") {
+      applyLang(detected, false);
+    } else {
+      commitLang("en", false);
+    }
   }
 
   // Copy commands via Invoker Commands + progressive fallback (modern-web-guidance/copy-button)
