@@ -136,6 +136,10 @@ func TestLandingAndStaticAssets(t *testing.T) {
 		if tc.path == "/" && strings.Contains(rec.Body.String(), "avatars.githubusercontent.com") {
 			t.Errorf("/: response must not reference external GitHub avatar URLs blocked by CSP")
 		}
+		if (tc.path == "/" || tc.path == "/privacy" || tc.path == "/terms") &&
+			(strings.Contains(rec.Body.String(), "scdinternal") || strings.Contains(rec.Body.String(), "scnative.space")) {
+			t.Errorf("%s: response must not reference removed third-party fallback OAuth hosts", tc.path)
+		}
 	}
 
 	for _, hdrCase := range []struct {

@@ -77,7 +77,7 @@ compute_sha256() {
 TMP_DIR="$(mktemp -d "${TMPDIR:-/tmp}/motlyscl-install.XXXXXX")"
 trap 'rm -rf "$TMP_DIR"' EXIT INT TERM
 
-echo "MotlySCL — Pure Native Rust SoundCloud client (GPL-3.0, independent of SoundCloud)"
+echo "MotlySCL — Native Rust SoundCloud client (GPL-3.0, independent of SoundCloud)"
 echo "==> Downloading $ASSET and SHA256SUMS.txt..."
 fetch_file "$DOWNLOAD_BASE/SHA256SUMS.txt" "$TMP_DIR/SHA256SUMS.txt"
 fetch_file "$DOWNLOAD_BASE/$ASSET" "$TMP_DIR/$ASSET"

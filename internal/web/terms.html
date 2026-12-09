@@ -97,7 +97,7 @@
           <h2>4. Public Gateway (<code>motlysuana.org</code>) Availability</h2>
           <ul class="legal-list">
             <li><strong>Best-Effort Free Gateway (No SLA):</strong> <code>https://motlysuana.org</code> is hosted free of charge without guaranteed uptime. Operators enforce rate limits (<code>AuthLimiter</code>, <code>StatusLimiter</code>, <code>SessionLimiter</code>) and may throttle abusive traffic, purge expired/idle sessions, rotate keys, or discontinue the public gateway at any time.</li>
-            <li><strong>Self-Hosting &amp; Direct Alternatives:</strong> You may deploy your own <code>motly-auth-api</code> instance or use MotlySCL without the public gateway. External backup hosts listed in-app (<code>api.scdinternal.site</code>, <code>api.scnative.space</code>), if chosen during login, are independent third-party servers.</li>
+            <li><strong>Self-Hosting &amp; Direct Alternatives:</strong> You may deploy your own <code>motly-auth-api</code> instance (via <code>custom_oauth_api_host</code> or <code>MOTLY_AUTH_API_HOST</code>) or use MotlySCL without any hosted gateway via Direct Mode. MotlySCL ships zero third-party fallback OAuth hosts.</li>
           </ul>
         </section>
 
@@ -144,7 +144,7 @@
           <h2>4. Điều khoản Cổng OAuth Công cộng (<code>motlysuana.org</code>)</h2>
           <ul class="legal-list">
             <li><strong>Dịch vụ miễn phí không cam kết SLA:</strong> <code>https://motlysuana.org</code> hoạt động trên cơ sở nỗ lực tốt nhất, không cam kết uptime 100%, có áp dụng giới hạn tốc độ (<code>AuthLimiter</code>, <code>StatusLimiter</code>, <code>SessionLimiter</code>) và người vận hành có quyền chặn IP lạm dụng, dọn phiên hết hạn, xoay khóa hoặc ngừng dịch vụ công cộng bất kỳ lúc nào.</li>
-            <li><strong>Tự do tự host &amp; dùng trực tiếp:</strong> Bạn luôn có thể tự triển khai <code>motly-auth-api</code> riêng hoặc dùng MotlySCL không qua gateway. Các máy chủ dự phòng (<code>api.scdinternal.site</code>, <code>api.scnative.space</code>), nếu được chọn lúc đăng nhập, là hạ tầng bên ngoài độc lập.</li>
+            <li><strong>Tự do tự host &amp; dùng trực tiếp:</strong> Bạn luôn có thể tự triển khai <code>motly-auth-api</code> riêng (qua <code>custom_oauth_api_host</code> hoặc <code>MOTLY_AUTH_API_HOST</code>) hoặc dùng MotlySCL không qua gateway bằng Chế độ Trực tiếp. MotlySCL không chứa bất kỳ máy chủ OAuth dự phòng bên thứ ba nào.</li>
           </ul>
         </section>
 

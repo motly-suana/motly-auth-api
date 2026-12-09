@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>MotlySCL — Native Rust SoundCloud Client &amp; Motly Auth Gateway</title>
-  <meta name="description" content="MotlySCL is an ultra-lightweight native Rust SoundCloud desktop client for Windows, Linux, and macOS (2.0–8 MB tray RAM, under 90 MB open window). Served alongside the official Motly Auth OAuth 2.1 gateway at motlysuana.org.">
+  <meta name="description" content="MotlySCL is a lightweight Rust SoundCloud desktop client for Windows, Linux, and macOS (~5 MB tray working set, under 90 MB open window). Served alongside the open-source Motly Auth OAuth 2.1 gateway at motlysuana.org.">
   <meta name="author" content="Motlysuana">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#09070d">
@@ -12,7 +12,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="MotlySCL">
   <meta property="og:title" content="MotlySCL — SoundCloud, without the browser.">
-  <meta property="og:description" content="Pure Native Rust SoundCloud desktop app for Windows, Linux &amp; macOS. 2.0–8 MB tray RAM, Wi-Fi Speakers, Discord Rich Presence, 10-band EQ, zero Electron.">
+  <meta property="og:description" content="Native Rust SoundCloud desktop app for Windows, Linux &amp; macOS. ~5 MB tray working set, Wi-Fi Speakers, Discord Rich Presence, 10-band EQ, no Electron.">
   <meta property="og:url" content="https://motlysuana.org/">
   <meta property="og:image" content="https://motlysuana.org/assets/showcase-hero-1600.webp">
   <meta name="twitter:card" content="summary_large_image">
@@ -142,7 +142,7 @@
         <h1 id="hero-title" class="karaoke-title" tabindex="-1" data-i18n="hero_title">SoundCloud, without the browser.</h1>
 
         <p class="hero-lead" data-i18n="hero_lead">
-          MotlySCL is a pure Native Rust SoundCloud desktop app for Windows, Linux &amp; macOS — featuring Wi-Fi Speakers (Google Cast &amp; DLNA), Discord Rich Presence, 15 modular performance toggles, non-DRM Go+ HQ (256kbps AAC/Opus/AES-128 HLS) streaming, 30s official previews for Widevine CENC tracks, 10-band EQ, DPAPI / Secret Service / ChaCha20-Poly1305 credential protection, and a 2.0–8 MB tray footprint.
+          MotlySCL is a native Rust SoundCloud player for Windows, Linux, and macOS — with Wi-Fi Speakers (Google Cast &amp; DLNA), Discord Rich Presence, synced lyrics, a 10-band equalizer, Go+ HQ playback (with official 30s previews for browser-DRM tracks), 15 modular performance toggles, and a ~5 MB system-tray footprint at 0% CPU.
         </p>
 
         <div class="hero-actions">
@@ -225,11 +225,11 @@
         <div class="stats-grid glass-surface">
           <article class="stat-card">
             <p class="stat-num doto-num doto-num--accent">2.0–8 <small>MB</small></p>
-            <p class="stat-label" data-i18n="stat_tray">RAM in system tray (0% CPU)</p>
+            <p class="stat-label" data-i18n="stat_tray">Playing (Minimized to Tray) &middot; 0% CPU</p>
           </article>
           <article class="stat-card">
             <p class="stat-num doto-num doto-num--accent">&lt;90 <small>MB</small></p>
-            <p class="stat-label" data-i18n="stat_play">RAM with window open (under 90 MB)</p>
+            <p class="stat-label" data-i18n="stat_play">Playing (Window Open) &middot; under 90 MB</p>
           </article>
           <article class="stat-card">
             <p class="stat-num doto-num">10.93 <small>MiB</small></p>
@@ -458,8 +458,8 @@
         <div class="vu-bench glass-surface glass-spotlight" id="vu-bench" data-vu-mode="tray">
           <div class="vu-bench-top">
             <div class="vu-mode-group" role="group" aria-label="Benchmark scenario">
-              <button type="button" class="vu-mode-btn is-active" data-vu-select="tray" aria-pressed="true" data-i18n="vu_mode_tray">Tray Idle</button>
-              <button type="button" class="vu-mode-btn" data-vu-select="play" aria-pressed="false" data-i18n="vu_mode_play">Playing Audio</button>
+              <button type="button" class="vu-mode-btn is-active" data-vu-select="tray" aria-pressed="true" data-i18n="vu_mode_tray">Playing (Minimized to Tray)</button>
+              <button type="button" class="vu-mode-btn" data-vu-select="play" aria-pressed="false" data-i18n="vu_mode_play">Playing (Window Open)</button>
               <button type="button" class="vu-mode-btn" data-vu-select="size" aria-pressed="false" data-i18n="vu_mode_size">Binary Size</button>
             </div>
             <button type="button" class="pill-btn vu-replay-btn" id="vu-replay" data-i18n="vu_replay">Replay meter</button>
@@ -512,13 +512,13 @@
             </thead>
             <tbody>
               <tr>
-                <th scope="row" data-i18n="row_tray">RAM (Minimized to Tray)</th>
+                <th scope="row" data-i18n="row_tray">RAM — Playing (Minimized to Tray)</th>
                 <td class="highlight-cell"><strong data-i18n="val_tray">2.0–8 MB (0% CPU)</strong></td>
                 <td data-i18n="web_tray">Browser process stays resident</td>
                 <td data-i18n="elec_tray">Chromium / WebView2 background runtime</td>
               </tr>
               <tr>
-                <th scope="row" data-i18n="row_play">RAM (Open Window / Playback)</th>
+                <th scope="row" data-i18n="row_play">RAM — Playing (Window Open)</th>
                 <td class="highlight-cell"><strong data-i18n="val_play">&lt; 90 MB (35–85 MB typical)</strong></td>
                 <td data-i18n="web_play">Full browser tab + JS VM + media stack</td>
                 <td data-i18n="elec_play">Embedded Chromium renderer + audio process</td>
@@ -537,7 +537,7 @@
               </tr>
               <tr>
                 <th scope="row" data-i18n="row_browser">Embedded Web Browser</th>
-                <td class="highlight-cell"><strong data-i18n="val_browser">No (Pure Rust OpenGL)</strong></td>
+                <td class="highlight-cell"><strong data-i18n="val_browser">No (Native Rust + OpenGL)</strong></td>
                 <td data-i18n="web_browser">Yes</td>
                 <td data-i18n="elec_browser">Yes</td>
               </tr>
@@ -547,12 +547,12 @@
 
         <div class="ram-proof-grid">
           <figure class="ram-proof-card glass-surface">
-            <figcaption data-i18n="cap_tray">Windows 11 Pro PC &middot; Minimized to System Tray: 5.2 MB capture (2.0–8 MB typical) &middot; 0% CPU</figcaption>
-            <img src="/assets/ram-tray.png" width="686" height="33" loading="lazy" decoding="async" alt="Windows 11 Pro Task Manager showing MotlySCL at 0 percent CPU and 5.2 MB RAM in tray">
+            <figcaption data-i18n="cap_tray">Windows 11 Pro PC &middot; Playing (Minimized to Tray): 5.2 MB capture (2.0–8 MB typical) &middot; 0% CPU</figcaption>
+            <img src="/assets/ram-tray.png" width="686" height="33" loading="lazy" decoding="async" alt="Windows 11 Pro Task Manager showing MotlySCL at 0 percent CPU and 5.2 MB RAM while playing minimized to tray">
           </figure>
           <figure class="ram-proof-card glass-surface">
-            <figcaption data-i18n="cap_play">Windows 11 Pro PC &middot; Playback Snapshot: 35.2 MB RAM &middot; &lt; 90 MB open window</figcaption>
-            <img src="/assets/ram-playing.png" width="685" height="37" loading="lazy" decoding="async" alt="Windows 11 Pro Task Manager showing MotlySCL at 0 percent CPU and 35.2 MB RAM while playing">
+            <figcaption data-i18n="cap_play">Windows 11 Pro PC &middot; Playing (Window Open): 35.2 MB capture &middot; &lt; 90 MB open window</figcaption>
+            <img src="/assets/ram-playing.png" width="685" height="37" loading="lazy" decoding="async" alt="Windows 11 Pro Task Manager showing MotlySCL at 0 percent CPU and 35.2 MB RAM while playing with window open">
           </figure>
         </div>
       </div>
@@ -565,7 +565,7 @@
           <p class="eyebrow" data-i18n="show_eyebrow">Interface &amp; Features</p>
           <h2 id="showcase-title" data-i18n="show_title">Liquid Glass desktop workspace.</h2>
           <p class="section-lede" data-i18n="show_lede">
-            Discover charts, 3rd-party Playlist Importer, Synced LRCLib Lyrics, Quick Audio Controls, verified artist profiles, 10-band RBJ biquad equalizer, and 6 UI languages (EN &middot; VI &middot; DE &middot; RU &middot; ES &middot; 简体中文) with zero-RAM unused language architecture.
+            Discover charts, multi-platform Playlist Importer, Synced LRCLib Lyrics, Quick Audio Controls, verified artist profiles, a 10-band equalizer, and 6 UI languages (EN &middot; VI &middot; DE &middot; RU &middot; ES &middot; 简体中文).
           </p>
         </div>
 
@@ -629,7 +629,7 @@
               <svg viewBox="0 0 20 20" width="18" height="18"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M3 13.5 7.5 9l3.2 3L17 5.5M13 5.5h4v4"/></svg>
             </span>
             <h3 data-i18n="feat1_t">Discover Charts, Radio &amp; Go+ Audio</h3>
-            <p data-i18n="feat1_p">Browse Trending / Top 50 charts across 11 genres, spin Related Tracks Radio, and play MP3, pure-Rust Opus, AES-128 HLS, and non-DRM Go+ HQ (256kbps AAC). Widevine DRM tracks play official 30s previews with a PREVIEW 30S badge.</p>
+            <p data-i18n="feat1_p">Browse Trending and Top 50 charts across 11 genres, start Related Tracks Radio, and play MP3, Opus, HLS, and non-DRM Go+ HQ (256kbps AAC). Browser-DRM tracks play SoundCloud&apos;s official 30s preview with a PREVIEW 30S badge.</p>
             <div class="cell-tags"><span>AAC 256k</span><span>Opus</span><span>HLS</span><span>PREVIEW 30S</span></div>
           </article>
 
@@ -656,7 +656,7 @@
               <svg viewBox="0 0 20 20" width="18" height="18"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" d="M4 16V8M10 16V4M16 16v-6"/><circle cx="4" cy="8" r="1.8" fill="currentColor"/><circle cx="10" cy="4" r="1.8" fill="currentColor"/><circle cx="16" cy="10" r="1.8" fill="currentColor"/></svg>
             </span>
             <h3 data-i18n="feat4_t">10-Band EQ &amp; 6 Themes (OLED Black)</h3>
-            <p data-i18n="feat4_p">Real-time 31 Hz–16 kHz RBJ biquad equalizer with Auto-Headroom and custom saved presets, paired with Liquid Glass, OLED Pitch Black, Midnight Navy, Nord Arctic, Rosé Pine, and Flat Minimal themes.</p>
+            <p data-i18n="feat4_p">Real-time 31 Hz–16 kHz 10-band equalizer with Auto-Headroom and custom saved presets, paired with Liquid Glass, OLED Pitch Black, Midnight Navy, Nord Arctic, Rosé Pine, and Flat Minimal themes.</p>
             <div class="cell-tags"><span>31Hz–16kHz</span><span>Auto-Headroom</span><span>6 Themes</span></div>
           </article>
 
@@ -673,9 +673,9 @@
             <span class="bento-icon" aria-hidden="true">
               <svg viewBox="0 0 20 20" width="18" height="18"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M10 2.8v3.4M6.2 4.6a6.5 6.5 0 1 0 7.6 0"/></svg>
             </span>
-            <h3 data-i18n="feat6_t">Zero-Spin Tray &amp; 14 Modular Performance Toggles</h3>
-            <p data-i18n="feat6_p">ControlFlow::Wait keeps tray idle at 2.0–8 MB RAM (0% CPU) with idle sink auto-suspend, Condvar playback watcher, minimize deep sleep, 1-shot 0-byte HEAD release check, and 14 independent Ultra-Lite switches (separating EQ, Speed/Pitch, AutoMix, Discover, Radio, Cast, Discord Rich Presence, and more).</p>
-            <div class="cell-tags"><span>0% CPU</span><span>14 Switches</span><span>Discord RPC</span></div>
+            <h3 data-i18n="feat6_t">0% CPU Tray &amp; 15 Modular Performance Toggles</h3>
+            <p data-i18n="feat6_p">Minimizing to the system tray frees GPU textures and parks the UI thread at 0% CPU (~5 MB Private Working Set), paired with 15 independent Ultra-Lite switches (EQ, Speed/Pitch, AutoMix, Discover, Radio, Following Feed, Wi-Fi Cast, Discord Rich Presence, and more) plus opt-in Playback Progress Resume.</p>
+            <div class="cell-tags"><span>0% CPU</span><span>15 Switches</span><span>Discord RPC</span></div>
           </article>
         </div>
       </div>
@@ -688,7 +688,7 @@
           <p class="eyebrow" data-i18n="arch_eyebrow">Under the Hood</p>
           <h2 id="arch-title" data-i18n="arch_title">What is motlysuana.org?</h2>
           <p class="section-lede" data-i18n="arch_lede">
-            You are visiting the primary OAuth 2.1 (PKCE) &amp; API gateway built in pure Go stdlib (net/http) with zero third-party Go dependencies. Audio bytes never pass through this server — stream requests 302-redirect directly to SoundCloud&apos;s CDN.
+            You are visiting the official open-source OAuth 2.1 (PKCE) gateway built with Go&apos;s standard library. MotlySCL ships zero third-party fallback OAuth servers — audio stream requests 302-redirect directly to SoundCloud&apos;s CDN, and you can also self-host this gateway or use Direct Mode with no gateway at all.
           </p>
         </div>
 
