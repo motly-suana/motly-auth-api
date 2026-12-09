@@ -241,7 +241,7 @@
           </article>
         </div>
         <p class="stats-note" data-i18n="stats_note">
-          RAM &amp; CPU captured via Windows Task Manager on a Windows 11 Pro PC (v1.6.0 captures); v1.8.2 builds ship leaner Windows MSVC .exe (10.93 MiB), PipeWire-safe Linux x86_64 AppImage (9.18 MiB, GLIBC 2.30+), and macOS 11+ Universal .dmg / .zip (11.62 MiB / 10.80 MiB) with OS mmap fonts, macOS App Nap playback fix, persistent history/library cache, Discord Rich Presence, 15 Ultra-Lite toggles, and published SHA256SUMS.txt.
+          RAM &amp; CPU measured via Windows 11 Task Manager (Memory column / Private Working Set, v1.8.2 captures: 3.9 MB Playing Minimized to Tray, 34.9 MB Playing Window Open, 0% CPU); v1.8.2 builds ship Windows MSVC .exe (10.93 MiB), PipeWire-safe Linux x86_64 AppImage (9.18 MiB, GLIBC 2.30+), and macOS 11+ Universal .dmg / .zip (11.62 MiB / 10.80 MiB) with OS mmap fonts, macOS App Nap playback fix, persistent history/library cache, Discord Rich Presence, 15 Ultra-Lite toggles, and published SHA256SUMS.txt.
         </p>
       </div>
     </section>
@@ -472,7 +472,7 @@
                 <span class="vu-row-sub">0% CPU &middot; Native Rust</span>
               </div>
               <div class="vu-led-track" id="vu-track-motly" aria-hidden="true"></div>
-              <div class="vu-readout"><span class="doto-num doto-num--accent" id="vu-val-motly">5.2</span><small id="vu-unit-motly">MB</small></div>
+              <div class="vu-readout"><span class="doto-num doto-num--accent" id="vu-val-motly">3.9</span><small id="vu-unit-motly">MB</small></div>
             </div>
 
             <div class="vu-row">
@@ -513,13 +513,13 @@
             <tbody>
               <tr>
                 <th scope="row" data-i18n="row_tray">RAM — Playing (Minimized to Tray)</th>
-                <td class="highlight-cell"><strong data-i18n="val_tray">2.0–8 MB (0% CPU)</strong></td>
+                <td class="highlight-cell"><strong data-i18n="val_tray">3.9 MB (0% CPU)</strong></td>
                 <td data-i18n="web_tray">Browser process stays resident</td>
                 <td data-i18n="elec_tray">Chromium / WebView2 background runtime</td>
               </tr>
               <tr>
                 <th scope="row" data-i18n="row_play">RAM — Playing (Window Open)</th>
-                <td class="highlight-cell"><strong data-i18n="val_play">&lt; 90 MB (35–85 MB typical)</strong></td>
+                <td class="highlight-cell"><strong data-i18n="val_play">34.9 MB (35–85 MB typical)</strong></td>
                 <td data-i18n="web_play">Full browser tab + JS VM + media stack</td>
                 <td data-i18n="elec_play">Embedded Chromium renderer + audio process</td>
               </tr>
@@ -547,12 +547,12 @@
 
         <div class="ram-proof-grid">
           <figure class="ram-proof-card glass-surface">
-            <figcaption data-i18n="cap_tray">Windows 11 Pro PC &middot; Playing (Minimized to Tray): 5.2 MB capture (2.0–8 MB typical) &middot; 0% CPU</figcaption>
-            <img src="/assets/ram-tray.png" width="686" height="33" loading="lazy" decoding="async" alt="Windows 11 Pro Task Manager showing MotlySCL at 0 percent CPU and 5.2 MB RAM while playing minimized to tray">
+            <figcaption data-i18n="cap_tray">Windows 11 Task Manager (Private Working Set, v1.8.2) &middot; Playing (Minimized to Tray): 3.9 MB &middot; 0% CPU</figcaption>
+            <img src="/assets/ram-tray.png" width="713" height="42" loading="lazy" decoding="async" alt="Windows 11 Task Manager showing MotlySCL at 0 percent CPU and 3.9 MB RAM while playing minimized to tray">
           </figure>
           <figure class="ram-proof-card glass-surface">
-            <figcaption data-i18n="cap_play">Windows 11 Pro PC &middot; Playing (Window Open): 35.2 MB capture &middot; &lt; 90 MB open window</figcaption>
-            <img src="/assets/ram-playing.png" width="685" height="37" loading="lazy" decoding="async" alt="Windows 11 Pro Task Manager showing MotlySCL at 0 percent CPU and 35.2 MB RAM while playing with window open">
+            <figcaption data-i18n="cap_play">Windows 11 Task Manager (Private Working Set, v1.8.2) &middot; Playing (Window Open): 34.9 MB &middot; 0% CPU</figcaption>
+            <img src="/assets/ram-playing.png" width="723" height="41" loading="lazy" decoding="async" alt="Windows 11 Task Manager showing MotlySCL at 0 percent CPU and 34.9 MB RAM while playing with window open">
           </figure>
         </div>
       </div>

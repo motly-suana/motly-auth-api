@@ -68,7 +68,7 @@
       stat_exe: "Windows .exe (AppImage 9.18 MiB \u00b7 macOS .dmg 11.62 MiB)",
       stat_audio: "AAC 256k \u00b7 Opus \u00b7 HLS Audio",
       stats_note:
-        "RAM & CPU captured via Windows Task Manager on a Windows 11 Pro PC (v1.6.0 captures); v1.8.2 builds ship leaner Windows MSVC .exe (10.93 MiB), PipeWire-safe Linux x86_64 AppImage (9.18 MiB, GLIBC 2.30+), and macOS 11+ Universal .dmg / .zip (11.62 MiB / 10.80 MiB) with OS mmap fonts, macOS App Nap playback fix, persistent history/library cache, Discord Rich Presence, 15 Ultra-Lite toggles, and published SHA256SUMS.txt.",
+        "RAM & CPU measured via Windows 11 Task Manager (Memory column / Private Working Set, v1.8.2 captures: 3.9 MB Playing Minimized to Tray, 34.9 MB Playing Window Open, 0% CPU); v1.8.2 builds ship Windows MSVC .exe (10.93 MiB), PipeWire-safe Linux x86_64 AppImage (9.18 MiB, GLIBC 2.30+), and macOS 11+ Universal .dmg / .zip (11.62 MiB / 10.80 MiB) with OS mmap fonts, macOS App Nap playback fix, persistent history/library cache, Discord Rich Presence, 15 Ultra-Lite toggles, and published SHA256SUMS.txt.",
       bench_eyebrow: "Benchmarks",
       bench_title: "Measured memory, not browser bloat.",
       bench_lede:
@@ -79,11 +79,11 @@
       col_web: "SoundCloud Web (Browser Tab)",
       col_electron: "Electron / WebView2 Wrappers",
       row_tray: "RAM \u2014 Playing (Minimized to Tray)",
-      val_tray: "2.0\u20138 MB (0% CPU)",
+      val_tray: "3.9 MB (0% CPU)",
       web_tray: "Browser process stays resident",
       elec_tray: "Chromium / WebView2 background runtime",
       row_play: "RAM \u2014 Playing (Window Open)",
-      val_play: "< 90 MB (35\u201385 MB typical)",
+      val_play: "34.9 MB (35\u201385 MB typical)",
       web_play: "Full browser tab + JS VM + media stack",
       elec_play: "Embedded Chromium renderer + audio process",
       row_dl: "Download Size",
@@ -98,8 +98,8 @@
       val_browser: "No (Native Rust + OpenGL)",
       web_browser: "Yes",
       elec_browser: "Yes",
-      cap_tray: "Windows 11 Pro PC \u00b7 Playing (Minimized to Tray): 5.2 MB capture (2.0\u20138 MB typical) \u00b7 0% CPU",
-      cap_play: "Windows 11 Pro PC \u00b7 Playing (Window Open): 35.2 MB capture \u00b7 < 90 MB open window",
+      cap_tray: "Windows 11 Task Manager (Private Working Set, v1.8.2) \u00b7 Playing (Minimized to Tray): 3.9 MB \u00b7 0% CPU",
+      cap_play: "Windows 11 Task Manager (Private Working Set, v1.8.2) \u00b7 Playing (Window Open): 34.9 MB \u00b7 0% CPU",
       show_eyebrow: "Interface & Features",
       show_title: "Liquid Glass desktop workspace.",
       show_lede:
@@ -290,7 +290,7 @@
       stat_exe: ".exe Windows (AppImage 9.18 MiB \u00b7 macOS .dmg 11.62 MiB)",
       stat_audio: "AAC 256k \u00b7 Opus \u00b7 HLS Audio",
       stats_note:
-        "M\u1ee9c RAM & CPU \u0111\u01b0\u1ee3c \u0111o b\u1eb1ng Windows Task Manager tr\u00ean Windows 11 Pro PC (b\u1ea3n v1.6.0); b\u1ea3n v1.8.2 g\u1ecdn h\u01a1n v\u1edbi Windows MSVC .exe (10.93 MiB), Linux x86_64 AppImage (9.18 MiB, GLIBC 2.30+) v\u00e0 macOS 11+ Universal .dmg / .zip (11.62 MiB / 10.80 MiB) k\u00e8m font OS mmap, v\u00e1 ph\u00e1t nh\u1ea1c n\u1ec1n macOS App Nap, l\u01b0u l\u1ecbch s\u1eed/th\u01b0 vi\u1ec7n c\u1ee5c b\u1ed9, Discord Rich Presence, 15 c\u00f4ng t\u1eafc Si\u00eau nh\u1eb9 v\u00e0 SHA256SUMS.txt.",
+        "RAM & CPU \u0111o b\u1eb1ng Windows 11 Task Manager (c\u1ed9t Memory / Private Working Set, b\u1ea3n v1.8.2: 3.9 MB \u0110ang ph\u00e1t nh\u1ea1c Thu g\u1ecdn xu\u1ed1ng Tray, 34.9 MB \u0110ang ph\u00e1t nh\u1ea1c M\u1edf c\u1eeda s\u1ed5, 0% CPU); b\u1ea3n v1.8.2 k\u00e8m Windows MSVC .exe (10.93 MiB), Linux x86_64 AppImage (9.18 MiB, GLIBC 2.30+) v\u00e0 macOS 11+ Universal .dmg / .zip (11.62 MiB / 10.80 MiB), font OS mmap, v\u00e1 ph\u00e1t nh\u1ea1c n\u1ec1n macOS App Nap, l\u1ecbch s\u1eed/th\u01b0 vi\u1ec7n c\u1ee5c b\u1ed9, Discord Rich Presence, 15 c\u00f4ng t\u1eafc Si\u00eau nh\u1eb9 v\u00e0 SHA256SUMS.txt.",
       bench_eyebrow: "\u0110o \u0111\u1ea1c t\u00e0i nguy\u00ean",
       bench_title: "Ti\u1ebft ki\u1ec7m RAM th\u1ef1c s\u1ef1, n\u00f3i kh\u00f4ng v\u1edbi nh\u00e2n web.",
       bench_lede:
@@ -301,11 +301,11 @@
       col_web: "SoundCloud Web (Tab tr\u00ecnh duy\u1ec7t)",
       col_electron: "App Electron / WebView2",
       row_tray: "RAM \u2014 \u0110ang ph\u00e1t nh\u1ea1c (Thu g\u1ecdn xu\u1ed1ng Tray)",
-      val_tray: "2.0\u20138 MB (0% CPU)",
+      val_tray: "3.9 MB (0% CPU)",
       web_tray: "Ti\u1ebfn tr\u00ecnh tr\u00ecnh duy\u1ec7t v\u1eabn th\u01b0\u1eddng tr\u1ef1c",
       elec_tray: "Runtime Chromium / WebView2 v\u1eabn ch\u1ea1y n\u1ec1n",
       row_play: "RAM \u2014 \u0110ang ph\u00e1t nh\u1ea1c (M\u1edf c\u1eeda s\u1ed5)",
-      val_play: "< 90 MB (th\u01b0\u1eddng 35\u201385 MB)",
+      val_play: "34.9 MB (th\u01b0\u1eddng 35\u201385 MB)",
       web_play: "Nguy\u00ean tab web + JS VM + media stack",
       elec_play: "Tr\u00ecnh duy\u1ec7t nh\u00fang + ti\u1ebfn tr\u00ecnh \u00e2m thanh",
       row_dl: "Dung l\u01b0\u1ee3ng t\u1ea3i xu\u1ed1ng",
@@ -320,8 +320,8 @@
       val_browser: "Kh\u00f4ng (Thu\u1ea7n Rust OpenGL)",
       web_browser: "C\u00f3",
       elec_browser: "C\u00f3",
-      cap_tray: "Windows 11 Pro PC \u00b7 \u0110ang ph\u00e1t nh\u1ea1c (Thu g\u1ecdn xu\u1ed1ng Tray): \u1ea3nh ch\u1ee5p 5.2 MB (th\u01b0\u1eddng 2.0\u20138 MB) \u00b7 0% CPU",
-      cap_play: "Windows 11 Pro PC \u00b7 \u0110ang ph\u00e1t nh\u1ea1c (M\u1edf c\u1eeda s\u1ed5): \u1ea3nh ch\u1ee5p 35.2 MB RAM \u00b7 < 90 MB khi m\u1edf c\u1eeda s\u1ed5",
+      cap_tray: "Windows 11 Task Manager (Private Working Set, v1.8.2) \u00b7 \u0110ang ph\u00e1t nh\u1ea1c (Thu g\u1ecdn xu\u1ed1ng Tray): 3.9 MB \u00b7 0% CPU",
+      cap_play: "Windows 11 Task Manager (Private Working Set, v1.8.2) \u00b7 \u0110ang ph\u00e1t nh\u1ea1c (M\u1edf c\u1eeda s\u1ed5): 34.9 MB \u00b7 0% CPU",
       show_eyebrow: "Giao di\u1ec7n & T\u00ednh n\u0103ng",
       show_title: "Kh\u00f4ng gian Liquid Glass m\u01b0\u1ee3t m\u00e0.",
       show_lede:
@@ -1064,13 +1064,13 @@
   const LED_COUNT = 32;
   const vuPresets = {
     tray: {
-      motly: { leds: 2, val: "5.2", unit: "MB" },
+      motly: { leds: 2, val: "3.9", unit: "MB" },
       elec: { leds: 20, val: "240", unit: "MB" },
       web: { leds: 31, val: "380", unit: "MB" },
       footKey: "vu_foot_tray"
     },
     play: {
-      motly: { leds: 3, val: "35.2", unit: "MB" },
+      motly: { leds: 3, val: "34.9", unit: "MB" },
       elec: { leds: 19, val: "285", unit: "MB" },
       web: { leds: 31, val: "460", unit: "MB" },
       footKey: "vu_foot_play"
