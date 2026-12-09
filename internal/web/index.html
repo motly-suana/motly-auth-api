@@ -455,6 +455,10 @@
           </p>
         </div>
 
+        <figure class="ram-compare-figure glass-surface">
+          <img src="/assets/ram-comparison.png" width="1600" height="900" loading="lazy" decoding="async" alt="MotlySCL uses 73x less RAM than a SoundCloud browser tab on Windows 11: 3.9 MB playing minimized to tray and 34.9 MB with window open versus 246+ MB WebView2 client and 286 MB browser tab">
+        </figure>
+
         <div class="vu-bench glass-surface glass-spotlight" id="vu-bench" data-vu-mode="tray">
           <div class="vu-bench-top">
             <div class="vu-mode-group" role="group" aria-label="Benchmark scenario">
@@ -477,11 +481,11 @@
 
             <div class="vu-row">
               <div class="vu-row-meta">
-                <strong>Electron Wrapper</strong>
-                <span class="vu-row-sub">Embedded Chromium</span>
+                <strong>WebView2 Client</strong>
+                <span class="vu-row-sub">WebView2 processes only</span>
               </div>
               <div class="vu-led-track" id="vu-track-elec" aria-hidden="true"></div>
-              <div class="vu-readout"><span class="doto-num" id="vu-val-elec">240</span><small id="vu-unit-elec">MB</small></div>
+              <div class="vu-readout"><span class="doto-num" id="vu-val-elec">246+</span><small id="vu-unit-elec">MB</small></div>
             </div>
 
             <div class="vu-row">
@@ -490,12 +494,12 @@
                 <span class="vu-row-sub">Browser Tab + JS VM</span>
               </div>
               <div class="vu-led-track" id="vu-track-web" aria-hidden="true"></div>
-              <div class="vu-readout"><span class="doto-num" id="vu-val-web">380</span><small id="vu-unit-web">MB</small></div>
+              <div class="vu-readout"><span class="doto-num" id="vu-val-web">286</span><small id="vu-unit-web">MB</small></div>
             </div>
           </div>
 
           <p class="vu-foot" id="vu-foot" data-i18n="vu_foot_tray">
-            LED scale: each lit segment represents ~12 MB working set. Lower bar = cleaner background audio footprint.
+            LED scale (~9 MB/segment, Windows 11 Task Manager Private Working Set): 3.9 MB vs. 246+ MB (WebView2 renderer alone) vs. 286 MB browser tab.
           </p>
         </div>
 
@@ -507,27 +511,27 @@
                 <th scope="col" data-i18n="col_metric">Metric</th>
                 <th scope="col" class="col-motly-head" data-i18n="col_motly">MotlySCL (v1.8.2)</th>
                 <th scope="col" data-i18n="col_web">SoundCloud Web (Browser Tab)</th>
-                <th scope="col" data-i18n="col_electron">Electron / WebView2 Wrappers</th>
+                <th scope="col" data-i18n="col_electron">WebView2-based Client</th>
               </tr>
             </thead>
             <tbody>
               <tr>
                 <th scope="row" data-i18n="row_tray">RAM — Playing (Minimized to Tray)</th>
                 <td class="highlight-cell"><strong data-i18n="val_tray">3.9 MB (0% CPU)</strong></td>
-                <td data-i18n="web_tray">Browser process stays resident</td>
-                <td data-i18n="elec_tray">Chromium / WebView2 background runtime</td>
+                <td data-i18n="web_tray">286 MB (browser tab active)</td>
+                <td data-i18n="elec_tray">246+ MB (WebView2 only, excl. host app)</td>
               </tr>
               <tr>
                 <th scope="row" data-i18n="row_play">RAM — Playing (Window Open)</th>
-                <td class="highlight-cell"><strong data-i18n="val_play">34.9 MB (35–85 MB typical)</strong></td>
-                <td data-i18n="web_play">Full browser tab + JS VM + media stack</td>
-                <td data-i18n="elec_play">Embedded Chromium renderer + audio process</td>
+                <td class="highlight-cell"><strong data-i18n="val_play">34.9 MB (0% CPU)</strong></td>
+                <td data-i18n="web_play">286 MB (SoundCloud web tab)</td>
+                <td data-i18n="elec_play">246+ MB (WebView2 only, excl. host app)</td>
               </tr>
               <tr>
                 <th scope="row" data-i18n="row_dl">Download Size</th>
                 <td class="highlight-cell"><strong data-i18n="val_dl">10.93 MiB (.exe) &middot; 9.18 MiB (AppImage) &middot; 11.62 MiB (.dmg)</strong></td>
                 <td data-i18n="web_dl">Browser installation required</td>
-                <td data-i18n="elec_dl">Full runtime installer</td>
+                <td data-i18n="elec_dl">~43 MB portable &middot; ~220 MB installer</td>
               </tr>
               <tr>
                 <th scope="row" data-i18n="row_disk">Installed Disk Footprint</th>

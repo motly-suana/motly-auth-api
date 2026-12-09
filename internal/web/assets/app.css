@@ -2110,6 +2110,18 @@
     .bench-table td:nth-of-type(3)::before { content: var(--col-electron) ": "; font-weight: 600; color: var(--ink); }
   }
 
+  .ram-compare-figure {
+    margin-block-end: 1.5rem;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  .ram-compare-figure img {
+    inline-size: 100%;
+    block-size: auto;
+    border-radius: inherit;
+  }
+
   .ram-proof-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));

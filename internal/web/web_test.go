@@ -118,6 +118,10 @@ func TestLandingAndStaticAssets(t *testing.T) {
 		{"/install.sh", http.StatusOK, "SHA256SUMS.txt"},
 		{"/install.ps1", http.StatusOK, "Get-FileHash"},
 		{"/assets/ram-tray.png", http.StatusOK, "PNG"},
+		{"/assets/ram-comparison.png", http.StatusOK, "PNG"},
+		{"/", http.StatusOK, "/assets/ram-comparison.png"},
+		{"/", http.StatusOK, "246+ MB"},
+		{"/", http.StatusOK, "286 MB"},
 		{"/favicon.ico", http.StatusOK, "PNG"},
 		{"/robots.txt", http.StatusOK, "Allow: /privacy"},
 		{"/robots.txt", http.StatusOK, "Disallow: /auth/"},
@@ -158,6 +162,7 @@ func TestLandingAndStaticAssets(t *testing.T) {
 		{"/assets/i18n/es.json", "no-cache"},
 		{"/assets/i18n/zh-CN.json", "no-cache"},
 		{"/assets/showcase-hero-1600.webp", "public, max-age=86400"},
+		{"/assets/ram-comparison.png", "public, max-age=86400"},
 	} {
 		req := httptest.NewRequest(http.MethodGet, hdrCase.path, nil)
 		rec := httptest.NewRecorder()
