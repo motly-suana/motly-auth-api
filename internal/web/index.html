@@ -142,7 +142,7 @@
         <h1 id="hero-title" class="karaoke-title" tabindex="-1" data-i18n="hero_title">SoundCloud, without the browser.</h1>
 
         <p class="hero-lead" data-i18n="hero_lead">
-          MotlySCL is a native Rust SoundCloud player for Windows, Linux, and macOS — with Wi-Fi Speakers (Google Cast &amp; DLNA), Discord Rich Presence, synced lyrics, a 10-band equalizer, Go+ HQ playback (with official 30s previews for browser-DRM tracks), 15 modular performance toggles, and a ~5 MB system-tray footprint at 0% CPU.
+          MotlySCL is a native Rust SoundCloud player for Windows, Linux, and macOS — with Wi-Fi Speakers (Google Cast &amp; DLNA), Discord Rich Presence, synced lyrics, a 10-band equalizer, Go+ HQ playback (with official 30s previews for browser-DRM tracks), 16 modular performance toggles, and a ~3.9 MB system-tray footprint at 0% CPU.
         </p>
 
         <div class="hero-actions">
@@ -232,8 +232,8 @@
             <p class="stat-label" data-i18n="stat_play">Playing (Window Open) &middot; under 90 MB</p>
           </article>
           <article class="stat-card">
-            <p class="stat-num doto-num">11.11 <small>MiB</small></p>
-            <p class="stat-label" data-i18n="stat_exe">Windows .exe (Installer 5.37 MiB &middot; .deb 5.22 MiB &middot; AppImage 9.23 MiB &middot; macOS .dmg 11.74 MiB)</p>
+            <p class="stat-num doto-num">11.10 <small>MiB</small></p>
+            <p class="stat-label" data-i18n="stat_exe">Windows .exe (Installer 5.36 MiB &middot; .deb 5.22 MiB &middot; AppImage 9.22 MiB &middot; macOS .dmg 11.73 MiB)</p>
           </article>
           <article class="stat-card">
             <p class="stat-num doto-num">256 <small>kbps</small></p>
@@ -241,7 +241,7 @@
           </article>
         </div>
         <p class="stats-note" data-i18n="stats_note">
-          RAM &amp; CPU measured via Windows 11 Task Manager (Memory column / Private Working Set, v1.8.2 captures: 3.9 MB Playing Minimized to Tray, 34.9 MB Playing Window Open, 0% CPU); v1.8.3 builds ship Windows per-user Inno Setup installer (5.37 MiB) &amp; portable MSVC .exe (11.11 MiB), Linux x86_64 AppImage (9.23 MiB) + native .deb (5.22 MiB) &amp; .rpm (5.30 MiB, GLIBC 2.30+), and macOS 11+ Universal .dmg / .zip (11.74 MiB / 10.91 MiB) with 24-band Now Playing spectrum, local Wrapped PNG receipt, full album hydration, 17 performance toggles, and published SHA256SUMS.txt.
+          RAM &amp; CPU measured via Windows 11 Task Manager (Memory column / Private Working Set, v1.8.2 captures: 3.9 MB Playing Minimized to Tray, 34.9 MB Playing Window Open, 0% CPU); v1.8.3 builds ship Windows per-user Inno Setup installer (5.36 MiB) &amp; portable MSVC .exe (11.10 MiB), Linux x86_64 AppImage (9.22 MiB) + native .deb (5.22 MiB) &amp; .rpm (5.30 MiB, GLIBC 2.30+), and macOS 11+ Universal .dmg / .zip (11.73 MiB / 10.91 MiB) with post-startup RAM trim, local Wrapped PNG receipt, full album hydration, 16 performance toggles, and published SHA256SUMS.txt.
         </p>
       </div>
     </section>
@@ -529,13 +529,13 @@
               </tr>
               <tr>
                 <th scope="row" data-i18n="row_dl">Download Size</th>
-                <td class="highlight-cell"><strong data-i18n="val_dl">5.37 MiB (Installer) &middot; 11.11 MiB (.exe) &middot; 5.22 MiB (.deb) &middot; 5.30 MiB (.rpm) &middot; 9.23 MiB (AppImage) &middot; 11.74 MiB (.dmg)</strong></td>
+                <td class="highlight-cell"><strong data-i18n="val_dl">5.36 MiB (Installer) &middot; 11.10 MiB (.exe) &middot; 5.22 MiB (.deb) &middot; 5.30 MiB (.rpm) &middot; 9.22 MiB (AppImage) &middot; 11.73 MiB (.dmg)</strong></td>
                 <td data-i18n="web_dl">Browser installation required</td>
                 <td data-i18n="elec_dl">~43 MB portable &middot; ~220 MB installer</td>
               </tr>
               <tr>
                 <th scope="row" data-i18n="row_disk">Installed Disk Footprint</th>
-                <td class="highlight-cell"><strong data-i18n="val_disk">11.11 MiB (.exe) / 9.23 MiB (AppImage) / 10.91 MiB (.zip)</strong></td>
+                <td class="highlight-cell"><strong data-i18n="val_disk">11.10 MiB (.exe) / 9.22 MiB (AppImage) / 10.91 MiB (.zip)</strong></td>
                 <td data-i18n="web_disk">Browser binary + profile cache</td>
                 <td data-i18n="elec_disk">Bundled runtime + web assets</td>
               </tr>
@@ -677,9 +677,9 @@
             <span class="bento-icon" aria-hidden="true">
               <svg viewBox="0 0 20 20" width="18" height="18"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M10 2.8v3.4M6.2 4.6a6.5 6.5 0 1 0 7.6 0"/></svg>
             </span>
-            <h3 data-i18n="feat6_t">0% CPU Tray &amp; 17 Modular Performance Toggles</h3>
-            <p data-i18n="feat6_p">Minimizing to the system tray frees GPU textures and parks the UI thread at 0% CPU (~3.9 MB Private Working Set), paired with 17 independent Ultra-Lite switches (EQ, Speed/Pitch, AutoMix, Discover, Radio, Following Feed, Playback Progress Resume, Now Playing Audio Spectrum, Wi-Fi Cast, Discord Rich Presence, and more) plus local Motly Wrapped PNG receipt export.</p>
-            <div class="cell-tags"><span>0% CPU</span><span>17 Switches</span><span>Discord RPC</span></div>
+            <h3 data-i18n="feat6_t">0% CPU Tray &amp; 16 Modular Performance Toggles</h3>
+            <p data-i18n="feat6_p">Minimizing to the system tray frees GPU textures and parks the UI thread at 0% CPU (3.9 MB Private Working Set), paired with a one-shot post-startup working-set trim and 16 independent Ultra-Lite switches (EQ, Speed/Pitch, AutoMix, Discover, Radio, Following Feed, Playback Progress Resume, Wi-Fi Cast, Discord Rich Presence, and more) plus local Motly Wrapped PNG receipt export.</p>
+            <div class="cell-tags"><span>0% CPU</span><span>16 Switches</span><span>Discord RPC</span></div>
           </article>
         </div>
       </div>
@@ -792,17 +792,17 @@
               <button type="button" role="tab" class="os-card" id="cli-tab-win" aria-selected="true" tabindex="0" data-tab="cli-panel-win">
                 <img class="os-tab-icon" src="/assets/os-windows.svg" width="26" height="26" alt="">
                 <strong>Windows</strong>
-                <span>5.37 MiB Setup &middot; 11.11 MiB .exe</span>
+                <span>5.36 MiB Setup &middot; 11.10 MiB .exe</span>
               </button>
               <button type="button" role="tab" class="os-card" id="cli-tab-mac" aria-selected="false" tabindex="-1" data-tab="cli-panel-mac">
                 <img class="os-tab-icon" src="/assets/os-macos.svg" width="26" height="26" alt="">
                 <strong>macOS</strong>
-                <span>11.74 MiB &middot; Universal .dmg</span>
+                <span>11.73 MiB &middot; Universal .dmg</span>
               </button>
               <button type="button" role="tab" class="os-card" id="cli-tab-linux" aria-selected="false" tabindex="-1" data-tab="cli-panel-linux">
                 <img class="os-tab-icon" src="/assets/os-linux.svg" width="28" height="28" alt="">
                 <strong>Linux</strong>
-                <span>9.23 MiB AppImage &middot; .deb &middot; .rpm</span>
+                <span>9.22 MiB AppImage &middot; .deb &middot; .rpm</span>
               </button>
             </div>
 
@@ -940,19 +940,19 @@
           </details>
 
           <div class="dl-meta-links" aria-label="Security scans and policies">
-            <a class="meta-pill meta-pill--ok" href="https://github.com/motly-suana/MotlySCL/releases/download/v1.8.3/SHA256SUMS.txt" rel="noopener noreferrer" target="_blank" title="SHA-256: db6f907cc8713aa62db8f121b8f8f061b0aa620ccdc1e5e6d7d6389128ece952">
+            <a class="meta-pill meta-pill--ok" href="https://github.com/motly-suana/MotlySCL/releases/download/v1.8.3/SHA256SUMS.txt" rel="noopener noreferrer" target="_blank" title="SHA-256: 5b8cdc7b97ac140c35ff8d1db62eb259e851d462ca22bac3bb60207afa9831e8">
               <span class="meta-dot" aria-hidden="true"></span>
               <span data-i18n="dl_vt_win_setup">SHA-256 v1.8.3 (Windows Setup)</span>
             </a>
-            <a class="meta-pill meta-pill--ok" href="https://github.com/motly-suana/MotlySCL/releases/download/v1.8.3/SHA256SUMS.txt" rel="noopener noreferrer" target="_blank" title="SHA-256: 34d329138d04def6a5b3535addf33285c5c0f21b5fbfb3fb2c3a3fb5fcc01a02">
+            <a class="meta-pill meta-pill--ok" href="https://github.com/motly-suana/MotlySCL/releases/download/v1.8.3/SHA256SUMS.txt" rel="noopener noreferrer" target="_blank" title="SHA-256: b1faaebaa24885e40ae3ad4f296783087910363f53d5426e7323e84b22bf7bba">
               <span class="meta-dot" aria-hidden="true"></span>
               <span data-i18n="dl_vt_win">SHA-256 v1.8.3 (Windows .exe)</span>
             </a>
-            <a class="meta-pill meta-pill--ok" href="https://github.com/motly-suana/MotlySCL/releases/download/v1.8.3/SHA256SUMS.txt" rel="noopener noreferrer" target="_blank" title="SHA-256: b8dfe9e2e9dafd5e1978eddb568b60df684722abd52366402a646e13713b95be">
+            <a class="meta-pill meta-pill--ok" href="https://github.com/motly-suana/MotlySCL/releases/download/v1.8.3/SHA256SUMS.txt" rel="noopener noreferrer" target="_blank" title="SHA-256: 135b10e7dc40c29f8f8fd35d726af3ea3eb65cd21a9018ed35958e122dc5c470">
               <span class="meta-dot" aria-hidden="true"></span>
               <span data-i18n="dl_vt_linux">SHA-256 v1.8.3 (Linux AppImage / .deb / .rpm)</span>
             </a>
-            <a class="meta-pill meta-pill--ok" href="https://github.com/motly-suana/MotlySCL/releases/download/v1.8.3/SHA256SUMS.txt" rel="noopener noreferrer" target="_blank" title="SHA-256: 67961f1cd4b76a9c0c94b8cb503c1ce86dd9bcbc76a61cbd52a86d118b54e8bc">
+            <a class="meta-pill meta-pill--ok" href="https://github.com/motly-suana/MotlySCL/releases/download/v1.8.3/SHA256SUMS.txt" rel="noopener noreferrer" target="_blank" title="SHA-256: 55a5df77d5cc33f5068d974398c6fdc8fe28f6fc19b61b64afc1fdd17cb7c2bb">
               <span class="meta-dot" aria-hidden="true"></span>
               <span data-i18n="dl_vt_macos">SHA-256 v1.8.3 (macOS .dmg)</span>
             </a>
@@ -1158,7 +1158,7 @@
           <details class="glass-surface">
             <summary data-i18n="q4_t">Why is RAM usage under 90 MB (2.0–8 MB in tray)?</summary>
             <div class="faq-body">
-              <p data-i18n="q4_b">Instead of shipping Chromium or WebView2, MotlySCL renders directly via Rust OpenGL (egui_glow), streams audio with rodio/symphonia, loads heavy CJK/Emoji fallback fonts lazily only on demand, releases GPU textures, artwork channels, search/discover lists, and optional fonts on minimize, skips swap buffers when occluded, and trims OS memory (Win32 K32EmptyWorkingSet, Linux malloc_trim, macOS malloc_zone_pressure_relief) when parked in the tray/menu bar. Settings -&gt; Performance provides Ultra-Lite Mode plus 17 independent switches (Backdrop, Audio Spectrum, Artwork mode, CJK fonts, EQ, Speed/Pitch, Crossfade/AutoMix, Normalization, Discover, Following Feed, Radio, Playback Progress, Lyrics, Miniplayer, Importer, Wi-Fi Speakers, and Discord Rich Presence) so disabled modules run zero background tasks and hold zero buffers.</p>
+              <p data-i18n="q4_b">Instead of shipping Chromium or WebView2, MotlySCL renders directly via Rust OpenGL (egui_glow), streams audio with rodio/symphonia, loads heavy CJK/Emoji fallback fonts lazily only on demand, releases GPU textures, artwork channels, search/discover lists, and optional fonts on minimize, skips swap buffers when occluded, and trims OS memory (Win32 K32EmptyWorkingSet, Linux malloc_trim, macOS malloc_zone_pressure_relief) both 4s after cold startup and when parked in the tray/menu bar. Settings -&gt; Performance provides Ultra-Lite Mode plus 16 independent switches (Backdrop, Artwork mode, CJK fonts, EQ, Speed/Pitch, Crossfade/AutoMix, Normalization, Discover, Following Feed, Radio, Playback Progress, Lyrics, Miniplayer, Importer, Wi-Fi Speakers, and Discord Rich Presence) so disabled modules run zero background tasks and hold zero buffers.</p>
             </div>
           </details>
           <details class="glass-surface">
@@ -1170,7 +1170,7 @@
           <details class="glass-surface">
             <summary data-i18n="q6_t">What is planned next on the Roadmap to v2.0?</summary>
             <div class="faq-body">
-              <p data-i18n="q6_b">v1.7.5–v1.7.10 shipped Windows DPAPI, PREVIEW 30S, Linux AppImage, Discover/Radio, 6 themes, WSOLA Speed/Pitch DSP, LRCLib lyrics, Miniplayer, Importer, AutoMix, Wi-Fi Speakers, PipeWire-ALSA routing, and single-instance activation. v1.8.0–v1.8.3 ship macOS 11+ Universal .dmg/.zip (PR #5 &amp; #7) with App Nap hardening, Discord Rich Presence, 17 Performance toggles (Playback Progress Resume + lazy-drop 24-band Now Playing audio spectrum ON by default), local 1080×1350 PNG Motly Wrapped receipt, on-demand Following Feed, 6 UI languages + Arabic RTL (PR #10), OS mmap fonts, full album/playlist track hydration, per-user Windows Inno Setup installer, native Linux .deb/.rpm packages, and motly-scl --verify-sha256 — with Roadmap v2.0 focused on deeper library tools and package manager listings.</p>
+              <p data-i18n="q6_b">v1.7.5–v1.7.10 shipped Windows DPAPI, PREVIEW 30S, Linux AppImage, Discover/Radio, 6 themes, WSOLA Speed/Pitch DSP, LRCLib lyrics, Miniplayer, Importer, AutoMix, Wi-Fi Speakers, PipeWire-ALSA routing, and single-instance activation. v1.8.0–v1.8.3 ship macOS 11+ Universal .dmg/.zip (PR #5 &amp; #7) with App Nap hardening, Discord Rich Presence, 16 Performance toggles (Playback Progress Resume ON by default), local 1080×1350 PNG Motly Wrapped receipt, on-demand Following Feed, 6 UI languages + Arabic RTL (PR #10), OS mmap fonts, post-startup working-set RAM trim, full album/playlist track hydration, per-user Windows Inno Setup installer, native Linux .deb/.rpm packages, and motly-scl --verify-sha256 — with Roadmap v2.0 focused on deeper library tools and package manager listings.</p>
             </div>
           </details>
         </div>

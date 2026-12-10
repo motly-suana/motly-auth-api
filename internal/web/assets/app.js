@@ -17,7 +17,7 @@
       hero_chip: "MotlySCL v1.8.3 (Windows, Linux & macOS) live",
       hero_title: "SoundCloud, without the browser.",
       hero_lead:
-        "MotlySCL is a native Rust SoundCloud player for Windows, Linux, and macOS \u2014 with Wi-Fi Speakers (Google Cast & DLNA), Discord Rich Presence, synced lyrics, a 10-band equalizer, 24-band Now Playing spectrum, Go+ HQ playback (with official 30s previews for browser-DRM tracks), 17 modular performance toggles, and a ~3.9 MB system-tray footprint at 0% CPU.",
+        "MotlySCL is a native Rust SoundCloud player for Windows, Linux, and macOS \u2014 with Wi-Fi Speakers (Google Cast & DLNA), Discord Rich Presence, synced lyrics, a 10-band equalizer, Go+ HQ playback (with official 30s previews for browser-DRM tracks), 16 modular performance toggles, and a ~3.9 MB system-tray footprint at 0% CPU.",
       cta_download: "Download (.exe / AppImage / .dmg)",
       cta_listen: "Try Live Audio + EQ",
       cta_repo: "MotlySCL on GitHub",
@@ -65,10 +65,10 @@
       stats_heading: "Key measurements",
       stat_tray: "Playing (Minimized to Tray) \u00b7 0% CPU",
       stat_play: "Playing (Window Open) \u00b7 under 90 MB",
-      stat_exe: "Windows .exe (Installer 5.37 MiB \u00b7 .deb 5.22 MiB \u00b7 AppImage 9.23 MiB \u00b7 macOS .dmg 11.74 MiB)",
+      stat_exe: "Windows .exe (Installer 5.36 MiB \u00b7 .deb 5.22 MiB \u00b7 AppImage 9.22 MiB \u00b7 macOS .dmg 11.73 MiB)",
       stat_audio: "AAC 256k \u00b7 Opus \u00b7 HLS Audio",
       stats_note:
-        "RAM & CPU measured via Windows 11 Task Manager (Memory column / Private Working Set, v1.8.2 captures: 3.9 MB Playing Minimized to Tray, 34.9 MB Playing Window Open, 0% CPU); v1.8.3 builds ship Windows per-user Inno Setup installer (5.37 MiB) & portable MSVC .exe (11.11 MiB), Linux x86_64 AppImage (9.23 MiB) + native .deb (5.22 MiB) & .rpm (5.30 MiB, GLIBC 2.30+), and macOS 11+ Universal .dmg / .zip (11.74 MiB / 10.91 MiB) with 24-band Now Playing spectrum, local Wrapped PNG receipt, full album hydration, 17 performance toggles, and published SHA256SUMS.txt.",
+        "RAM & CPU measured via Windows 11 Task Manager (Memory column / Private Working Set, v1.8.2 captures: 3.9 MB Playing Minimized to Tray, 34.9 MB Playing Window Open, 0% CPU); v1.8.3 builds ship Windows per-user Inno Setup installer (5.36 MiB) & portable MSVC .exe (11.10 MiB), Linux x86_64 AppImage (9.22 MiB) + native .deb (5.22 MiB) & .rpm (5.30 MiB, GLIBC 2.30+), and macOS 11+ Universal .dmg / .zip (11.73 MiB / 10.91 MiB) with post-startup RAM trim, local Wrapped PNG receipt, full album hydration, 16 performance toggles, and published SHA256SUMS.txt.",
       bench_eyebrow: "Benchmarks",
       bench_title: "Measured memory, not browser bloat.",
       bench_lede:
@@ -87,11 +87,11 @@
       web_play: "286 MB (SoundCloud web tab)",
       elec_play: "246+ MB (WebView2 only, excl. host app)",
       row_dl: "Download Size",
-      val_dl: "5.37 MiB (Installer) \u00b7 11.11 MiB (.exe) \u00b7 5.22 MiB (.deb) \u00b7 5.30 MiB (.rpm) \u00b7 9.23 MiB (AppImage) \u00b7 11.74 MiB (.dmg)",
+      val_dl: "5.36 MiB (Installer) \u00b7 11.10 MiB (.exe) \u00b7 5.22 MiB (.deb) \u00b7 5.30 MiB (.rpm) \u00b7 9.22 MiB (AppImage) \u00b7 11.73 MiB (.dmg)",
       web_dl: "Browser installation required",
       elec_dl: "~43 MB portable \u00b7 ~220 MB installer",
       row_disk: "Installed Disk Footprint",
-      val_disk: "11.11 MiB (.exe) / 9.23 MiB (AppImage) / 10.91 MiB (.zip)",
+      val_disk: "11.10 MiB (.exe) / 9.22 MiB (AppImage) / 10.91 MiB (.zip)",
       web_disk: "Browser binary + profile cache",
       elec_disk: "Bundled runtime + web assets",
       row_browser: "Embedded Web Browser",
@@ -127,9 +127,9 @@
       feat5_t: "Overlays, History, URLs & Lyrics",
       feat5_p:
         "Quick Audio Popover, Slide-Out Queue & Recently Played Drawer (50 tracks locally), right-click Play Next / reorder, Direct SoundCloud URL paste (Ctrl+V), 72-bar waveform seekbar, Shortcuts modal (?), LRCLib lyrics & Miniplayer (Ctrl+M).",
-      feat6_t: "0% CPU Tray & 17 Modular Performance Toggles",
+      feat6_t: "0% CPU Tray & 16 Modular Performance Toggles",
       feat6_p:
-        "Minimizing to the system tray frees GPU textures and parks the UI thread at 0% CPU (3.9 MB Private Working Set), paired with 17 independent Ultra-Lite switches (EQ, Speed/Pitch, AutoMix, Discover, Radio, Following Feed, Wi-Fi Cast, Discord Rich Presence, Playback Progress Resume, and lazy-drop 24-band Now Playing spectrum).",
+        "Minimizing to the system tray frees GPU textures and parks the UI thread at 0% CPU (3.9 MB Private Working Set), paired with a one-shot post-startup working-set trim and 16 independent Ultra-Lite switches (EQ, Speed/Pitch, AutoMix, Discover, Radio, Following Feed, Wi-Fi Cast, Discord Rich Presence, and Playback Progress Resume).",
       arch_eyebrow: "Under the Hood",
       arch_title: "What is motlysuana.org?",
       arch_lede:
@@ -210,13 +210,13 @@
         "No. You can play public SoundCloud tracks right away without signing in. Signing in syncs your library and supports non-DRM Go+ HQ streams (256kbps/160kbps AAC). However, Go+ catalog locked with Widevine/PlayReady CENC DRM requires a browser CDM, so MotlySCL plays SoundCloud's 30s official preview with a PREVIEW 30S badge.",
       q4_t: "Why is RAM usage under 90 MB (2.0\u20138 MB in tray)?",
       q4_b:
-        "Instead of shipping Chromium or WebView2, MotlySCL renders directly via Rust OpenGL (egui_glow), streams audio with rodio/symphonia, loads heavy CJK/Emoji fallback fonts lazily only on demand, releases GPU textures, artwork channels, search/discover lists, and optional fonts on minimize, skips swap buffers when occluded, and trims OS memory (Win32 K32EmptyWorkingSet, Linux malloc_trim, macOS malloc_zone_pressure_relief) when parked in the tray/menu bar. Settings -> Performance provides Ultra-Lite Mode plus 14 independent switches (Backdrop, Artwork mode, CJK fonts, EQ, Speed/Pitch, Crossfade/AutoMix, Normalization, Discover, Radio, Lyrics, Miniplayer, Importer, Wi-Fi Speakers, and Discord Rich Presence) so disabled modules run zero background tasks and hold zero buffers.",
+        "Instead of shipping Chromium or WebView2, MotlySCL renders directly via Rust OpenGL (egui_glow), streams audio with rodio/symphonia, loads heavy CJK/Emoji fallback fonts lazily only on demand, releases GPU textures, artwork channels, search/discover lists, and optional fonts on minimize, skips swap buffers when occluded, and trims OS memory (Win32 K32EmptyWorkingSet, Linux malloc_trim, macOS malloc_zone_pressure_relief) both 4s after cold startup and when parked in the tray/menu bar. Settings -> Performance provides Ultra-Lite Mode plus 16 independent switches (Backdrop, Artwork mode, CJK fonts, EQ, Speed/Pitch, Crossfade/AutoMix, Normalization, Discover, Following Feed, Radio, Playback Progress, Lyrics, Miniplayer, Importer, Wi-Fi Speakers, and Discord Rich Presence) so disabled modules run zero background tasks and hold zero buffers.",
       q5_t: "Does motlysuana.org log or read my token? What about Privacy & Security?",
       q5_b:
         "No. motly-auth-api is 100% open source (GPL-3.0): it never logs tokens or query strings, seals refresh tokens at rest with AES-256-GCM, deletes sessions server-side on POST /auth/logout, and returns HTTP 302 directly to SoundCloud CDNs. Optional Synced Lyrics (https://lrclib.net), Playlist Importer (SSRF-guarded hosts, 2 MiB cap), 1-shot HEAD update check, Discord Rich Presence (local IPC only, zero sockets when disabled), and LAN-only Wi-Fi Speakers (mDNS/SSDP only when opened, RFC1918 LAN speakers only, 128-bit token HTTP relay, 0 SoundCloud auth headers sent to speakers) maintain strict isolation; history stays local, secrets use Windows DPAPI, Linux Secret Service, or macOS ChaCha20-Poly1305 (0600 secrets.key), and builds enforce Cargo.lock (--locked).",
       q6_t: "What is planned next on the Roadmap to v2.0?",
       q6_b:
-        "v1.7.5\u2013v1.7.10 shipped Windows DPAPI, PREVIEW 30S, Linux AppImage, Discover/Radio, 6 themes, WSOLA Speed/Pitch DSP, LRCLib lyrics, Miniplayer, Importer, AutoMix, Wi-Fi Speakers, PipeWire-ALSA routing, and single-instance activation. v1.8.0\u2013v1.8.3 ship macOS 11+ Universal .dmg/.zip (PR #5 & #7) with App Nap hardening, Discord Rich Presence, 17 Performance toggles (Playback Progress Resume + lazy-drop 24-band Now Playing audio spectrum ON by default), local 1080\u00d71350 PNG Motly Wrapped receipt, on-demand Following Feed, 6 UI languages + Arabic RTL (PR #10), OS mmap fonts, full album/playlist track hydration, per-user Windows Inno Setup installer, native Linux .deb/.rpm packages, and motly-scl --verify-sha256.",
+        "v1.7.5\u2013v1.7.10 shipped Windows DPAPI, PREVIEW 30S, Linux AppImage, Discover/Radio, 6 themes, WSOLA Speed/Pitch DSP, LRCLib lyrics, Miniplayer, Importer, AutoMix, Wi-Fi Speakers, PipeWire-ALSA routing, and single-instance activation. v1.8.0\u2013v1.8.3 ship macOS 11+ Universal .dmg/.zip (PR #5 & #7) with App Nap hardening, Discord Rich Presence, 16 Performance toggles (Playback Progress Resume ON by default), local 1080\u00d71350 PNG Motly Wrapped receipt, on-demand Following Feed, 6 UI languages + Arabic RTL (PR #10), OS mmap fonts, post-startup RAM trim, full album/playlist track hydration, per-user Windows Inno Setup installer, native Linux .deb/.rpm packages, and motly-scl --verify-sha256.",
       footer_tag: "Pure Rust SoundCloud client & OAuth gateway",
       footer_fine:
         "Independent open-source software by Motlysuana; not affiliated with, endorsed, or sponsored by SoundCloud Global Limited & Co. KG. \"SoundCloud\" is used strictly to describe service compatibility. Bundled Rust dependency notices & LazerProOk1/soundcloud_mod attribution are in THIRD_PARTY_NOTICES.md.",
@@ -240,7 +240,7 @@
       hero_chip: "MotlySCL v1.8.3 (Windows, Linux & macOS) \u0111\u00e3 ph\u00e1t h\u00e0nh",
       hero_title: "SoundCloud, kh\u00f4ng c\u1ea7n tr\u00ecnh duy\u1ec7t.",
       hero_lead:
-        "MotlySCL l\u00e0 tr\u00ecnh nghe nh\u1ea1c SoundCloud vi\u1ebft b\u1eb1ng Rust cho Windows, Linux v\u00e0 macOS \u2014 h\u1ed7 tr\u1ee3 Loa Wi-Fi (Google Cast & DLNA), Discord Rich Presence, l\u1eddi b\u00e0i h\u00e1t \u0111\u1ed3ng b\u1ed9, Equalizer 10 d\u1ea3i, ph\u1ed5 s\u00f3ng 24 d\u1ea3i Now Playing, Go+ HQ kh\u00f4ng DRM (nghe th\u1eed 30s cho b\u00e0i kh\u00f3a DRM), 17 c\u00f4ng t\u1eafc hi\u1ec7u n\u0103ng \u0111\u1ed9c l\u1eadp v\u00e0 m\u1ee9c RAM 3.9 MB (0% CPU) khi thu xu\u1ed1ng khay.",
+        "MotlySCL l\u00e0 tr\u00ecnh nghe nh\u1ea1c SoundCloud vi\u1ebft b\u1eb1ng Rust cho Windows, Linux v\u00e0 macOS \u2014 h\u1ed7 tr\u1ee3 Loa Wi-Fi (Google Cast & DLNA), Discord Rich Presence, l\u1eddi b\u00e0i h\u00e1t \u0111\u1ed3ng b\u1ed9, Equalizer 10 d\u1ea3i, Go+ HQ kh\u00f4ng DRM (nghe th\u1eed 30s cho b\u00e0i kh\u00f3a DRM), 16 c\u00f4ng t\u1eafc hi\u1ec7u n\u0103ng \u0111\u1ed9c l\u1eadp v\u00e0 m\u1ee9c RAM 3.9 MB (0% CPU) khi thu xu\u1ed1ng khay.",
       cta_download: "T\u1ea3i v\u1ec1 (.exe / AppImage / .dmg)",
       cta_listen: "Nghe th\u1eed nh\u1ea1c & EQ",
       cta_repo: "Source MotlySCL",
@@ -288,10 +288,10 @@
       stats_heading: "Th\u00f4ng s\u1ed1 \u0111o \u0111\u1ea1c th\u1ef1c t\u1ebf",
       stat_tray: "\u0110ang ph\u00e1t nh\u1ea1c (Thu g\u1ecdn xu\u1ed1ng Tray) \u00b7 0% CPU",
       stat_play: "\u0110ang ph\u00e1t nh\u1ea1c (M\u1edf c\u1eeda s\u1ed5) \u00b7 d\u01b0\u1edbi 90 MB",
-      stat_exe: ".exe Windows (Setup 5.37 MiB \u00b7 .deb 5.22 MiB \u00b7 AppImage 9.23 MiB \u00b7 macOS .dmg 11.74 MiB)",
+      stat_exe: ".exe Windows (Setup 5.36 MiB \u00b7 .deb 5.22 MiB \u00b7 AppImage 9.22 MiB \u00b7 macOS .dmg 11.73 MiB)",
       stat_audio: "AAC 256k \u00b7 Opus \u00b7 HLS Audio",
       stats_note:
-        "RAM & CPU \u0111o b\u1eb1ng Windows 11 Task Manager (c\u1ed9t Memory / Private Working Set, b\u1ea3n v1.8.2: 3.9 MB \u0110ang ph\u00e1t nh\u1ea1c Thu g\u1ecdn xu\u1ed1ng Tray, 34.9 MB \u0110ang ph\u00e1t nh\u1ea1c M\u1edf c\u1eeda s\u1ed5, 0% CPU); b\u1ea3n v1.8.3 k\u00e8m b\u1ed9 c\u00e0i Windows kh\u00f4ng c\u1ea7n UAC (5.37 MiB) & portable MSVC .exe (11.11 MiB), Linux x86_64 AppImage (9.23 MiB) + g\u00f3i .deb (5.22 MiB) & .rpm (5.30 MiB, GLIBC 2.30+) v\u00e0 macOS 11+ Universal .dmg / .zip (11.74 MiB / 10.91 MiB), ph\u1ed5 s\u00f3ng 24 d\u1ea3i, Wrapped PNG c\u1ee5c b\u1ed9, v\u00e1 n\u1ea1p \u0111\u1ee7 album, 17 c\u00f4ng t\u1eafc hi\u1ec7u n\u0103ng v\u00e0 SHA256SUMS.txt.",
+        "RAM & CPU \u0111o b\u1eb1ng Windows 11 Task Manager (c\u1ed9t Memory / Private Working Set, b\u1ea3n v1.8.2: 3.9 MB \u0110ang ph\u00e1t nh\u1ea1c Thu g\u1ecdn xu\u1ed1ng Tray, 34.9 MB \u0110ang ph\u00e1t nh\u1ea1c M\u1edf c\u1eeda s\u1ed5, 0% CPU); b\u1ea3n v1.8.3 k\u00e8m b\u1ed9 c\u00e0i Windows kh\u00f4ng c\u1ea7n UAC (5.36 MiB) & portable MSVC .exe (11.10 MiB), Linux x86_64 AppImage (9.22 MiB) + g\u00f3i .deb (5.22 MiB) & .rpm (5.30 MiB, GLIBC 2.30+) v\u00e0 macOS 11+ Universal .dmg / .zip (11.73 MiB / 10.91 MiB), t\u1ef1 h\u1ea1 \u0111\u1ec9nh RAM kh\u1edfi \u0111\u1ed9ng, Wrapped PNG c\u1ee5c b\u1ed9, v\u00e1 n\u1ea1p \u0111\u1ee7 album, 16 c\u00f4ng t\u1eafc hi\u1ec7u n\u0103ng v\u00e0 SHA256SUMS.txt.",
       bench_eyebrow: "\u0110o \u0111\u1ea1c t\u00e0i nguy\u00ean",
       bench_title: "Ti\u1ebft ki\u1ec7m RAM th\u1ef1c s\u1ef1, n\u00f3i kh\u00f4ng v\u1edbi nh\u00e2n web.",
       bench_lede:
@@ -310,11 +310,11 @@
       web_play: "286 MB (tab web SoundCloud)",
       elec_play: "246+ MB (ri\u00eang WebView2, ch\u01b0a t\u00ednh host app)",
       row_dl: "Dung l\u01b0\u1ee3ng t\u1ea3i xu\u1ed1ng",
-      val_dl: "5.37 MiB (Setup) \u00b7 11.11 MiB (.exe) \u00b7 5.22 MiB (.deb) \u00b7 5.30 MiB (.rpm) \u00b7 9.23 MiB (AppImage) \u00b7 11.74 MiB (.dmg)",
+      val_dl: "5.36 MiB (Setup) \u00b7 11.10 MiB (.exe) \u00b7 5.22 MiB (.deb) \u00b7 5.30 MiB (.rpm) \u00b7 9.22 MiB (AppImage) \u00b7 11.73 MiB (.dmg)",
       web_dl: "C\u1ea7n c\u00e0i tr\u00ecnh duy\u1ec7t",
       elec_dl: "~43 MB portable \u00b7 ~220 MB b\u1ed9 c\u00e0i",
       row_disk: "Dung l\u01b0\u1ee3ng tr\u00ean \u1ed5 \u0111\u0129a",
-      val_disk: "11.11 MiB (.exe) / 9.23 MiB (AppImage) / 10.91 MiB (.zip)",
+      val_disk: "11.10 MiB (.exe) / 9.22 MiB (AppImage) / 10.91 MiB (.zip)",
       web_disk: "B\u1ed9 c\u00e0i tr\u00ecnh duy\u1ec7t + cache",
       elec_disk: "Runtime + t\u00e0i nguy\u00ean web \u0111\u00f3ng g\u00f3i",
       row_browser: "Ch\u1ea1y nh\u00e2n tr\u00ecnh duy\u1ec7t b\u00ean trong",
@@ -350,9 +350,9 @@
       feat5_t: "Popover N\u1ed5i, L\u1ecbch s\u1eed, Link th\u1eb3ng & Lyrics",
       feat5_p:
         "B\u1ea3ng \u00c2m thanh nhanh, Ng\u0103n k\u00e9o H\u00e0ng \u0111\u1ee3i & 50 b\u00e0i g\u1ea7n \u0111\u00e2y, chu\u1ed9t ph\u1ea3i Ph\u00e1t ti\u1ebfp theo / \u0111\u1ea9y h\u00e0ng \u0111\u1ee3i, d\u00e1n link SoundCloud (Ctrl+V), thanh s\u00f3ng \u00e2m 72 c\u1ed9t, b\u1ea3ng Ph\u00edm t\u1eaft (?), Lyric LRCLib & Miniplayer (Ctrl+M).",
-      feat6_t: "Khay 0% CPU & 17 C\u00f4ng t\u1eafc Hi\u1ec7u n\u0103ng \u0110\u1ed9c l\u1eadp",
+      feat6_t: "Khay 0% CPU & 16 C\u00f4ng t\u1eafc Hi\u1ec7u n\u0103ng \u0110\u1ed9c l\u1eadp",
       feat6_p:
-        "Thu xu\u1ed1ng khay h\u1ec7 th\u1ed1ng s\u1ebd x\u1ea3 texture GPU v\u00e0 \u0111\u01b0a giao di\u1ec7n v\u1ec1 0% CPU (3.9 MB Private Working Set), k\u00e8m 17 c\u00f4ng t\u1eafc Si\u00eau nh\u1eb9 b\u1eadt/t\u1eaft \u0111\u1ed9c l\u1eadp (EQ, T\u1ed1c \u0111\u1ed9/Cao \u0111\u1ed9, AutoMix, Kh\u00e1m ph\u00e1, Radio, B\u1ea3ng tin \u0110ang theo d\u00f5i, Loa Wi-Fi, Discord Rich Presence, Nh\u1edb m\u1ed1c nghe ti\u1ebfp v\u00e0 Ph\u1ed5 s\u00f3ng 24 d\u1ea3i t\u1ef1 x\u1ea3 v\u1ec1 0 byte).",
+        "Thu xu\u1ed1ng khay h\u1ec7 th\u1ed1ng s\u1ebd x\u1ea3 texture GPU v\u00e0 \u0111\u01b0a giao di\u1ec7n v\u1ec1 0% CPU (3.9 MB Private Working Set), k\u00e8m t\u1ef1 thu g\u1ecdn RAM sau kh\u1edfi \u0111\u1ed9ng v\u00e0 16 c\u00f4ng t\u1eafc Si\u00eau nh\u1eb9 b\u1eadt/t\u1eaft \u0111\u1ed9c l\u1eadp (EQ, T\u1ed1c \u0111\u1ed9/Cao \u0111\u1ed9, AutoMix, Kh\u00e1m ph\u00e1, Radio, B\u1ea3ng tin \u0110ang theo d\u00f5i, Loa Wi-Fi, Discord Rich Presence, Nh\u1edb m\u1ed1c nghe ti\u1ebfp).",
       arch_eyebrow: "C\u01a1 ch\u1ebf ho\u1ea1t \u0111\u1ed9ng",
       arch_title: "motlysuana.org l\u00e0 trang g\u00ec?",
       arch_lede:
@@ -433,13 +433,13 @@
         "\u0110\u01b0\u1ee3c. B\u1ea1n t\u00ecm v\u00e0 nghe nh\u1ea1c c\u00f4ng khai tho\u1ea3i m\u00e1i kh\u00f4ng c\u1ea7n \u0111\u0103ng nh\u1eadp. Khi \u0111\u0103ng nh\u1eadp, app h\u1ed7 tr\u1ee3 \u0111\u1ed3ng b\u1ed9 th\u01b0 vi\u1ec7n v\u00e0 ph\u00e1t Go+ HQ (256kbps/160kbps) cho b\u00e0i kh\u00f4ng kh\u00f3a DRM; b\u00e0i kh\u00f3a Widevine/PlayReady CENC s\u1ebd ph\u00e1t th\u1eed 30s k\u00e8m nh\u00e3n PREVIEW 30S v\u00ec app thu\u1ea7n Rust kh\u00f4ng nh\u00fang CDM tr\u00ecnh duy\u1ec7t.",
       q4_t: "V\u00ec sao RAM khi m\u1edf c\u1eeda s\u1ed5 ch\u1ec9 d\u01b0\u1edbi 90 MB (2.0\u20138 MB \u1ea9n tray)?",
       q4_b:
-        "Thay v\u00ec nh\u00fang nguy\u00ean tr\u00ecnh duy\u1ec7t Chromium hay WebView2, app v\u1ebd tr\u1ef1c ti\u1ebfp qua Rust OpenGL (egui_glow), ph\u00e1t nh\u1ea1c b\u1eb1ng rodio/symphonia, n\u1ea1p font CJK/Emoji theo nhu c\u1ea7u, x\u1ea3 h\u1ebft texture GPU, channel \u1ea3nh b\u00eca, cache t\u00ecm ki\u1ebfm/Kh\u00e1m ph\u00e1 khi \u1ea9n khay, b\u1ecf v\u1ebd GPU khi b\u1ecb che khu\u1ea5t v\u00e0 thu h\u1ed3i RAM OS (Win32 K32EmptyWorkingSet, Linux malloc_trim, macOS malloc_zone_pressure_relief). Tab C\u00e0i \u0111\u1eb7t -> Hi\u1ec7u n\u0103ng cho ph\u00e9p b\u1eadt Ch\u1ebf \u0111\u1ed9 Si\u00eau nh\u1eb9 1-click ho\u1eb7c t\u1eaft ri\u00eang t\u1eebng m\u1ee5c trong 15 c\u00f4ng t\u1eafc (g\u1ed3m c\u1ea3 Loa Wi-Fi v\u00e0 Discord Rich Presence) \u2014 t\u1eaft l\u00e0 d\u1eebng h\u1eb3n v\u00e0 x\u1ea3 RAM ngay l\u1eadp t\u1ee9c.",
+        "Thay v\u00ec nh\u00fang nguy\u00ean tr\u00ecnh duy\u1ec7t Chromium hay WebView2, app v\u1ebd tr\u1ef1c ti\u1ebfp qua Rust OpenGL (egui_glow), ph\u00e1t nh\u1ea1c b\u1eb1ng rodio/symphonia, n\u1ea1p font CJK/Emoji theo nhu c\u1ea7u, x\u1ea3 h\u1ebft texture GPU, channel \u1ea3nh b\u00eca, cache t\u00ecm ki\u1ebfm/Kh\u00e1m ph\u00e1 khi \u1ea9n khay, b\u1ecf v\u1ebd GPU khi b\u1ecb che khu\u1ea5t v\u00e0 thu h\u1ed3i RAM OS (Win32 K32EmptyWorkingSet, Linux malloc_trim, macOS malloc_zone_pressure_relief) c\u1ea3 sau 4 gi\u00e2y kh\u1edfi \u0111\u1ed9ng l\u1eabn khi thu xu\u1ed1ng khay. Tab C\u00e0i \u0111\u1eb7t -> Hi\u1ec7u n\u0103ng cho ph\u00e9p b\u1eadt Ch\u1ebf \u0111\u1ed9 Si\u00eau nh\u1eb9 1-click ho\u1eb7c t\u1eaft ri\u00eang t\u1eebng m\u1ee5c trong 16 c\u00f4ng t\u1eafc (g\u1ed3m c\u1ea3 Loa Wi-Fi, B\u1ea3ng tin \u0110ang theo d\u00f5i, Nh\u1edb m\u1ed1c nghe ti\u1ebfp v\u00e0 Discord Rich Presence) \u2014 t\u1eaft l\u00e0 d\u1eebng h\u1eb3n v\u00e0 x\u1ea3 RAM ngay l\u1eadp t\u1ee9c.",
       q5_t: "motlysuana.org c\u00f3 ghi log hay \u0111\u1ecdc tr\u1ed9m token kh\u00f4ng?",
       q5_b:
         "Kh\u00f4ng. motly-auth-api m\u1edf ngu\u1ed3n 100% (GPL-3.0): kh\u00f4ng ghi log token hay query string, m\u00e3 h\u00f3a token b\u1eb1ng AES-256-GCM, x\u00f3a phi\u00ean ngay qua POST /auth/logout v\u00e0 tr\u1ea3 302 th\u1eb3ng CDN SoundCloud. L\u1eddi b\u00e0i h\u00e1t (https://lrclib.net), link /resolve & Nh\u1eadp Playlist (allowlist HTTPS, t\u1ed1i \u0111a 2 MiB), check c\u1eadp nh\u1eadt 1 l\u1ea7n (HEAD 0-byte), Discord Rich Presence (ch\u1ec9 m\u1edf IPC c\u1ee5c b\u1ed9, 0 socket khi r\u1ea3nh ho\u1eb7c t\u1eaft) v\u00e0 Loa Wi-Fi (ch\u1ec9 qu\u00e9t mDNS/SSDP trong LAN khi m\u1edf, IP RFC1918, HTTP relay g\u1eafn token 128-bit, 0 g\u1eedi token SoundCloud ra loa) \u0111\u1ec1u t\u00e1ch bi\u1ec7t ch\u1eb7t ch\u1ebd; token m\u00e1y c\u00e1 nh\u00e2n d\u00f9ng Windows DPAPI, Linux Secret Service ho\u1eb7c macOS ChaCha20-Poly1305 (secrets.key 0600), l\u1ecbch s\u1eed recent_history.json ch\u1ec9 l\u01b0u tr\u00ean m\u00e1y v\u00e0 build kh\u00f3a ch\u1eb7t Cargo.lock (--locked).",
       q6_t: "L\u1ed9 tr\u00ecnh ph\u00e1t tri\u1ec3n t\u1edbi v2.0 c\u00f3 g\u00ec?",
       q6_b:
-        "v1.7.5\u2013v1.7.10 \u0111\u00e3 c\u00f3 Windows DPAPI, PREVIEW 30S, AppImage Linux, Discover/Radio, 6 Theme, WSOLA Speed/Pitch DSP, LRCLib lyrics, Miniplayer, Nh\u1eadp Playlist, AutoMix, Loa Wi-Fi, v\u00e1 PipeWire-ALSA v\u00e0 single-instance. B\u1ea3n v1.8.0\u2013v1.8.3 b\u1ed5 sung macOS 11+ Universal .dmg/.zip (PR #5 & #7) ch\u1ed1ng App Nap, Discord Rich Presence, 17 c\u00f4ng t\u1eafc Hi\u1ec7u n\u0103ng (Nh\u1edb m\u1ed1c nghe ti\u1ebfp & Ph\u1ed5 s\u00f3ng 24 d\u1ea3i Now Playing b\u1eadt m\u1eb7c \u0111\u1ecbnh, t\u1ef1 x\u1ea3 0 byte khi \u1ea9n), xu\u1ea5t th\u1ebb PNG Motly Wrapped 1080\u00d71350 c\u1ee5c b\u1ed9, B\u1ea3ng tin \u0110ang theo d\u00f5i, 6 ng\u00f4n ng\u1eef + RTL (PR #10), font OS mmap, v\u00e1 n\u1ea1p \u0111\u1ee7 to\u00e0n b\u1ed9 b\u00e0i trong Album/Playlist, b\u1ed9 c\u00e0i Windows per-user Inno Setup v\u00e0 g\u00f3i Linux .deb/.rpm g\u1ed1c.",
+        "v1.7.5\u2013v1.7.10 \u0111\u00e3 c\u00f3 Windows DPAPI, PREVIEW 30S, AppImage Linux, Discover/Radio, 6 Theme, WSOLA Speed/Pitch DSP, LRCLib lyrics, Miniplayer, Nh\u1eadp Playlist, AutoMix, Loa Wi-Fi, v\u00e1 PipeWire-ALSA v\u00e0 single-instance. B\u1ea3n v1.8.0\u2013v1.8.3 b\u1ed5 sung macOS 11+ Universal .dmg/.zip (PR #5 & #7) ch\u1ed1ng App Nap, Discord Rich Presence, 16 c\u00f4ng t\u1eafc Hi\u1ec7u n\u0103ng (Nh\u1edb m\u1ed1c nghe ti\u1ebfp b\u1eadt m\u1eb7c \u0111\u1ecbnh), xu\u1ea5t th\u1ebb PNG Motly Wrapped 1080\u00d71350 c\u1ee5c b\u1ed9, B\u1ea3ng tin \u0110ang theo d\u00f5i, 6 ng\u00f4n ng\u1eef + RTL (PR #10), font OS mmap, t\u1ef1 h\u1ea1 \u0111\u1ec9nh RAM kh\u1edfi \u0111\u1ed9ng, v\u00e1 n\u1ea1p \u0111\u1ee7 to\u00e0n b\u1ed9 b\u00e0i trong Album/Playlist, b\u1ed9 c\u00e0i Windows per-user Inno Setup v\u00e0 g\u00f3i Linux .deb/.rpm g\u1ed1c.",
       footer_tag: "Tr\u00ecnh nghe nh\u1ea1c SoundCloud thu\u1ea7n Rust & C\u1ed5ng OAuth",
       footer_fine:
         "Ph\u1ea7n m\u1ec1m m\u00e3 ngu\u1ed3n m\u1edf \u0111\u1ed9c l\u1eadp b\u1edfi Motlysuana; kh\u00f4ng li\u00ean k\u1ebft, kh\u00f4ng \u0111\u01b0\u1ee3c t\u00e0i tr\u1ee3 hay ch\u1ee9ng th\u1ef1c b\u1edfi SoundCloud Global Limited & Co. KG. T\u00ean \"SoundCloud\" ch\u1ec9 d\u00f9ng \u0111\u1ec3 ch\u1ec9 \u0111\u1ecbnh kh\u1ea3 n\u0103ng t\u01b0\u01a1ng th\u00edch d\u1ecbch v\u1ee5. Th\u00f4ng b\u00e1o b\u1ea3n quy\u1ec1n c\u00e1c crate Rust & LazerProOk1/soundcloud_mod \u0111\u01b0\u1ee3c l\u01b0u t\u1ea1i THIRD_PARTY_NOTICES.md.",
