@@ -677,9 +677,9 @@
             <span class="bento-icon" aria-hidden="true">
               <svg viewBox="0 0 20 20" width="18" height="18"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M10 2.8v3.4M6.2 4.6a6.5 6.5 0 1 0 7.6 0"/></svg>
             </span>
-            <h3 data-i18n="feat6_t">0% CPU Tray &amp; 15 Modular Performance Toggles</h3>
-            <p data-i18n="feat6_p">Minimizing to the system tray frees GPU textures and parks the UI thread at 0% CPU (~5 MB Private Working Set), paired with 15 independent Ultra-Lite switches (EQ, Speed/Pitch, AutoMix, Discover, Radio, Following Feed, Wi-Fi Cast, Discord Rich Presence, and more) plus opt-in Playback Progress Resume.</p>
-            <div class="cell-tags"><span>0% CPU</span><span>15 Switches</span><span>Discord RPC</span></div>
+            <h3 data-i18n="feat6_t">0% CPU Tray &amp; 17 Modular Performance Toggles</h3>
+            <p data-i18n="feat6_p">Minimizing to the system tray frees GPU textures and parks the UI thread at 0% CPU (~3.9 MB Private Working Set), paired with 17 independent Ultra-Lite switches (EQ, Speed/Pitch, AutoMix, Discover, Radio, Following Feed, Playback Progress Resume, Now Playing Audio Spectrum, Wi-Fi Cast, Discord Rich Presence, and more) plus local Motly Wrapped PNG receipt export.</p>
+            <div class="cell-tags"><span>0% CPU</span><span>17 Switches</span><span>Discord RPC</span></div>
           </article>
         </div>
       </div>
@@ -1154,7 +1154,7 @@
           <details class="glass-surface">
             <summary data-i18n="q4_t">Why is RAM usage under 90 MB (2.0–8 MB in tray)?</summary>
             <div class="faq-body">
-              <p data-i18n="q4_b">Instead of shipping Chromium or WebView2, MotlySCL renders directly via Rust OpenGL (egui_glow), streams audio with rodio/symphonia, loads heavy CJK/Emoji fallback fonts lazily only on demand, releases GPU textures, artwork channels, search/discover lists, and optional fonts on minimize, skips swap buffers when occluded, and trims OS memory (Win32 K32EmptyWorkingSet, Linux malloc_trim, macOS malloc_zone_pressure_relief) when parked in the tray/menu bar. Settings -&gt; Performance provides Ultra-Lite Mode plus 14 independent switches (Backdrop, Artwork mode, CJK fonts, EQ, Speed/Pitch, Crossfade/AutoMix, Normalization, Discover, Radio, Lyrics, Miniplayer, Importer, Wi-Fi Speakers, and Discord Rich Presence) so disabled modules run zero background tasks and hold zero buffers.</p>
+              <p data-i18n="q4_b">Instead of shipping Chromium or WebView2, MotlySCL renders directly via Rust OpenGL (egui_glow), streams audio with rodio/symphonia, loads heavy CJK/Emoji fallback fonts lazily only on demand, releases GPU textures, artwork channels, search/discover lists, and optional fonts on minimize, skips swap buffers when occluded, and trims OS memory (Win32 K32EmptyWorkingSet, Linux malloc_trim, macOS malloc_zone_pressure_relief) when parked in the tray/menu bar. Settings -&gt; Performance provides Ultra-Lite Mode plus 17 independent switches (Backdrop, Audio Spectrum, Artwork mode, CJK fonts, EQ, Speed/Pitch, Crossfade/AutoMix, Normalization, Discover, Following Feed, Radio, Playback Progress, Lyrics, Miniplayer, Importer, Wi-Fi Speakers, and Discord Rich Presence) so disabled modules run zero background tasks and hold zero buffers.</p>
             </div>
           </details>
           <details class="glass-surface">
