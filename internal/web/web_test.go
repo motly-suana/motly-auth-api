@@ -22,6 +22,13 @@ func TestLandingAndStaticAssets(t *testing.T) {
 		{"/", http.StatusOK, "SECURITY.md"},
 		{"/", http.StatusOK, "/privacy"},
 		{"/", http.StatusOK, "/terms"},
+		{"/", http.StatusOK, "/code-signing"},
+		{"/", http.StatusOK, "Free code signing provided by SignPath.io, certificate by SignPath Foundation"},
+		{"/code-signing", http.StatusOK, "Code signing policy"},
+		{"/code-signing", http.StatusOK, "SignPath Foundation"},
+		{"/code-signing", http.StatusOK, "Committers / Authors"},
+		{"/code-signing", http.StatusOK, "Approvers"},
+		{"/code-signing", http.StatusOK, "data-lang-view=\"vi\""},
 		{"/privacy", http.StatusOK, "AES-256-GCM"},
 		{"/privacy", http.StatusOK, "ChaCha20-Poly1305"},
 		{"/privacy", http.StatusOK, "playback_progress.json"},
@@ -128,6 +135,7 @@ func TestLandingAndStaticAssets(t *testing.T) {
 		{"/", http.StatusOK, "246+ MB"},
 		{"/", http.StatusOK, "286 MB"},
 		{"/favicon.ico", http.StatusOK, "PNG"},
+		{"/robots.txt", http.StatusOK, "Allow: /code-signing"},
 		{"/robots.txt", http.StatusOK, "Allow: /privacy"},
 		{"/robots.txt", http.StatusOK, "Disallow: /auth/"},
 		{"/does-not-exist", http.StatusNotFound, ""},
@@ -145,7 +153,7 @@ func TestLandingAndStaticAssets(t *testing.T) {
 		if tc.path == "/" && strings.Contains(rec.Body.String(), "avatars.githubusercontent.com") {
 			t.Errorf("/: response must not reference external GitHub avatar URLs blocked by CSP")
 		}
-		if (tc.path == "/" || tc.path == "/privacy" || tc.path == "/terms") &&
+		if (tc.path == "/" || tc.path == "/privacy" || tc.path == "/terms" || tc.path == "/code-signing") &&
 			(strings.Contains(rec.Body.String(), "scdinternal") || strings.Contains(rec.Body.String(), "scnative.space")) {
 			t.Errorf("%s: response must not reference removed third-party fallback OAuth hosts", tc.path)
 		}
@@ -158,6 +166,7 @@ func TestLandingAndStaticAssets(t *testing.T) {
 		{"/", "no-cache"},
 		{"/privacy", "no-cache"},
 		{"/terms", "no-cache"},
+		{"/code-signing", "no-cache"},
 		{"/install.sh", "no-cache"},
 		{"/install.ps1", "no-cache"},
 		{"/assets/app.js", "no-cache"},

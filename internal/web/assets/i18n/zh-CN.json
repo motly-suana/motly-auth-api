@@ -185,5 +185,9 @@
   "footer_fine": "由 Motlysuana 维护的独立开源软件，与 SoundCloud Global Limited & Co. KG 无任何隶属、认可或赞助关系。“SoundCloud” 仅用于说明服务兼容性。内置 Rust 依赖声明与 LazerProOk1/soundcloud_mod 归属见 THIRD_PARTY_NOTICES.md。",
   "gateway_ok": "Go · 运行中（{sessions} 个会话）",
   "gateway_offline": "Go · OAuth 网关",
-  "dl_vt_win_setup": "SHA-256 v1.8.3（Windows 安装程序）"
+  "dl_vt_win_setup": "SHA-256 v1.8.3（Windows 安装程序）",
+  "nav_codesign": "Code signing policy",
+  "dl_codesign_note": "Code signing policy: Free code signing provided by SignPath.io, certificate by SignPath Foundation（审批中；团队角色 Committers/Authors、Reviewers 与 Approvers：@motly-suana，已开启 MFA；详见 /code-signing 与 /privacy）。",
+  "codesign_title": "Code signing policy — MotlySCL",
+  "codesign_h1": "Code signing policy"
 }

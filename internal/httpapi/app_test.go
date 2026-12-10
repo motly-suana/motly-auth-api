@@ -879,6 +879,10 @@ func TestRootLandingPageAndCSPPolicies(t *testing.T) {
 		t.Fatalf("terms page = %d csp=%q", code, hdr.Get("Content-Security-Policy"))
 	}
 
+	if code, body, hdr := h.do("GET", "/code-signing", ""); code != 200 || !strings.Contains(string(body), "SignPath Foundation") || !strings.Contains(hdr.Get("Content-Security-Policy"), "script-src 'self'") {
+		t.Fatalf("code-signing page = %d csp=%q", code, hdr.Get("Content-Security-Policy"))
+	}
+
 	if code, _, _ := h.do("GET", "/random-404-path", ""); code != 404 {
 		t.Fatalf("unknown path = %d, want 404", code)
 	}

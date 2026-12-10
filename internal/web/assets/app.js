@@ -13,6 +13,7 @@
       nav_home: "Home",
       nav_privacy: "Privacy Policy",
       nav_terms: "Terms of Use",
+      nav_codesign: "Code signing policy",
       nav_cta: "Get v1.8.3",
       hero_chip: "MotlySCL v1.8.3 (Windows, Linux & macOS) live",
       hero_title: "SoundCloud, without the browser.",
@@ -155,13 +156,17 @@
       dl_vt_macos: "SHA-256 v1.8.3 (macOS .dmg)",
       dl_all: "View All Releases & SHA256",
       dl_sec: "Security Policy",
+      dl_codesign_note:
+        "Code signing policy: Free code signing provided by SignPath.io, certificate by SignPath Foundation (application pending approval; team roles \u2014 Committers/Authors, Reviewers & Approvers: @motly-suana, MFA enforced; see /code-signing and /privacy).",
       page_title: "MotlySCL \u2014 Native Rust SoundCloud Client & Motly Auth Gateway",
       privacy_title: "Privacy Policy \u2014 MotlySCL & Motly Auth Gateway",
       terms_title: "Terms of Use \u2014 MotlySCL & Motly Auth Gateway",
+      codesign_title: "Code signing policy \u2014 MotlySCL",
       legal_eyebrow: "Transparency & Compliance",
       privacy_h1: "Privacy Policy",
       terms_h1: "Terms of Use & Service",
-      legal_updated: "Last Updated: December 7, 2026 \u00b7 Applies to MotlySCL & motlysuana.org (motly-auth-api)",
+      codesign_h1: "Code signing policy",
+      legal_updated: "Last Updated: December 10, 2026 \u00b7 Applies to MotlySCL & motlysuana.org (motly-auth-api)",
       cli_cap: "CLI Install \u00b7 SHA-256 Verified",
       cli_win_note: "Installs verified motly-scl.exe \u2192 %LOCALAPPDATA%\\Programs\\MotlySCL",
       cli_mac_note: "Installs verified Universal app \u2192 /Applications/MotlySCL.app",
@@ -236,6 +241,7 @@
       nav_home: "Trang ch\u1ee7",
       nav_privacy: "Quy\u1ec1n ri\u00eang t\u01b0",
       nav_terms: "\u0110i\u1ec1u kho\u1ea3n s\u1eed d\u1ee5ng",
+      nav_codesign: "Code signing policy",
       nav_cta: "T\u1ea3i v1.8.3",
       hero_chip: "MotlySCL v1.8.3 (Windows, Linux & macOS) \u0111\u00e3 ph\u00e1t h\u00e0nh",
       hero_title: "SoundCloud, kh\u00f4ng c\u1ea7n tr\u00ecnh duy\u1ec7t.",
@@ -378,13 +384,17 @@
       dl_vt_macos: "SHA-256 v1.8.3 (macOS .dmg)",
       dl_all: "Xem t\u1ea5t c\u1ea3 b\u1ea3n ph\u00e1t h\u00e0nh & SHA256",
       dl_sec: "Ch\u00ednh s\u00e1ch B\u1ea3o m\u1eadt",
+      dl_codesign_note:
+        "Code signing policy: Free code signing provided by SignPath.io, certificate by SignPath Foundation (\u0111ang ch\u1edd duy\u1ec7t; Committers/Authors, Reviewers & Approvers: @motly-suana, b\u1eadt MFA; xem /code-signing v\u00e0 /privacy).",
       page_title: "MotlySCL \u2014 Tr\u00ecnh nghe nh\u1ea1c SoundCloud thu\u1ea7n Rust & C\u1ed5ng OAuth",
       privacy_title: "Ch\u00ednh s\u00e1ch Quy\u1ec1n ri\u00eang t\u01b0 \u2014 MotlySCL & C\u1ed5ng OAuth",
       terms_title: "\u0110i\u1ec1u kho\u1ea3n S\u1eed d\u1ee5ng \u2014 MotlySCL & C\u1ed5ng OAuth",
+      codesign_title: "Code signing policy \u2014 MotlySCL",
       legal_eyebrow: "Minh b\u1ea1ch & Tu\u00e2n th\u1ee7",
       privacy_h1: "Ch\u00ednh s\u00e1ch Quy\u1ec1n ri\u00eang t\u01b0",
       terms_h1: "\u0110i\u1ec1u kho\u1ea3n S\u1eed d\u1ee5ng & D\u1ecbch v\u1ee5",
-      legal_updated: "C\u1eadp nh\u1eadt: 07/12/2026 \u00b7 \u00c1p d\u1ee5ng cho MotlySCL & motlysuana.org (motly-auth-api)",
+      codesign_h1: "Code signing policy",
+      legal_updated: "C\u1eadp nh\u1eadt: 10/12/2026 \u00b7 \u00c1p d\u1ee5ng cho MotlySCL & motlysuana.org (motly-auth-api)",
       cli_cap: "C\u00e0i qua CLI \u00b7 T\u1ef1 ki\u1ec3m tra SHA-256",
       cli_win_note: "C\u00e0i motly-scl.exe \u0111\u00e3 x\u00e1c minh \u2192 %LOCALAPPDATA%\\Programs\\MotlySCL",
       cli_mac_note: "C\u00e0i \u1ee9ng d\u1ee5ng Universal \u2192 /Applications/MotlySCL.app",
@@ -498,7 +508,14 @@
     document.documentElement.lang = curLang;
     const t = dict[curLang];
     const page = document.body ? document.body.getAttribute("data-page") : "";
-    const nextTitle = page === "privacy" ? t.privacy_title : page === "terms" ? t.terms_title : t.page_title;
+    const nextTitle =
+      page === "privacy"
+        ? t.privacy_title
+        : page === "terms"
+          ? t.terms_title
+          : page === "code-signing"
+            ? t.codesign_title
+            : t.page_title;
     if (nextTitle) document.title = nextTitle;
 
     // Privacy & Terms articles are authored in EN and VI; other UI languages fall back cleanly to EN legal copy.

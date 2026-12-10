@@ -19,7 +19,7 @@ A small Go (`net/http`, zero external dependencies) SoundCloud OAuth 2.1 (PKCE) 
 | :--- | :--- | :--- | :--- |
 | `/` | `GET` | None | Embedded landing page (`motlysuana.org`) |
 | `/install.sh`, `/install.ps1` | `GET` | None | Official CLI install scripts (checks `SHA256SUMS.txt`) |
-| `/privacy`, `/terms` | `GET` | None | Privacy Policy & Terms of Use |
+| `/privacy`, `/terms`, `/code-signing` | `GET` | None | Privacy Policy, Terms of Use & Code signing policy |
 | `/healthz` | `GET` | None | Health, session count, and storage status |
 | `/auth/login` | `GET` | IP Limit | Returns `{ url, loginRequestId }` for browser consent |
 | `/auth/callback` | `GET` | PKCE State | Exchanges `code` + `code_verifier` for tokens |

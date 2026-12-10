@@ -185,5 +185,9 @@
   "footer_fine": "Software independiente de código abierto por Motlysuana; no afiliado, respaldado ni patrocinado por SoundCloud Global Limited & Co. KG. «SoundCloud» se usa únicamente para describir compatibilidad. Los avisos de dependencias Rust y LazerProOk1/soundcloud_mod están en THIRD_PARTY_NOTICES.md.",
   "gateway_ok": "Go · En línea ({sessions} sesiones)",
   "gateway_offline": "Go · Pasarela OAuth",
-  "dl_vt_win_setup": "SHA-256 v1.8.3 (Instalador Windows)"
+  "dl_vt_win_setup": "SHA-256 v1.8.3 (Instalador Windows)",
+  "nav_codesign": "Code signing policy",
+  "dl_codesign_note": "Code signing policy: Free code signing provided by SignPath.io, certificate by SignPath Foundation (solicitud pendiente; roles — Committers/Authors, Reviewers y Approvers: @motly-suana, MFA activo; ver /code-signing y /privacy).",
+  "codesign_title": "Code signing policy — MotlySCL",
+  "codesign_h1": "Code signing policy"
 }
