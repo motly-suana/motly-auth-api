@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>MotlySCL — Native Rust SoundCloud Client &amp; Motly Auth Gateway</title>
-  <meta name="description" content="MotlySCL is a lightweight Rust SoundCloud desktop client for Windows, Linux, and macOS (~5 MB tray working set, under 90 MB open window). Served alongside the open-source Motly Auth OAuth 2.1 gateway at motlysuana.org.">
+  <meta name="description" content="MotlySCL is a lightweight Rust SoundCloud desktop client for Windows, Linux, and macOS (~5 MB tray working set, under 50 MB open window). Served alongside the open-source Motly Auth OAuth 2.1 gateway at motlysuana.org.">
   <meta name="author" content="Motlysuana">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#09070d">
@@ -229,7 +229,7 @@
           </article>
           <article class="stat-card">
             <p class="stat-num doto-num doto-num--accent">&lt;90 <small>MB</small></p>
-            <p class="stat-label" data-i18n="stat_play">Playing (Window Open) &middot; under 90 MB</p>
+            <p class="stat-label" data-i18n="stat_play">Playing (Window Open) &middot; under 50 MB</p>
           </article>
           <article class="stat-card">
             <p class="stat-num doto-num">11.10 <small>MiB</small></p>
@@ -1161,7 +1161,7 @@
             </div>
           </details>
           <details class="glass-surface">
-            <summary data-i18n="q4_t">Why is RAM usage under 90 MB (2.0–8 MB in tray)?</summary>
+            <summary data-i18n="q4_t">Why is RAM usage under 50 MB (2.0–8 MB in tray)?</summary>
             <div class="faq-body">
               <p data-i18n="q4_b">Instead of shipping Chromium or WebView2, MotlySCL renders directly via Rust OpenGL (egui_glow), streams audio with rodio/symphonia, loads heavy CJK/Emoji fallback fonts lazily only on demand, releases GPU textures, artwork channels, search/discover lists, and optional fonts on minimize, skips swap buffers when occluded, and trims OS memory (Win32 K32EmptyWorkingSet, Linux malloc_trim, macOS malloc_zone_pressure_relief) both 4s after cold startup and when parked in the tray/menu bar. Settings -&gt; Performance provides Ultra-Lite Mode plus 16 independent switches (Backdrop, Artwork mode, CJK fonts, EQ, Speed/Pitch, Crossfade/AutoMix, Normalization, Discover, Following Feed, Radio, Playback Progress, Lyrics, Miniplayer, Importer, Wi-Fi Speakers, and Discord Rich Presence) so disabled modules run zero background tasks and hold zero buffers.</p>
             </div>

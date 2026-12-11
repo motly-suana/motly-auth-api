@@ -65,7 +65,7 @@
         "LED scale (~7 MB/segment, Windows package size): 10.9 MB native .exe vs. ~43 MB WebView2 portable vs. ~220 MB bundled installer.",
       stats_heading: "Key measurements",
       stat_tray: "Playing (Minimized to Tray) \u00b7 0% CPU",
-      stat_play: "Playing (Window Open) \u00b7 under 90 MB",
+      stat_play: "Playing (Window Open) \u00b7 under 50 MB",
       stat_exe: "Windows .exe (Installer 5.36 MiB \u00b7 .deb 5.22 MiB \u00b7 AppImage 9.22 MiB \u00b7 macOS .dmg 11.73 MiB)",
       stat_audio: "AAC 256k \u00b7 Opus \u00b7 HLS Audio",
       stats_note:
@@ -213,7 +213,7 @@
       q3_t: "Do I need a paid SoundCloud subscription to listen?",
       q3_b:
         "No. You can play public SoundCloud tracks right away without signing in. Signing in syncs your library and supports non-DRM Go+ HQ streams (256kbps/160kbps AAC). However, Go+ catalog locked with Widevine/PlayReady CENC DRM requires a browser CDM, so MotlySCL plays SoundCloud's 30s official preview with a PREVIEW 30S badge.",
-      q4_t: "Why is RAM usage under 90 MB (2.0\u20138 MB in tray)?",
+      q4_t: "Why is RAM usage under 50 MB (2.0\u20138 MB in tray)?",
       q4_b:
         "Instead of shipping Chromium or WebView2, MotlySCL renders directly via Rust OpenGL (egui_glow), streams audio with rodio/symphonia, loads heavy CJK/Emoji fallback fonts lazily only on demand, releases GPU textures, artwork channels, search/discover lists, and optional fonts on minimize, skips swap buffers when occluded, and trims OS memory (Win32 K32EmptyWorkingSet, Linux malloc_trim, macOS malloc_zone_pressure_relief) both 4s after cold startup and when parked in the tray/menu bar. Settings -> Performance provides Ultra-Lite Mode plus 16 independent switches (Backdrop, Artwork mode, CJK fonts, EQ, Speed/Pitch, Crossfade/AutoMix, Normalization, Discover, Following Feed, Radio, Playback Progress, Lyrics, Miniplayer, Importer, Wi-Fi Speakers, and Discord Rich Presence) so disabled modules run zero background tasks and hold zero buffers.",
       q5_t: "Does motlysuana.org log or read my token? What about Privacy & Security?",
@@ -293,7 +293,7 @@
         "Thang LED (~7 MB/\u0111\u00e8n, dung l\u01b0\u1ee3ng g\u00f3i Windows): 10.9 MB file .exe thu\u1ea7n Rust so v\u1edbi ~43 MB b\u1ea3n portable WebView2 v\u00e0 ~220 MB b\u1ed9 c\u00e0i.",
       stats_heading: "Th\u00f4ng s\u1ed1 \u0111o \u0111\u1ea1c th\u1ef1c t\u1ebf",
       stat_tray: "\u0110ang ph\u00e1t nh\u1ea1c (Thu g\u1ecdn xu\u1ed1ng Tray) \u00b7 0% CPU",
-      stat_play: "\u0110ang ph\u00e1t nh\u1ea1c (M\u1edf c\u1eeda s\u1ed5) \u00b7 d\u01b0\u1edbi 90 MB",
+      stat_play: "\u0110ang ph\u00e1t nh\u1ea1c (M\u1edf c\u1eeda s\u1ed5) \u00b7 d\u01b0\u1edbi 50 MB",
       stat_exe: ".exe Windows (Setup 5.36 MiB \u00b7 .deb 5.22 MiB \u00b7 AppImage 9.22 MiB \u00b7 macOS .dmg 11.73 MiB)",
       stat_audio: "AAC 256k \u00b7 Opus \u00b7 HLS Audio",
       stats_note:
@@ -441,7 +441,7 @@
       q3_t: "Kh\u00f4ng c\u00f3 g\u00f3i tr\u1ea3 ph\u00ed SoundCloud c\u00f3 nghe \u0111\u01b0\u1ee3c kh\u00f4ng?",
       q3_b:
         "\u0110\u01b0\u1ee3c. B\u1ea1n t\u00ecm v\u00e0 nghe nh\u1ea1c c\u00f4ng khai tho\u1ea3i m\u00e1i kh\u00f4ng c\u1ea7n \u0111\u0103ng nh\u1eadp. Khi \u0111\u0103ng nh\u1eadp, app h\u1ed7 tr\u1ee3 \u0111\u1ed3ng b\u1ed9 th\u01b0 vi\u1ec7n v\u00e0 ph\u00e1t Go+ HQ (256kbps/160kbps) cho b\u00e0i kh\u00f4ng kh\u00f3a DRM; b\u00e0i kh\u00f3a Widevine/PlayReady CENC s\u1ebd ph\u00e1t th\u1eed 30s k\u00e8m nh\u00e3n PREVIEW 30S v\u00ec app thu\u1ea7n Rust kh\u00f4ng nh\u00fang CDM tr\u00ecnh duy\u1ec7t.",
-      q4_t: "V\u00ec sao RAM khi m\u1edf c\u1eeda s\u1ed5 ch\u1ec9 d\u01b0\u1edbi 90 MB (2.0\u20138 MB \u1ea9n tray)?",
+      q4_t: "V\u00ec sao RAM khi m\u1edf c\u1eeda s\u1ed5 ch\u1ec9 d\u01b0\u1edbi 50 MB (2.0\u20138 MB \u1ea9n tray)?",
       q4_b:
         "Thay v\u00ec nh\u00fang nguy\u00ean tr\u00ecnh duy\u1ec7t Chromium hay WebView2, app v\u1ebd tr\u1ef1c ti\u1ebfp qua Rust OpenGL (egui_glow), ph\u00e1t nh\u1ea1c b\u1eb1ng rodio/symphonia, n\u1ea1p font CJK/Emoji theo nhu c\u1ea7u, x\u1ea3 h\u1ebft texture GPU, channel \u1ea3nh b\u00eca, cache t\u00ecm ki\u1ebfm/Kh\u00e1m ph\u00e1 khi \u1ea9n khay, b\u1ecf v\u1ebd GPU khi b\u1ecb che khu\u1ea5t v\u00e0 thu h\u1ed3i RAM OS (Win32 K32EmptyWorkingSet, Linux malloc_trim, macOS malloc_zone_pressure_relief) c\u1ea3 sau 4 gi\u00e2y kh\u1edfi \u0111\u1ed9ng l\u1eabn khi thu xu\u1ed1ng khay. Tab C\u00e0i \u0111\u1eb7t -> Hi\u1ec7u n\u0103ng cho ph\u00e9p b\u1eadt Ch\u1ebf \u0111\u1ed9 Si\u00eau nh\u1eb9 1-click ho\u1eb7c t\u1eaft ri\u00eang t\u1eebng m\u1ee5c trong 16 c\u00f4ng t\u1eafc (g\u1ed3m c\u1ea3 Loa Wi-Fi, B\u1ea3ng tin \u0110ang theo d\u00f5i, Nh\u1edb m\u1ed1c nghe ti\u1ebfp v\u00e0 Discord Rich Presence) \u2014 t\u1eaft l\u00e0 d\u1eebng h\u1eb3n v\u00e0 x\u1ea3 RAM ngay l\u1eadp t\u1ee9c.",
       q5_t: "motlysuana.org c\u00f3 ghi log hay \u0111\u1ecdc tr\u1ed9m token kh\u00f4ng?",
