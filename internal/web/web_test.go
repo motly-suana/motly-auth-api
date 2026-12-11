@@ -28,6 +28,9 @@ func TestLandingAndStaticAssets(t *testing.T) {
 		{"/code-signing", http.StatusOK, "SignPath Foundation"},
 		{"/code-signing", http.StatusOK, "Committers / Authors"},
 		{"/code-signing", http.StatusOK, "Approvers"},
+		{"/code-signing", http.StatusOK, "gh attestation verify"},
+		{"/code-signing", http.StatusOK, "VirusTotal"},
+		{"/code-signing", http.StatusOK, "OpenSSF Scorecard"},
 		{"/code-signing", http.StatusOK, "data-lang-view=\"vi\""},
 		{"/privacy", http.StatusOK, "AES-256-GCM"},
 		{"/privacy", http.StatusOK, "ChaCha20-Poly1305"},
@@ -153,9 +156,24 @@ func TestLandingAndStaticAssets(t *testing.T) {
 		if tc.path == "/" && strings.Contains(rec.Body.String(), "avatars.githubusercontent.com") {
 			t.Errorf("/: response must not reference external GitHub avatar URLs blocked by CSP")
 		}
-		if (tc.path == "/" || tc.path == "/privacy" || tc.path == "/terms" || tc.path == "/code-signing") &&
+		if (tc.path == "/" || tc.path == "/privacy" || tc.path == "/terms" || tc.path == "/code-signing" || tc.path == "/assets/app.js") &&
 			(strings.Contains(rec.Body.String(), "scdinternal") || strings.Contains(rec.Body.String(), "scnative.space")) {
 			t.Errorf("%s: response must not reference removed third-party fallback OAuth hosts", tc.path)
+		}
+		if tc.path == "/" || tc.path == "/privacy" || tc.path == "/terms" || tc.path == "/code-signing" ||
+			tc.path == "/assets/app.js" || strings.HasPrefix(tc.path, "/assets/i18n/") {
+			body := rec.Body.String()
+			for _, forbidden := range []string{
+				"K32EmptyWorkingSet",
+				"malloc_trim",
+				"malloc_zone_pressure_relief",
+				"cookies.sqlite",
+				"Firefox/Zen",
+			} {
+				if strings.Contains(body, forbidden) {
+					t.Errorf("%s: response must not reference removed/private detail %q", tc.path, forbidden)
+				}
+			}
 		}
 	}
 

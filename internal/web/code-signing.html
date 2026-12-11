@@ -67,7 +67,7 @@
       <div class="legal-head">
         <p class="eyebrow" data-i18n="legal_eyebrow">Transparency &amp; Compliance</p>
         <h1 id="legal-title" class="legal-h1" tabindex="-1" data-i18n="codesign_h1">Code signing policy</h1>
-        <p class="legal-meta" data-i18n="legal_updated">Last Updated: December 10, 2026 &middot; Applies to MotlySCL &amp; motlysuana.org (motly-auth-api)</p>
+        <p class="legal-meta" data-i18n="legal_updated">Last Updated: December 11, 2026 &middot; Applies to MotlySCL &amp; motlysuana.org (motly-auth-api)</p>
       </div>
 
       <article class="legal-card" data-lang-view="en">
@@ -101,7 +101,8 @@
           <ul class="legal-list">
             <li><strong>Signed Artifacts (Windows CI Releases Only):</strong> <code>MotlySCL-Setup-x64.exe</code> (per-user Inno Setup installer, including bundled <code>motly-scl.exe</code>) and <code>motly-scl.exe</code> (portable x64 executable).</li>
             <li><strong>Strict Exclusions:</strong> Locally compiled developer binaries, pull requests, forks, untagged commits, third-party tools, and Linux/macOS packages are never submitted for SignPath Authenticode signing.</li>
-            <li><strong>Public CI &amp; Locked Builds:</strong> All release binaries are built on clean GitHub-hosted runners via <code>.github/workflows/release.yml</code> from tagged commits with pinned dependencies (<code>desktop/Cargo.lock</code>, <code>--locked</code>) and HSM-isolated signing keys.</li>
+            <li><strong>Public CI, Locked Builds &amp; Supply-Chain Hardening:</strong> All release binaries are built on clean GitHub-hosted runners via SHA-pinned GitHub Actions (<code>.github/workflows/release.yml</code>) from tagged commits with pinned dependencies (<code>desktop/Cargo.lock</code>, <code>--locked</code>) and HSM-isolated signing keys. Continuous CI runs <strong>GitHub CodeQL</strong> (Rust &amp; Actions), <strong>RustSec</strong> (<code>cargo-audit</code>), <strong>Gitleaks</strong> secret scanning, <strong>OpenSSF Scorecard</strong>, and weekly <strong>Dependabot</strong> security updates.</li>
+            <li><strong>Build Attestations &amp; VirusTotal Transparency:</strong> Release artifacts publish signed SLSA <strong>GitHub Build Provenance Attestations</strong> (verifiable via <code>gh attestation verify &lt;file&gt; --owner motly-suana</code>) alongside <code>SHA256SUMS.txt</code> and automated <strong>VirusTotal</strong> scan report links appended directly to GitHub Release notes.</li>
             <li><strong>License &amp; Eligibility:</strong> 100% OSI-approved <strong>GPL-3.0</strong> open source, no commercial dual-licensing, no proprietary code components, free binary distribution, and strict adherence to the SignPath Foundation Code of Conduct.</li>
           </ul>
         </section>
@@ -110,7 +111,7 @@
           <h2>4. Privacy Policy &amp; Verification</h2>
           <ul class="legal-list">
             <li><strong>Privacy &amp; Network Disclosure:</strong> MotlySCL contains zero telemetry, zero analytics, and zero background auto-updaters. This program will not transfer any information to other networked systems unless required for its core SoundCloud playback functionality or specifically requested by the user. Full details: <a class="inline-link" href="/privacy">Privacy Policy</a> &middot; <a class="inline-link" href="https://github.com/motly-suana/MotlySCL/blob/main/SECURITY.md" rel="noopener noreferrer" target="_blank">Security Policy</a>.</li>
-            <li><strong>Verify Releases:</strong> Check <code>SHA256SUMS.txt</code> via <code>motly-scl --verify-sha256</code> or <code>Get-FileHash</code> on every platform, and once SignPath signing is active on Windows, verify <strong>Digital Signatures &rarr; SignPath Foundation</strong> in file Properties or via <code>Get-AuthenticodeSignature</code>.</li>
+            <li><strong>Verify Releases:</strong> Check <code>SHA256SUMS.txt</code> via <code>motly-scl --verify-sha256</code> or <code>Get-FileHash</code>, verify GitHub Build Provenance via <code>gh attestation verify &lt;file&gt; --owner motly-suana</code>, inspect published VirusTotal report links on GitHub Releases, and once SignPath signing is active on Windows, verify <strong>Digital Signatures &rarr; SignPath Foundation</strong> in file Properties or via <code>Get-AuthenticodeSignature</code>.</li>
           </ul>
         </section>
       </article>
@@ -142,7 +143,8 @@
           <ul class="legal-list">
             <li><strong>Tệp được ký (chỉ Windows CI release):</strong> <code>MotlySCL-Setup-x64.exe</code> (bộ cài per-user Inno Setup cùng <code>motly-scl.exe</code> bên trong) và bản Portable <code>motly-scl.exe</code>.</li>
             <li><strong>Loại trừ tuyệt đối:</strong> Không ký bản build cục bộ trên máy cá nhân, Pull Request, fork, commit chưa gắn tag hay công cụ bên thứ ba.</li>
-            <li><strong>GitHub Actions sạch &amp; khóa phụ thuộc:</strong> Biên dịch từ runner sạch của GitHub (<code>.github/workflows/release.yml</code>), khóa chặt <code>desktop/Cargo.lock</code> (<code>--locked</code>), mã nguồn mở 100% <strong>GPL-3.0</strong> miễn phí, không mã đóng.</li>
+            <li><strong>GitHub Actions sạch, khóa phụ thuộc &amp; kiểm quét tự động:</strong> Biên dịch từ runner sạch của GitHub với GitHub Actions khóa cứng commit SHA 40 ký tự (<code>.github/workflows/release.yml</code>), khóa chặt <code>desktop/Cargo.lock</code> (<code>--locked</code>), mã nguồn mở 100% <strong>GPL-3.0</strong> miễn phí, không mã đóng. Hệ thống CI liên tục chạy <strong>GitHub CodeQL</strong> (Rust &amp; Actions), <strong>RustSec</strong> (<code>cargo-audit</code>), <strong>Gitleaks</strong>, <strong>OpenSSF Scorecard</strong> và <strong>Dependabot</strong> hàng tuần.</li>
+            <li><strong>Chứng thực nguồn gốc (Attestations) &amp; Quét VirusTotal:</strong> Các bản phát hành đính kèm <strong>GitHub Build Provenance Attestations</strong> (xác minh bằng <code>gh attestation verify &lt;file&gt; --owner motly-suana</code>), bảng <code>SHA256SUMS.txt</code> và liên kết báo cáo quét <strong>VirusTotal</strong> tự động ngay trong ghi chú phát hành GitHub.</li>
           </ul>
         </section>
 
@@ -150,7 +152,7 @@
           <h2>4. Chính sách Quyền riêng tư &amp; Xác thực</h2>
           <ul class="legal-list">
             <li><strong>Quyền riêng tư &amp; Kết nối mạng:</strong> Không telemetry, không analytics, không tự tải bản cập nhật ngầm. Ứng dụng chỉ truyền dữ liệu mạng phục vụ phát nhạc SoundCloud hoặc tính năng do người dùng chủ động bật. Chi tiết: <a class="inline-link" href="/privacy">Chính sách Quyền riêng tư</a> &middot; <a class="inline-link" href="https://github.com/motly-suana/MotlySCL/blob/main/SECURITY.md" rel="noopener noreferrer" target="_blank">Chính sách Bảo mật</a>.</li>
-            <li><strong>Xác thực bản tải về:</strong> Kiểm tra <code>SHA256SUMS.txt</code> bằng <code>motly-scl --verify-sha256</code> hoặc <code>Get-FileHash</code>; khi chứng chỉ SignPath hoạt động, kiểm tra thêm tab <strong>Digital Signatures &rarr; SignPath Foundation</strong> trên Windows.</li>
+            <li><strong>Xác thực bản tải về:</strong> Kiểm tra <code>SHA256SUMS.txt</code> bằng <code>motly-scl --verify-sha256</code> hoặc <code>Get-FileHash</code>, xác minh chứng thực build bằng <code>gh attestation verify &lt;file&gt; --owner motly-suana</code>, xem liên kết báo cáo VirusTotal trên GitHub Releases, và khi chứng chỉ SignPath hoạt động, kiểm tra thêm tab <strong>Digital Signatures &rarr; SignPath Foundation</strong> trên Windows.</li>
           </ul>
         </section>
       </article>
