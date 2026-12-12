@@ -138,7 +138,7 @@
   "legal_eyebrow": "Transparenz & Compliance",
   "privacy_h1": "Datenschutzerklärung",
   "terms_h1": "Nutzungsbedingungen",
-  "legal_updated": "Stand: 11. Dezember 2026 · Gilt für MotlySCL & motlysuana.org (motly-auth-api)",
+  "legal_updated": "Stand: 12. Dezember 2026 · Gilt für MotlySCL & motlysuana.org (motly-auth-api)",
   "cli_cap": "CLI-Installation · SHA-256 verifiziert",
   "cli_win_note": "Installiert geprüfte motly-scl.exe → %LOCALAPPDATA%\\Programs\\MotlySCL",
   "cli_mac_note": "Installiert geprüfte Universal-App → /Applications/MotlySCL.app",

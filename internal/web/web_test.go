@@ -35,6 +35,8 @@ func TestLandingAndStaticAssets(t *testing.T) {
 		{"/privacy", http.StatusOK, "AES-256-GCM"},
 		{"/privacy", http.StatusOK, "ChaCha20-Poly1305"},
 		{"/privacy", http.StatusOK, "playback_progress.json"},
+		{"/privacy", http.StatusOK, "bookmarks.json"},
+		{"/privacy", http.StatusOK, "/me/play-history"},
 		{"/privacy", http.StatusOK, "listening_stats.json"},
 		{"/privacy", http.StatusOK, "data-lang-view=\"vi\""},
 		{"/terms", http.StatusOK, "GPL-3.0"},

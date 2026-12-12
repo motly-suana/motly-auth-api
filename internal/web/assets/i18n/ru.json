@@ -138,7 +138,7 @@
   "legal_eyebrow": "Прозрачность и соответствие",
   "privacy_h1": "Политика конфиденциальности",
   "terms_h1": "Условия использования",
-  "legal_updated": "Обновлено: 11 декабря 2026 · Применимо к MotlySCL и motlysuana.org (motly-auth-api)",
+  "legal_updated": "Обновлено: 12 декабря 2026 · Применимо к MotlySCL и motlysuana.org (motly-auth-api)",
   "cli_cap": "Установка через CLI · Проверка SHA-256",
   "cli_win_note": "Устанавливает проверенный motly-scl.exe → %LOCALAPPDATA%\\Programs\\MotlySCL",
   "cli_mac_note": "Устанавливает проверенное Universal-приложение → /Applications/MotlySCL.app",

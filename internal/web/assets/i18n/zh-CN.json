@@ -138,7 +138,7 @@
   "legal_eyebrow": "透明与合规",
   "privacy_h1": "隐私政策",
   "terms_h1": "使用条款与服务说明",
-  "legal_updated": "最后更新：2026 年 12 月 11 日 · 适用于 MotlySCL 与 motlysuana.org（motly-auth-api）",
+  "legal_updated": "最后更新：2026 年 12 月 12 日 · 适用于 MotlySCL 与 motlysuana.org（motly-auth-api）",
   "cli_cap": "命令行安装 · 自动校验 SHA-256",
   "cli_win_note": "安装已校验的 motly-scl.exe → %LOCALAPPDATA%\\Programs\\MotlySCL",
   "cli_mac_note": "安装已校验的 Universal 应用 → /Applications/MotlySCL.app",
