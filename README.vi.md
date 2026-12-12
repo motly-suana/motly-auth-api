@@ -21,7 +21,7 @@ Máy chủ OAuth 2.1 (PKCE) và trang web cho [MotlySCL](https://github.com/motl
 
 ## Hướng dẫn Deploy
 
-Chỉ cần **2 biến môi trường bắt buộc** (`PORT=8080`, `PUBLIC_BASE_URL`, `SESSION_TTL_DAYS=3650` và tự nhận `/data` đã có sẵn mặc định):
+Chỉ cần **2 biến môi trường bắt buộc** (`PORT=8080`, `PUBLIC_BASE_URL`, `SESSION_TTL_DAYS=90`, `TRUST_PROXY=false` và tự nhận `/data` đã có sẵn mặc định):
 
 - `SC_CLIENT_ID`
 - `SC_CLIENT_SECRET`

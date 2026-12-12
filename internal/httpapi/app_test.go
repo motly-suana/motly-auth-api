@@ -7,6 +7,7 @@ import (
 	"log/slog"
 	"net/http"
 	"net/http/httptest"
+	"net/netip"
 	"net/url"
 	"strings"
 	"sync"
@@ -824,26 +825,64 @@ func TestSecurityHeadersAndClientIPHardening(t *testing.T) {
 		t.Fatalf("security headers missing: %d %v", code, hdr)
 	}
 
+	// 1. Untrusted direct internet peer must NEVER be able to spoof client IP via forwarded headers,
+	// even when TRUST_PROXY=true.
+	reqDirect := httptest.NewRequest("GET", "/auth/login", nil)
+	reqDirect.RemoteAddr = "198.51.100.7:12345"
+	reqDirect.Header.Set("X-Forwarded-For", "203.0.113.9")
+	reqDirect.Header.Set("Fly-Client-IP", "192.0.2.55")
+	reqDirect.Header.Set("CF-Connecting-IP", "198.51.100.88")
+	reqDirect.Header.Set("X-Real-IP", "203.0.113.42")
+
+	appDefaultOff := &App{Cfg: &config.Config{TrustProxy: false}}
+	if ip := appDefaultOff.clientIP(reqDirect); ip != "198.51.100.7" {
+		t.Fatalf("TrustProxy=false clientIP = %q, want peer 198.51.100.7", ip)
+	}
+	appFailClosed := &App{Cfg: &config.Config{TrustProxy: true}}
+	if ip := appFailClosed.clientIP(reqDirect); ip != "198.51.100.7" {
+		t.Fatalf("TrustProxy=true with empty CIDRs must fail closed, got %q", ip)
+	}
+	appWithDefaults := &App{Cfg: &config.Config{TrustProxy: true, TrustedProxyCIDRs: config.DefaultTrustedProxyCIDRs()}}
+	if ip := appWithDefaults.clientIP(reqDirect); ip != "198.51.100.7" {
+		t.Fatalf("public peer must not spoof forwarded headers, got %q", ip)
+	}
+
+	// 2. Trusted internal reverse-proxy peer (e.g. Docker/Caddy/Fly/Railway internal hop) is honored.
 	req := httptest.NewRequest("GET", "/auth/login", nil)
-	req.RemoteAddr = "198.51.100.7:12345"
-	req.Header.Set("X-Forwarded-For", "invalid-garbage, 203.0.113.9, not-an-ip")
-	app := &App{Cfg: &config.Config{TrustProxy: true}}
-	if ip := app.clientIP(req); ip != "203.0.113.9" {
-		t.Fatalf("clientIP = %q, want rightmost valid IP 203.0.113.9", ip)
+	req.RemoteAddr = "10.0.0.2:12345"
+	req.Header.Set("X-Forwarded-For", "invalid-garbage, 192.0.2.99, 203.0.113.9, 10.0.0.5, not-an-ip")
+	if ip := appWithDefaults.clientIP(req); ip != "203.0.113.9" {
+		t.Fatalf("clientIP = %q, want rightmost untrusted IP 203.0.113.9", ip)
 	}
 	req.Header.Set("Fly-Client-IP", "192.0.2.55")
-	if ip := app.clientIP(req); ip != "192.0.2.55" {
+	if ip := appWithDefaults.clientIP(req); ip != "192.0.2.55" {
 		t.Fatalf("clientIP with Fly-Client-IP = %q, want 192.0.2.55", ip)
 	}
 	// CF-Connecting-IP must beat attacker-spoofed Fly-Client-IP on Cloudflare deployments.
 	req.Header.Set("CF-Connecting-IP", "198.51.100.88")
-	if ip := app.clientIP(req); ip != "198.51.100.88" {
+	if ip := appWithDefaults.clientIP(req); ip != "198.51.100.88" {
 		t.Fatalf("clientIP with CF-Connecting-IP + Fly-Client-IP = %q, want 198.51.100.88", ip)
 	}
-	appPinned := &App{Cfg: &config.Config{TrustProxy: true, TrustedProxyHeader: "X-Real-IP"}}
+
+	// 3. Explicit TrustedProxyHeader must not fall through to X-Forwarded-For when missing.
+	appPinned := &App{Cfg: &config.Config{
+		TrustProxy:         true,
+		TrustedProxyHeader: "X-Real-IP",
+		TrustedProxyCIDRs:  []netip.Prefix{netip.MustParsePrefix("10.0.0.0/8")},
+	}}
+	if ip := appPinned.clientIP(req); ip != "10.0.0.2" {
+		t.Fatalf("missing pinned header must fall back to peer 10.0.0.2, got %q", ip)
+	}
 	req.Header.Set("X-Real-IP", "203.0.113.42")
 	if ip := appPinned.clientIP(req); ip != "203.0.113.42" {
 		t.Fatalf("clientIP with TrustedProxyHeader = %q, want 203.0.113.42", ip)
+	}
+	// IPv4-mapped IPv6 peer from trusted loopback proxy.
+	reqMapped := httptest.NewRequest("GET", "/auth/login", nil)
+	reqMapped.RemoteAddr = "[::ffff:127.0.0.1]:54321"
+	reqMapped.Header.Set("CF-Connecting-IP", "203.0.113.77")
+	if ip := appWithDefaults.clientIP(reqMapped); ip != "203.0.113.77" {
+		t.Fatalf("IPv4-mapped trusted peer clientIP = %q, want 203.0.113.77", ip)
 	}
 }
 

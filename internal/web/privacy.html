@@ -106,7 +106,7 @@
           <h2>4. Retention, Deletion &amp; Your Control</h2>
           <ul class="legal-list">
             <li><strong>Instant Logout Revocation:</strong> Signing out in MotlySCL sends <code>POST /auth/logout</code> to delete your server session immediately and clears local Secret Service entries and config/<code>.bak</code> tokens.</li>
-            <li><strong>Expiration &amp; Upstream Revocation:</strong> Inactive sessions expire automatically after <code>SESSION_TTL_DAYS</code> (default <code>3650</code> days). You can revoke authorization anytime in <a class="inline-link" href="https://soundcloud.com/settings/connections" rel="noopener noreferrer" target="_blank">SoundCloud Connected Apps</a> or self-host <code>motly-auth-api</code>.</li>
+            <li><strong>Expiration &amp; Upstream Revocation:</strong> Inactive sessions expire automatically after <code>SESSION_TTL_DAYS</code> (default <code>90</code> days of inactivity, refreshed on active use). You can revoke authorization anytime in <a class="inline-link" href="https://soundcloud.com/settings/connections" rel="noopener noreferrer" target="_blank">SoundCloud Connected Apps</a> or self-host <code>motly-auth-api</code>.</li>
             <li><strong>Security &amp; Privacy Contact:</strong> Report sensitive issues confidentially via <a class="inline-link" href="https://github.com/motly-suana/MotlySCL/security/advisories/new" rel="noopener noreferrer" target="_blank">GitHub Private Security Advisories</a> (see <a class="inline-link" href="https://github.com/motly-suana/MotlySCL/blob/main/SECURITY.md" rel="noopener noreferrer" target="_blank">SECURITY.md</a>).</li>
           </ul>
         </section>
@@ -148,7 +148,7 @@
           <h2>4. Thời hạn lưu trữ, Xóa dữ liệu &amp; Liên hệ</h2>
           <ul class="legal-list">
             <li><strong>Xóa tức thì khi Đăng xuất:</strong> Bấm Sign Out sẽ gọi <code>POST /auth/logout</code> xóa ngay phiên trên máy chủ và xóa sạch token trong Secret Service / <code>config.json</code> / <code>.bak</code>.</li>
-            <li><strong>Tự động hết hạn &amp; Thu hồi quyền:</strong> Phiên không hoạt động tự hết hạn sau <code>SESSION_TTL_DAYS</code> (mặc định <code>3650</code> ngày). Bạn có thể thu hồi quyền bất kỳ lúc nào tại <a class="inline-link" href="https://soundcloud.com/settings/connections" rel="noopener noreferrer" target="_blank">SoundCloud Connected Apps</a> hoặc tự host <code>motly-auth-api</code>.</li>
+            <li><strong>Tự động hết hạn &amp; Thu hồi quyền:</strong> Phiên không hoạt động tự hết hạn sau <code>SESSION_TTL_DAYS</code> (mặc định <code>90</code> ngày không hoạt động, tự gia hạn khi dùng). Bạn có thể thu hồi quyền bất kỳ lúc nào tại <a class="inline-link" href="https://soundcloud.com/settings/connections" rel="noopener noreferrer" target="_blank">SoundCloud Connected Apps</a> hoặc tự host <code>motly-auth-api</code>.</li>
             <li><strong>Báo cáo bảo mật &amp; quyền riêng tư:</strong> Gửi báo cáo kín qua <a class="inline-link" href="https://github.com/motly-suana/MotlySCL/security/advisories/new" rel="noopener noreferrer" target="_blank">GitHub Private Security Advisories</a> (xem thêm <a class="inline-link" href="https://github.com/motly-suana/MotlySCL/blob/main/SECURITY.md" rel="noopener noreferrer" target="_blank">SECURITY.md</a>).</li>
           </ul>
         </section>

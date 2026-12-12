@@ -6,7 +6,9 @@ primary_region = "sin"
 [env]
   PORT = "8080"
   PUBLIC_BASE_URL = "https://motlysuana.org"
-  SESSION_TTL_DAYS = "3650"
+  SESSION_TTL_DAYS = "90"
+  TRUST_PROXY = "true"
+  TRUSTED_PROXY_HEADER = "Fly-Client-IP"
   DATA_DIR = "/data"
 
 [http_service]

@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"net"
 	"net/http"
+	"net/netip"
 	"runtime/debug"
 	"strings"
 	"time"
@@ -88,36 +89,65 @@ func (a *App) chain(next http.Handler) http.Handler {
 	})
 }
 
+func parseNormalizedIP(raw string) (netip.Addr, bool) {
+	s := strings.TrimSpace(raw)
+	if s == "" {
+		return netip.Addr{}, false
+	}
+	addr, err := netip.ParseAddr(s)
+	if err != nil {
+		return netip.Addr{}, false
+	}
+	return addr.Unmap(), true
+}
+
 func (a *App) clientIP(r *http.Request) string {
-	if a.Cfg.TrustProxy {
+	host, _, err := net.SplitHostPort(r.RemoteAddr)
+	if err != nil {
+		host = r.RemoteAddr
+	}
+	peer, ok := parseNormalizedIP(host)
+	if !ok {
+		return host
+	}
+
+	// Only honor forwarded IP headers when the direct TCP peer is an explicitly
+	// trusted reverse proxy CIDR. Direct internet peers can never spoof rate limits.
+	if a.Cfg != nil && a.Cfg.IsTrustedProxy(peer) {
 		if hdr := a.Cfg.TrustedProxyHeader; hdr != "" {
-			if v := strings.TrimSpace(r.Header.Get(hdr)); v != "" && net.ParseIP(v) != nil {
-				return v
+			if ip, valid := parseNormalizedIP(r.Header.Get(hdr)); valid {
+				return ip.String()
 			}
-		} else {
-			// Check CF-Connecting-IP before Fly-Client-IP so Cloudflare-fronted
-			// deployments (e.g. Railway behind Cloudflare) cannot be spoofed via
-			// an attacker-supplied Fly-Client-IP header.
-			for _, hdr := range []string{"CF-Connecting-IP", "Fly-Client-IP", "X-Real-IP"} {
-				if v := strings.TrimSpace(r.Header.Get(hdr)); v != "" && net.ParseIP(v) != nil {
-					return v
-				}
+			// When a specific proxy header is pinned, never fall through to X-Forwarded-For.
+			return peer.String()
+		}
+		// Check CF-Connecting-IP before Fly-Client-IP so Cloudflare-fronted
+		// deployments (e.g. Railway behind Cloudflare) cannot be spoofed via
+		// an attacker-supplied Fly-Client-IP header.
+		for _, hdr := range []string{"CF-Connecting-IP", "Fly-Client-IP", "X-Real-IP"} {
+			if ip, valid := parseNormalizedIP(r.Header.Get(hdr)); valid {
+				return ip.String()
 			}
 		}
 		if v := r.Header.Get("X-Forwarded-For"); v != "" {
 			parts := strings.Split(v, ",")
+			var fallback netip.Addr
 			for i := len(parts) - 1; i >= 0; i-- {
-				if ip := strings.TrimSpace(parts[i]); ip != "" && net.ParseIP(ip) != nil {
-					return ip
+				ip, valid := parseNormalizedIP(parts[i])
+				if !valid {
+					continue
 				}
+				fallback = ip
+				if !a.Cfg.IsTrustedProxy(ip) {
+					return ip.String()
+				}
+			}
+			if fallback.IsValid() {
+				return fallback.String()
 			}
 		}
 	}
-	host, _, err := net.SplitHostPort(r.RemoteAddr)
-	if err != nil {
-		return r.RemoteAddr
-	}
-	return host
+	return peer.String()
 }
 
 // session authenticates the x-session-id header, applies the per-session rate limit and

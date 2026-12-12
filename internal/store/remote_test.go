@@ -68,7 +68,7 @@ func TestRemoteUpstashHydratesAcrossColdRestartAndPersistsRefresh(t *testing.T) 
 	srv, kv := fakeUpstashServer(t, "up-tok")
 	key := [32]byte{7, 8, 9}
 
-	st1 := New(10*time.Minute, 3650*24*time.Hour)
+	st1 := New(10*time.Minute, 90*24*time.Hour)
 	st1.ConfigurePersistence(key, NewUpstashBackend(srv.URL, "up-tok"))
 
 	sess, err := st1.CreateSession("acc-1", "ref-1", time.Hour)
@@ -86,7 +86,7 @@ func TestRemoteUpstashHydratesAcrossColdRestartAndPersistsRefresh(t *testing.T) 
 	}
 
 	// Simulate fresh stateless container after restart (empty in-memory store).
-	st2 := New(10*time.Minute, 3650*24*time.Hour)
+	st2 := New(10*time.Minute, 90*24*time.Hour)
 	st2.ConfigurePersistence(key, NewUpstashBackend(srv.URL, "up-tok"))
 
 	got, ok := st2.GetSession(sess.ID)

@@ -42,7 +42,7 @@ A small Go (`net/http`, zero external dependencies) SoundCloud OAuth 2.1 (PKCE) 
 
 ## Deploying
 
-Only **2 environment variables** are required (sensible defaults are built in for `PORT=8080`, `PUBLIC_BASE_URL`, `SESSION_TTL_DAYS=3650`, and `/data` auto-detection):
+Only **2 environment variables** are required (sensible defaults are built in for `PORT=8080`, `PUBLIC_BASE_URL`, `SESSION_TTL_DAYS=90`, `TRUST_PROXY=false`, and `/data` auto-detection):
 
 - `SC_CLIENT_ID`
 - `SC_CLIENT_SECRET`
