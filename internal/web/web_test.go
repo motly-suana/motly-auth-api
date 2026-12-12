@@ -30,7 +30,7 @@ func TestLandingAndStaticAssets(t *testing.T) {
 		{"/code-signing", http.StatusOK, "Approvers"},
 		{"/code-signing", http.StatusOK, "gh attestation verify"},
 		{"/code-signing", http.StatusOK, "VirusTotal"},
-		{"/code-signing", http.StatusOK, "OpenSSF Scorecard"},
+		{"/code-signing", http.StatusOK, "GitHub CodeQL"},
 		{"/code-signing", http.StatusOK, "data-lang-view=\"vi\""},
 		{"/privacy", http.StatusOK, "AES-256-GCM"},
 		{"/privacy", http.StatusOK, "ChaCha20-Poly1305"},
