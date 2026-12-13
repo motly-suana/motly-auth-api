@@ -114,19 +114,47 @@ func (s *Store) RunMaintenance(ctx context.Context, path string, key [32]byte, e
 
 	t := time.NewTicker(every)
 	defer t.Stop()
+	var debounceTimer *time.Timer
+	var debounceC <-chan time.Time
+	stopDebounce := func() {
+		if debounceTimer != nil {
+			if !debounceTimer.Stop() {
+				select {
+				case <-debounceTimer.C:
+				default:
+				}
+			}
+			debounceTimer = nil
+			debounceC = nil
+		}
+	}
+	defer stopDebounce()
+
 	ticks := 0
 	for {
 		select {
 		case <-ctx.Done():
+			stopDebounce()
 			flush()
 			return
 		case <-s.flushCh:
+			stopDebounce()
+			flush()
+		case <-s.debounceCh:
+			if debounceTimer == nil {
+				debounceTimer = time.NewTimer(dirtyDebounceWindow)
+				debounceC = debounceTimer.C
+			}
+		case <-debounceC:
+			debounceTimer = nil
+			debounceC = nil
 			flush()
 		case <-t.C:
 			ticks++
 			if ticks%30 == 0 {
 				s.Purge()
 			}
+			stopDebounce()
 			flush()
 		}
 	}
