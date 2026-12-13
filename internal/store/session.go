@@ -32,10 +32,10 @@ type Session struct {
 
 func newSession(id, access, refresh string, expires, created, lastUse time.Time) *Session {
 	return &Session{
-		ID:        id,
-		CreatedAt: created,
-		access:    access,
-		refresh:   refresh,
+		ID:          id,
+		CreatedAt:   created,
+		access:      access,
+		refresh:     refresh,
 		expires:     expires,
 		lastUse:     lastUse,
 		lastPersist: lastUse,

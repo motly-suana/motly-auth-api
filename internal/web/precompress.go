@@ -96,7 +96,8 @@ func newPrecompressedStore(fsys fs.FS) *precompressedStore {
 	return &precompressedStore{entries: entries}
 }
 
-func requestAcceptsGzip(header string) bool {
+// AcceptsGzip reports whether an Accept-Encoding header permits gzip with q > 0.
+func AcceptsGzip(header string) bool {
 	for _, part := range strings.Split(header, ",") {
 		enc := strings.TrimSpace(part)
 		name, params, hasParams := strings.Cut(enc, ";")
@@ -121,7 +122,7 @@ func requestAcceptsGzip(header string) bool {
 // serveGzip serves a pre-compressed embedded file when the client accepts gzip
 // and is not requesting a byte range. Returns true if the request was handled.
 func (s *precompressedStore) serveGzip(w http.ResponseWriter, r *http.Request, name string) bool {
-	if s == nil || r.Header.Get("Range") != "" || !requestAcceptsGzip(r.Header.Get("Accept-Encoding")) {
+	if s == nil || r.Header.Get("Range") != "" || !AcceptsGzip(r.Header.Get("Accept-Encoding")) {
 		return false
 	}
 	if r.Method != http.MethodGet && r.Method != http.MethodHead {
