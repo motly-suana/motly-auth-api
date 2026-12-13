@@ -21,21 +21,50 @@ var (
 	appLocaleRe       = regexp.MustCompile(`^[a-z]{2}(-[A-Z]{2})?$`)
 )
 
-func (a *App) proxyV2JSON(w http.ResponseWriter, r *http.Request, s *store.Session, path string, q url.Values) {
+func drainSmallBody(r io.Reader) {
+	_, _ = io.Copy(io.Discard, io.LimitReader(r, 4<<10))
+}
+
+// fetchV2JSON executes an api-v2 GET, checking HTTP status before reading the full body
+// so non-2xx responses drain at most 4 KiB instead of buffering up to 16 MiB.
+// Returns (body, true) on 2xx; on non-2xx or transport error it writes the HTTP response
+// and returns (nil, false). When emptyOn403Or404 is true, upstream 403/404 responds with
+// 200 `{"collection":[]}` instead of forwarding the error.
+func (a *App) fetchV2JSON(
+	w http.ResponseWriter,
+	r *http.Request,
+	s *store.Session,
+	path string,
+	q url.Values,
+	emptyOn403Or404 bool,
+) ([]byte, bool) {
 	resp, err := a.SC.DoV2(r.Context(), s, path, q)
 	if err != nil {
 		a.fail(w, err)
-		return
+		return nil, false
 	}
 	defer resp.Body.Close()
+	if emptyOn403Or404 && (resp.StatusCode == http.StatusForbidden || resp.StatusCode == http.StatusNotFound) {
+		drainSmallBody(resp.Body)
+		writeJSON(w, http.StatusOK, map[string]any{"collection": []json.RawMessage{}})
+		return nil, false
+	}
 	if resp.StatusCode < 200 || resp.StatusCode > 299 {
-		_, _ = io.Copy(io.Discard, io.LimitReader(resp.Body, 4<<10))
+		drainSmallBody(resp.Body)
 		a.fail(w, &upstreamError{Status: resp.StatusCode, RetryAfter: resp.Header.Get("Retry-After")})
-		return
+		return nil, false
 	}
 	body, err := soundcloud.ReadBody(resp)
 	if err != nil {
 		a.fail(w, err)
+		return nil, false
+	}
+	return body, true
+}
+
+func (a *App) proxyV2JSON(w http.ResponseWriter, r *http.Request, s *store.Session, path string, q url.Values) {
+	body, ok := a.fetchV2JSON(w, r, s, path, q, false)
+	if !ok {
 		return
 	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
@@ -72,28 +101,11 @@ func (a *App) discoverSystemPlaylist(w http.ResponseWriter, r *http.Request, s *
 // empty collection without revoking the user's OAuth session.
 func (a *App) discoverPlayHistory(w http.ResponseWriter, r *http.Request, s *store.Session) {
 	limit := clampInt(r.URL.Query().Get("limit"), 50, 1, 50)
-	resp, err := a.SC.DoV2(r.Context(), s, "/me/play-history/tracks", url.Values{
+	body, ok := a.fetchV2JSON(w, r, s, "/me/play-history/tracks", url.Values{
 		"limit":               {strconv.Itoa(limit)},
 		"linked_partitioning": {"1"},
-	})
-	if err != nil {
-		a.fail(w, err)
-		return
-	}
-	defer resp.Body.Close()
-	if resp.StatusCode == http.StatusForbidden || resp.StatusCode == http.StatusNotFound {
-		_, _ = io.Copy(io.Discard, io.LimitReader(resp.Body, 4<<10))
-		writeJSON(w, http.StatusOK, map[string]any{"collection": []json.RawMessage{}})
-		return
-	}
-	if resp.StatusCode < 200 || resp.StatusCode > 299 {
-		_, _ = io.Copy(io.Discard, io.LimitReader(resp.Body, 4<<10))
-		a.fail(w, &upstreamError{Status: resp.StatusCode, RetryAfter: resp.Header.Get("Retry-After")})
-		return
-	}
-	body, err := soundcloud.ReadBody(resp)
-	if err != nil {
-		a.fail(w, err)
+	}, true)
+	if !ok {
 		return
 	}
 	var obj struct {

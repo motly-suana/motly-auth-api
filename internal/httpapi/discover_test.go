@@ -17,6 +17,29 @@ import (
 	"github.com/motly-suana/motly-auth-api/internal/store"
 )
 
+func newDiscoverTestFixture(t *testing.T, v2URL string) (http.Handler, *store.Store, string) {
+	t.Helper()
+	st := store.New(10*time.Minute, 24*time.Hour)
+	sc, err := soundcloud.New(soundcloud.Config{
+		ClientID:     "server-app-cid-123",
+		ClientSecret: "secret",
+		WebClientID:  "ServerWebClientID1234567890AB",
+		RedirectURI:  "https://example.test/auth/callback",
+		AuthBase:     v2URL,
+		APIBase:      v2URL,
+		APIV2Base:    v2URL,
+	}, st)
+	if err != nil {
+		t.Fatal(err)
+	}
+	app := New(&config.Config{}, st, sc, slog.New(slog.NewTextHandler(io.Discard, nil)))
+	sess, err := st.CreateSession("acc-tok", "ref-tok", time.Hour)
+	if err != nil {
+		t.Fatal(err)
+	}
+	return app.Routes(), st, sess.ID
+}
+
 func TestDiscoverV2ProxyValidatesInputAndPreservesSessionOnV2AuthReject(t *testing.T) {
 	var gotPath, gotQuery, gotAuth string
 	v2Status := http.StatusOK
@@ -39,30 +62,11 @@ func TestDiscoverV2ProxyValidatesInputAndPreservesSessionOnV2AuthReject(t *testi
 	}))
 	defer v2.Close()
 
-	st := store.New(10*time.Minute, 24*time.Hour)
-	sc, err := soundcloud.New(soundcloud.Config{
-		ClientID:     "server-app-cid-123",
-		ClientSecret: "secret",
-		WebClientID:  "ServerWebClientID1234567890AB",
-		RedirectURI:  "https://example.test/auth/callback",
-		AuthBase:     v2.URL,
-		APIBase:      v2.URL,
-		APIV2Base:    v2.URL,
-	}, st)
-	if err != nil {
-		t.Fatal(err)
-	}
-	app := New(&config.Config{}, st, sc, slog.New(slog.NewTextHandler(io.Discard, nil)))
-	handler := app.Routes()
-
-	sess, err := st.CreateSession("acc-tok", "ref-tok", time.Hour)
-	if err != nil {
-		t.Fatal(err)
-	}
+	handler, st, sessID := newDiscoverTestFixture(t, v2.URL)
 
 	// 1. Valid /discover/selections ignores client-supplied client_id and clamps limit/locale.
 	req := httptest.NewRequest(http.MethodGet, "/discover/selections?limit=99&app_locale=vi&client_id=evil", nil)
-	req.Header.Set("x-session-id", sess.ID)
+	req.Header.Set("x-session-id", sessID)
 	rec := httptest.NewRecorder()
 	handler.ServeHTTP(rec, req)
 	if rec.Code != http.StatusOK {
@@ -81,7 +85,7 @@ func TestDiscoverV2ProxyValidatesInputAndPreservesSessionOnV2AuthReject(t *testi
 	// 2. Valid system-playlist URN succeeds.
 	validURN := "soundcloud:system-playlists:personalized-tracks::motlysuana-536756905:2303142611"
 	req = httptest.NewRequest(http.MethodGet, "/discover/system-playlists/"+validURN, nil)
-	req.Header.Set("x-session-id", sess.ID)
+	req.Header.Set("x-session-id", sessID)
 	rec = httptest.NewRecorder()
 	handler.ServeHTTP(rec, req)
 	if rec.Code != http.StatusOK || !strings.HasPrefix(gotPath, "/system-playlists/") {
@@ -96,7 +100,7 @@ func TestDiscoverV2ProxyValidatesInputAndPreservesSessionOnV2AuthReject(t *testi
 		"soundcloud:system-playlists:bad.dot",
 	} {
 		req = httptest.NewRequest(http.MethodGet, "/discover/system-playlists/"+bad, nil)
-		req.Header.Set("x-session-id", sess.ID)
+		req.Header.Set("x-session-id", sessID)
 		rec = httptest.NewRecorder()
 		handler.ServeHTTP(rec, req)
 		if rec.Code != http.StatusBadRequest {
@@ -107,20 +111,20 @@ func TestDiscoverV2ProxyValidatesInputAndPreservesSessionOnV2AuthReject(t *testi
 	// 4. An upstream 401 from api-v2 returns 401 cleanly WITHOUT revoking the valid OAuth session.
 	v2Status = http.StatusUnauthorized
 	req = httptest.NewRequest(http.MethodGet, "/discover/selections", nil)
-	req.Header.Set("x-session-id", sess.ID)
+	req.Header.Set("x-session-id", sessID)
 	rec = httptest.NewRecorder()
 	handler.ServeHTTP(rec, req)
 	if rec.Code != http.StatusUnauthorized {
 		t.Fatalf("expected forwarded 401, got %d", rec.Code)
 	}
-	if _, ok := st.GetSession(sess.ID); !ok {
+	if _, ok := st.GetSession(sessID); !ok {
 		t.Fatal("api-v2 401 must NEVER revoke or delete the user's OAuth session")
 	}
 
 	// 5. /discover/play-history strips next_href, clamps limit, and turns 403 into empty collection.
 	v2Status = http.StatusOK
 	req = httptest.NewRequest(http.MethodGet, "/discover/play-history?limit=999", nil)
-	req.Header.Set("x-session-id", sess.ID)
+	req.Header.Set("x-session-id", sessID)
 	rec = httptest.NewRecorder()
 	handler.ServeHTTP(rec, req)
 	if rec.Code != http.StatusOK || !strings.Contains(rec.Body.String(), "Recent Track") || strings.Contains(rec.Body.String(), "next_href") {
@@ -132,7 +136,7 @@ func TestDiscoverV2ProxyValidatesInputAndPreservesSessionOnV2AuthReject(t *testi
 
 	v2Status = http.StatusForbidden
 	req = httptest.NewRequest(http.MethodGet, "/discover/play-history", nil)
-	req.Header.Set("x-session-id", sess.ID)
+	req.Header.Set("x-session-id", sessID)
 	rec = httptest.NewRecorder()
 	handler.ServeHTTP(rec, req)
 	if rec.Code != http.StatusOK || strings.TrimSpace(rec.Body.String()) != `{"collection":[]}` {
@@ -149,29 +153,11 @@ func TestDiscoverV2SkipsReadingLargeNon2xxBody(t *testing.T) {
 	}))
 	defer v2.Close()
 
-	st := store.New(10*time.Minute, 24*time.Hour)
-	sc, err := soundcloud.New(soundcloud.Config{
-		ClientID:     "server-app-cid-123",
-		ClientSecret: "secret",
-		WebClientID:  "ServerWebClientID1234567890AB",
-		RedirectURI:  "https://example.test/auth/callback",
-		AuthBase:     v2.URL,
-		APIBase:      v2.URL,
-		APIV2Base:    v2.URL,
-	}, st)
-	if err != nil {
-		t.Fatal(err)
-	}
-	app := New(&config.Config{}, st, sc, slog.New(slog.NewTextHandler(io.Discard, nil)))
-	handler := app.Routes()
-	sess, err := st.CreateSession("acc-tok", "ref-tok", time.Hour)
-	if err != nil {
-		t.Fatal(err)
-	}
+	handler, _, sessID := newDiscoverTestFixture(t, v2.URL)
 
 	for _, path := range []string{"/discover/selections", "/discover/play-history"} {
 		req := httptest.NewRequest(http.MethodGet, path, nil)
-		req.Header.Set("x-session-id", sess.ID)
+		req.Header.Set("x-session-id", sessID)
 		rec := httptest.NewRecorder()
 		handler.ServeHTTP(rec, req)
 		if rec.Code != http.StatusBadGateway {
