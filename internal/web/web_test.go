@@ -1,5 +1,5 @@
 // SPDX-FileCopyrightText: Copyright (C) 2026 Motlysuana and motly-auth-api contributors
-// SPDX-License-Identifier: GPL-3.0-only
+// SPDX-License-Identifier: AGPL-3.0-only
 
 package web
 
@@ -43,6 +43,7 @@ func TestLandingAndStaticAssets(t *testing.T) {
 		{"/privacy", http.StatusOK, "listening_stats.json"},
 		{"/privacy", http.StatusOK, "data-lang-view=\"vi\""},
 		{"/terms", http.StatusOK, "GPL-3.0"},
+		{"/terms", http.StatusOK, "AGPL-3.0"},
 		{"/terms", http.StatusOK, "PREVIEW 30S"},
 		{"/terms", http.StatusOK, "data-lang-view=\"vi\""},
 		{"/", http.StatusOK, "v1.8.3"},

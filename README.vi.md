@@ -60,4 +60,4 @@ CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o motly-auth-api ./cmd/server
 
 ## Giấy phép
 
-Phát hành theo **[GPL-3.0](LICENSE)**. Xem thêm **[Quyền riêng tư](PRIVACY.md)** và **[Điều khoản Dịch vụ](TERMS.md)**.
+Phát hành theo **[AGPL-3.0-only](LICENSE)**. Xem thêm **[Quyền riêng tư](PRIVACY.md)** và **[Điều khoản Dịch vụ](TERMS.md)**.

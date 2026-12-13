@@ -1,7 +1,7 @@
 //go:build !linux
 
 // SPDX-FileCopyrightText: Copyright (C) 2026 Motlysuana and motly-auth-api contributors
-// SPDX-License-Identifier: GPL-3.0-only
+// SPDX-License-Identifier: AGPL-3.0-only
 
 package main
 
