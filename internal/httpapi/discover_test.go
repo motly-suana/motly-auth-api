@@ -139,3 +139,46 @@ func TestDiscoverV2ProxyValidatesInputAndPreservesSessionOnV2AuthReject(t *testi
 		t.Fatalf("expected empty collection on 403, got code=%d body=%s", rec.Code, rec.Body.String())
 	}
 }
+
+func TestDiscoverV2SkipsReadingLargeNon2xxBody(t *testing.T) {
+	largeBody := strings.Repeat("x", 64<<10)
+	v2 := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "text/html")
+		w.WriteHeader(http.StatusBadGateway)
+		_, _ = w.Write([]byte(largeBody))
+	}))
+	defer v2.Close()
+
+	st := store.New(10*time.Minute, 24*time.Hour)
+	sc, err := soundcloud.New(soundcloud.Config{
+		ClientID:     "server-app-cid-123",
+		ClientSecret: "secret",
+		WebClientID:  "ServerWebClientID1234567890AB",
+		RedirectURI:  "https://example.test/auth/callback",
+		AuthBase:     v2.URL,
+		APIBase:      v2.URL,
+		APIV2Base:    v2.URL,
+	}, st)
+	if err != nil {
+		t.Fatal(err)
+	}
+	app := New(&config.Config{}, st, sc, slog.New(slog.NewTextHandler(io.Discard, nil)))
+	handler := app.Routes()
+	sess, err := st.CreateSession("acc-tok", "ref-tok", time.Hour)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	for _, path := range []string{"/discover/selections", "/discover/play-history"} {
+		req := httptest.NewRequest(http.MethodGet, path, nil)
+		req.Header.Set("x-session-id", sess.ID)
+		rec := httptest.NewRecorder()
+		handler.ServeHTTP(rec, req)
+		if rec.Code != http.StatusBadGateway {
+			t.Fatalf("path=%s expected 502, got %d body=%s", path, rec.Code, rec.Body.String())
+		}
+		if rec.Body.Len() > 512 {
+			t.Fatalf("path=%s leaked upstream error body length=%d", path, rec.Body.Len())
+		}
+	}
+}

@@ -5,6 +5,7 @@ package httpapi
 
 import (
 	"encoding/json"
+	"io"
 	"net/http"
 	"net/url"
 	"regexp"
@@ -27,13 +28,14 @@ func (a *App) proxyV2JSON(w http.ResponseWriter, r *http.Request, s *store.Sessi
 		return
 	}
 	defer resp.Body.Close()
+	if resp.StatusCode < 200 || resp.StatusCode > 299 {
+		_, _ = io.Copy(io.Discard, io.LimitReader(resp.Body, 4<<10))
+		a.fail(w, &upstreamError{Status: resp.StatusCode, RetryAfter: resp.Header.Get("Retry-After")})
+		return
+	}
 	body, err := soundcloud.ReadBody(resp)
 	if err != nil {
 		a.fail(w, err)
-		return
-	}
-	if resp.StatusCode < 200 || resp.StatusCode > 299 {
-		a.fail(w, &upstreamError{Status: resp.StatusCode, RetryAfter: resp.Header.Get("Retry-After")})
 		return
 	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
@@ -79,17 +81,19 @@ func (a *App) discoverPlayHistory(w http.ResponseWriter, r *http.Request, s *sto
 		return
 	}
 	defer resp.Body.Close()
-	body, err := soundcloud.ReadBody(resp)
-	if err != nil {
-		a.fail(w, err)
-		return
-	}
 	if resp.StatusCode == http.StatusForbidden || resp.StatusCode == http.StatusNotFound {
+		_, _ = io.Copy(io.Discard, io.LimitReader(resp.Body, 4<<10))
 		writeJSON(w, http.StatusOK, map[string]any{"collection": []json.RawMessage{}})
 		return
 	}
 	if resp.StatusCode < 200 || resp.StatusCode > 299 {
+		_, _ = io.Copy(io.Discard, io.LimitReader(resp.Body, 4<<10))
 		a.fail(w, &upstreamError{Status: resp.StatusCode, RetryAfter: resp.Header.Get("Retry-After")})
+		return
+	}
+	body, err := soundcloud.ReadBody(resp)
+	if err != nil {
+		a.fail(w, err)
 		return
 	}
 	var obj struct {

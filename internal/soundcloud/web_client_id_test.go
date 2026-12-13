@@ -72,3 +72,69 @@ func TestWebClientIDCacheScrapesHydrationJSAndUsesNegativeCache(t *testing.T) {
 		t.Fatalf("override = %q err=%v", got, err)
 	}
 }
+
+func TestWebClientIDCacheLeaderCancelDoesNotPoisonNegativeCache(t *testing.T) {
+	started := make(chan struct{})
+	release := make(chan struct{})
+	var hits atomic.Int32
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if hits.Add(1) == 1 {
+			close(started)
+			<-release
+		}
+		_, _ = w.Write([]byte(`<script>window.__sc_hydration=[{"hydratable":"apiClient","data":{"id":"SingleFlightCID1234567890ABCD"}}];</script>`))
+	}))
+	defer srv.Close()
+
+	cache := newWebClientIDCache("", srv.URL, srv.Client())
+
+	leaderCtx, cancelLeader := context.WithCancel(context.Background())
+	leaderDone := make(chan error, 1)
+	go func() {
+		_, err := cache.Get(leaderCtx, false)
+		leaderDone <- err
+	}()
+
+	<-started
+	cancelLeader()
+	if err := <-leaderDone; err == nil {
+		t.Fatal("expected cancelled leader to return context error")
+	}
+
+	// Second caller joins the detached single-flight scrape and gets the fresh client_id once released.
+	waiterRes := make(chan string, 1)
+	waiterErr := make(chan error, 1)
+	go func() {
+		cid, err := cache.Get(context.Background(), false)
+		waiterRes <- cid
+		waiterErr <- err
+	}()
+
+	close(release)
+	if err := <-waiterErr; err != nil {
+		t.Fatalf("waiter should succeed instead of hitting negative cache: %v", err)
+	}
+	if cid := <-waiterRes; cid != "SingleFlightCID1234567890ABCD" {
+		t.Fatalf("unexpected waiter cid=%q", cid)
+	}
+	if hits.Load() != 1 {
+		t.Fatalf("expected exactly 1 upstream scrape, got %d", hits.Load())
+	}
+}
+
+type panicRoundTripper struct{}
+
+func (panicRoundTripper) RoundTrip(*http.Request) (*http.Response, error) {
+	panic("boom")
+}
+
+func TestWebClientIDCachePanicReleasesInflight(t *testing.T) {
+	cache := newWebClientIDCache("", "https://example.test", &http.Client{Transport: panicRoundTripper{}})
+	if _, err := cache.Get(context.Background(), false); err == nil {
+		t.Fatal("expected error after panicked scrape")
+	}
+	// Subsequent call must not deadlock (returns negative-cache error immediately).
+	if _, err := cache.Get(context.Background(), false); err == nil {
+		t.Fatal("expected immediate negative-cache error without deadlock")
+	}
+}

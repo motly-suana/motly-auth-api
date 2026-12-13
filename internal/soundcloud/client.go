@@ -377,13 +377,16 @@ func (c *Client) DoV2(ctx context.Context, s *store.Session, path string, q url.
 	if err != nil || resp.StatusCode != http.StatusUnauthorized {
 		return resp, err
 	}
+	// Release the upstream 401 connection before scraping (which can take up to 12s).
+	_, _ = io.Copy(io.Discard, io.LimitReader(resp.Body, 4<<10))
+	resp.Body.Close()
+	resp.Body = http.NoBody
+
 	// Retry once ONLY if scraping a fresh web client_id yields a different ID; reuse the same token.
 	freshCID, cidErr := c.webCID.Get(ctx, true)
 	if cidErr != nil || freshCID == "" || freshCID == webCID {
 		return resp, nil
 	}
-	_, _ = io.Copy(io.Discard, io.LimitReader(resp.Body, 4<<10))
-	resp.Body.Close()
 	return c.sendV2(ctx, token, freshCID, path, q)
 }
 
