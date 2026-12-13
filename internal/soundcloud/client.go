@@ -36,6 +36,7 @@ type Config struct {
 	RedirectURI  string
 	AuthBase     string
 	APIBase      string
+	APIV2Base    string // optional override for tests; defaults to https://api-v2.soundcloud.com
 }
 
 // TokenError is a non-200 response from the OAuth token endpoint.
@@ -60,13 +61,24 @@ type Client struct {
 	http     *http.Client
 	noFollow *http.Client
 	apiURL   *url.URL
+	apiV2URL *url.URL
 }
+
+const defaultAPIV2Base = "https://api-v2.soundcloud.com"
 
 // New builds a Client with pooled, timeout-bounded HTTP transports.
 func New(cfg Config, st *store.Store) (*Client, error) {
 	api, err := url.Parse(cfg.APIBase)
 	if err != nil || api.Host == "" {
 		return nil, fmt.Errorf("invalid API base URL %q", cfg.APIBase)
+	}
+	v2Raw := strings.TrimRight(cfg.APIV2Base, "/")
+	if v2Raw == "" {
+		v2Raw = defaultAPIV2Base
+	}
+	apiV2, err := url.Parse(v2Raw)
+	if err != nil || apiV2.Host == "" {
+		return nil, fmt.Errorf("invalid API v2 base URL %q", v2Raw)
 	}
 	tr := &http.Transport{
 		Proxy: http.ProxyFromEnvironment,
@@ -82,10 +94,11 @@ func New(cfg Config, st *store.Store) (*Client, error) {
 		ForceAttemptHTTP2:     true,
 	}
 	return &Client{
-		cfg:    cfg,
-		store:  st,
-		apiURL: api,
-		http:   &http.Client{Transport: tr, Timeout: 20 * time.Second},
+		cfg:      cfg,
+		store:    st,
+		apiURL:   api,
+		apiV2URL: apiV2,
+		http:     &http.Client{Transport: tr, Timeout: 20 * time.Second},
 		noFollow: &http.Client{
 			Transport:     tr,
 			Timeout:       15 * time.Second,
@@ -303,6 +316,49 @@ func (c *Client) Do(ctx context.Context, s *store.Session, r Request) (*http.Res
 		return nil, err
 	}
 	return c.send(ctx, token, r)
+}
+
+// DoV2 performs a best-effort authorised GET against api-v2.soundcloud.com (e.g. mixed-selections
+// and system-playlists) using the session's current OAuth token and server-side client_id.
+// Unlike Do(), a 401/403 from api-v2 NEVER calls forceRefresh or revokes the user's OAuth session.
+func (c *Client) DoV2(ctx context.Context, s *store.Session, path string, q url.Values) (*http.Response, error) {
+	if !strings.HasPrefix(path, "/") || strings.Contains(path, "..") {
+		return nil, errors.New("invalid api-v2 path")
+	}
+	params := url.Values{}
+	for k, vals := range q {
+		if strings.EqualFold(k, "client_id") {
+			continue
+		}
+		for _, v := range vals {
+			params.Add(k, v)
+		}
+	}
+	if c.cfg.ClientID != "" {
+		params.Set("client_id", c.cfg.ClientID)
+	}
+	target := strings.TrimRight(c.apiV2URL.String(), "/") + path
+	if len(params) > 0 {
+		target += "?" + params.Encode()
+	}
+	parsed, err := url.Parse(target)
+	if err != nil || parsed.Scheme != c.apiV2URL.Scheme || parsed.Host != c.apiV2URL.Host {
+		return nil, errors.New("refusing to send credentials to a non-SoundCloud v2 host")
+	}
+
+	token, err := c.freshToken(ctx, s)
+	if err != nil {
+		return nil, err
+	}
+	req, err := http.NewRequestWithContext(ctx, http.MethodGet, target, nil)
+	if err != nil {
+		return nil, err
+	}
+	req.Header.Set("Authorization", "OAuth "+token)
+	req.Header.Set("Accept", "application/json, text/javascript, */*; q=0.01")
+	req.Header.Set("Origin", "https://soundcloud.com")
+	req.Header.Set("Referer", "https://soundcloud.com/")
+	return c.http.Do(req)
 }
 
 // ReadBody reads at most maxResponseBody bytes of an upstream response.
