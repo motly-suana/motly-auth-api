@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: Copyright (C) 2026 Motlysuana and motly-auth-api contributors
+// SPDX-License-Identifier: GPL-3.0-only
+
 // Package ratelimit provides a small in-memory token-bucket limiter keyed by string.
 package ratelimit
 

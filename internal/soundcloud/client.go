@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: Copyright (C) 2026 Motlysuana and motly-auth-api contributors
+// SPDX-License-Identifier: GPL-3.0-only
+
 // Package soundcloud talks to SoundCloud's official OAuth 2.1 (PKCE) and REST API on behalf of
 // stored sessions, transparently refreshing single-use refresh tokens.
 package soundcloud

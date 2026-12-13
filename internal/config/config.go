@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: Copyright (C) 2026 Motlysuana and motly-auth-api contributors
+// SPDX-License-Identifier: GPL-3.0-only
+
 // Package config loads and validates runtime configuration from environment variables.
 package config
 
