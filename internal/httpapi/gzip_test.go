@@ -132,4 +132,31 @@ func TestGzipRejectsQZeroSkipsRangeAndDoesNotCommitStatusOnPanic(t *testing.T) {
 	if tRec.Header().Get("Content-Encoding") != "" {
 		t.Fatalf("expected tiny known Content-Length to skip gzip, got %q", tRec.Header().Get("Content-Encoding"))
 	}
+
+	// writeJSON sets Content-Length so tiny status polls bypass the gzip writer pool,
+	// while larger JSON payloads (>= minGzipContentLength) still compress cleanly.
+	smallJSON := gzipMiddleware(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
+		writeJSON(w, http.StatusOK, map[string]string{"status": "pending"})
+	}))
+	sReq := httptest.NewRequest(http.MethodGet, "/auth/login/status", nil)
+	sReq.Header.Set("Accept-Encoding", "gzip")
+	sRec := httptest.NewRecorder()
+	smallJSON.ServeHTTP(sRec, sReq)
+	if sRec.Header().Get("Content-Encoding") != "" {
+		t.Fatalf("expected tiny writeJSON response to skip gzip, got %q", sRec.Header().Get("Content-Encoding"))
+	}
+	if sRec.Header().Get("Content-Length") == "" {
+		t.Fatalf("expected writeJSON to set Content-Length")
+	}
+
+	bigJSON := gzipMiddleware(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
+		writeJSON(w, http.StatusOK, map[string]string{"payload": strings.Repeat("motly-", 80)})
+	}))
+	bReq := httptest.NewRequest(http.MethodGet, "/me", nil)
+	bReq.Header.Set("Accept-Encoding", "gzip")
+	bRec := httptest.NewRecorder()
+	bigJSON.ServeHTTP(bRec, bReq)
+	if bRec.Header().Get("Content-Encoding") != "gzip" {
+		t.Fatalf("expected large writeJSON response to be gzipped, got %q", bRec.Header().Get("Content-Encoding"))
+	}
 }

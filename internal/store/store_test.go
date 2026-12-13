@@ -118,3 +118,49 @@ func TestCursorCacheIsBounded(t *testing.T) {
 		t.Fatalf("cursor cache grew to %d", n)
 	}
 }
+
+func TestTouchIntervalAndDirtyChannels(t *testing.T) {
+	st := New(10*time.Minute, 90*24*time.Hour)
+	now := time.Unix(1_700_000_000, 0)
+	st.now = func() time.Time { return now }
+
+	if got := st.touchRefreshInterval(); got != touchPersistInterval {
+		t.Fatalf("touchRefreshInterval = %v, want %v", got, touchPersistInterval)
+	}
+
+	sess, err := st.CreateSession("acc", "ref", time.Hour)
+	if err != nil {
+		t.Fatal(err)
+	}
+	// CreateSession signals immediate flush.
+	select {
+	case <-st.flushCh:
+	default:
+		t.Fatal("CreateSession should signal immediate flushCh")
+	}
+	st.dirty.Store(false)
+
+	// Touch before 12h does not mark dirty.
+	now = now.Add(2 * time.Hour)
+	st.Touch(sess)
+	if st.dirty.Load() {
+		t.Fatal("Touch within 12h interval should not mark store dirty")
+	}
+
+	// Touch after 12h marks dirty on debounceCh (not immediate flushCh).
+	now = now.Add(11 * time.Hour)
+	st.Touch(sess)
+	if !st.dirty.Load() {
+		t.Fatal("Touch past 12h interval should mark store dirty")
+	}
+	select {
+	case <-st.debounceCh:
+	default:
+		t.Fatal("Touch should schedule coalesced debounceCh flush")
+	}
+	select {
+	case <-st.flushCh:
+		t.Fatal("Touch should not trigger immediate flushCh")
+	default:
+	}
+}

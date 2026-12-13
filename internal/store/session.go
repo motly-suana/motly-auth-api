@@ -19,11 +19,12 @@ type Session struct {
 
 	refreshMu sync.Mutex
 
-	mu      sync.RWMutex
-	access  string
-	refresh string
-	expires time.Time
-	lastUse time.Time
+	mu          sync.RWMutex
+	access      string
+	refresh     string
+	expires     time.Time
+	lastUse     time.Time
+	lastPersist time.Time
 
 	curMu   sync.Mutex
 	cursors map[string]string
@@ -31,13 +32,14 @@ type Session struct {
 
 func newSession(id, access, refresh string, expires, created, lastUse time.Time) *Session {
 	return &Session{
-		ID:        id,
-		CreatedAt: created,
-		access:    access,
-		refresh:   refresh,
-		expires:   expires,
-		lastUse:   lastUse,
-		cursors:   make(map[string]string),
+		ID:          id,
+		CreatedAt:   created,
+		access:      access,
+		refresh:     refresh,
+		expires:     expires,
+		lastUse:     lastUse,
+		lastPersist: lastUse,
+		cursors:     make(map[string]string),
 	}
 }
 
@@ -68,13 +70,17 @@ func (s *Session) LastUsed() time.Time {
 	return s.lastUse
 }
 
-// touch sets lastUse to now and returns the previous value.
-func (s *Session) touch(now time.Time) time.Time {
+// touch updates lastUse and returns true at most once per persistInterval since the last
+// persisted timestamp, advancing lastPersist under the lock to prevent duplicate writes.
+func (s *Session) touch(now time.Time, persistInterval time.Duration) bool {
 	s.mu.Lock()
 	defer s.mu.Unlock()
-	prev := s.lastUse
 	s.lastUse = now
-	return prev
+	if now.Sub(s.lastPersist) >= persistInterval {
+		s.lastPersist = now
+		return true
+	}
+	return false
 }
 
 // Cursor returns a cached SoundCloud pagination cursor (next_href) for key.

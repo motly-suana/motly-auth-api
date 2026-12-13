@@ -23,41 +23,49 @@ func RegisterRoutes(mux *http.ServeMux) {
 		panic(err)
 	}
 	assetServer := http.FileServerFS(assetsFS)
+	precomp := newPrecompressedStore(files)
 	ghFeed := newGitHubFeed()
+
+	serveEmbedded := func(w http.ResponseWriter, r *http.Request, name string) {
+		if precomp.serveGzip(w, r, name) {
+			return
+		}
+		http.ServeFileFS(w, r, files, name)
+	}
 
 	mux.HandleFunc("GET /api/github-stats", ghFeed.handleStats)
 	mux.HandleFunc("GET /assets/star-history.svg", ghFeed.handleStarHistorySVG)
 
 	mux.HandleFunc("GET /{$}", func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Cache-Control", "no-cache")
-		http.ServeFileFS(w, r, files, "index.html")
+		serveEmbedded(w, r, "index.html")
 	})
 
 	mux.HandleFunc("GET /privacy", func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Cache-Control", "no-cache")
-		http.ServeFileFS(w, r, files, "privacy.html")
+		serveEmbedded(w, r, "privacy.html")
 	})
 
 	mux.HandleFunc("GET /terms", func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Cache-Control", "no-cache")
-		http.ServeFileFS(w, r, files, "terms.html")
+		serveEmbedded(w, r, "terms.html")
 	})
 
 	mux.HandleFunc("GET /code-signing", func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Cache-Control", "no-cache")
-		http.ServeFileFS(w, r, files, "code-signing.html")
+		serveEmbedded(w, r, "code-signing.html")
 	})
 
 	mux.HandleFunc("GET /install.sh", func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Content-Type", "text/plain; charset=utf-8")
 		w.Header().Set("Cache-Control", "no-cache")
-		http.ServeFileFS(w, r, files, "install.sh")
+		serveEmbedded(w, r, "install.sh")
 	})
 
 	mux.HandleFunc("GET /install.ps1", func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Content-Type", "text/plain; charset=utf-8")
 		w.Header().Set("Cache-Control", "no-cache")
-		http.ServeFileFS(w, r, files, "install.ps1")
+		serveEmbedded(w, r, "install.ps1")
 	})
 
 	mux.Handle("GET /assets/", http.StripPrefix("/assets/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
@@ -73,6 +81,9 @@ func RegisterRoutes(mux *http.ServeMux) {
 			w.Header().Set("CDN-Cache-Control", "no-cache")
 		} else {
 			w.Header().Set("Cache-Control", "public, max-age=86400")
+		}
+		if precomp.serveGzip(w, r, "assets/"+clean) {
+			return
 		}
 		assetServer.ServeHTTP(w, r)
 	})))

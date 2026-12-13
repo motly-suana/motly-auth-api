@@ -24,7 +24,12 @@ const (
 	StatusExpired    = "expired"
 )
 
-const maxPendingLogins = 5000
+const (
+	maxPendingLogins     = 5000
+	touchPersistInterval = 12 * time.Hour
+	maxAsyncTouchPersist = 8
+	dirtyDebounceWindow  = 2 * time.Second
+)
 
 // ErrTooManyLogins is returned when too many sign-in requests are pending at once.
 var ErrTooManyLogins = errors.New("too many pending sign-in requests")
@@ -51,6 +56,8 @@ type Store struct {
 	logins     map[string]*login
 	dirty      atomic.Bool
 	flushCh    chan struct{}
+	debounceCh chan struct{}
+	touchSem   chan struct{}
 	key        [32]byte
 	remote     RemoteBackend
 	loginTTL   time.Duration
@@ -64,6 +71,8 @@ func New(loginTTL, sessionTTL time.Duration) *Store {
 		sessions:   make(map[string]*Session),
 		logins:     make(map[string]*login),
 		flushCh:    make(chan struct{}, 1),
+		debounceCh: make(chan struct{}, 1),
+		touchSem:   make(chan struct{}, maxAsyncTouchPersist),
 		loginTTL:   loginTTL,
 		sessionTTL: sessionTTL,
 		now:        time.Now,
@@ -78,8 +87,17 @@ func (s *Store) ConfigurePersistence(key [32]byte, remote RemoteBackend) {
 	s.mu.Unlock()
 }
 
-// MarkDirty flags that persistent state changed and wakes the background disk flusher.
+// MarkDirty flags that persistent state changed and schedules a coalesced disk flush.
 func (s *Store) MarkDirty() {
+	s.dirty.Store(true)
+	select {
+	case s.debounceCh <- struct{}{}:
+	default:
+	}
+}
+
+// MarkDirtyImmediate flags that critical token state changed and wakes the disk flusher immediately.
+func (s *Store) MarkDirtyImmediate() {
 	s.dirty.Store(true)
 	select {
 	case s.flushCh <- struct{}{}:
@@ -91,7 +109,11 @@ func (s *Store) MarkDirty() {
 // configured, writes the encrypted session right away so rotated single-use refresh tokens
 // are never lost on sudden restarts.
 func (s *Store) PersistSession(ctx context.Context, sess *Session) error {
-	s.MarkDirty()
+	s.MarkDirtyImmediate()
+	return s.persistSessionRemote(ctx, sess)
+}
+
+func (s *Store) persistSessionRemote(ctx context.Context, sess *Session) error {
 	s.mu.RLock()
 	remote, key := s.remote, s.key
 	s.mu.RUnlock()
@@ -398,13 +420,37 @@ func (s *Store) ReloadSession(ctx context.Context, sess *Session, staleAccess st
 	return false
 }
 
-// Touch records activity on a session; refreshes TTLs on persistent stores at most about once an hour.
+func (s *Store) touchRefreshInterval() time.Duration {
+	if s.sessionTTL > 0 && s.sessionTTL/4 < touchPersistInterval {
+		if quarter := s.sessionTTL / 4; quarter > 0 {
+			return quarter
+		}
+	}
+	return touchPersistInterval
+}
+
+// Touch records activity on a session; refreshes TTLs on persistent stores asynchronously
+// at most about once every 12 hours (or sessionTTL/4 for shorter TTLs) without blocking requests.
 func (s *Store) Touch(sess *Session) {
 	now := s.now()
-	if now.Sub(sess.touch(now)) > time.Hour {
-		pctx, cancel := context.WithTimeout(context.Background(), 4*time.Second)
-		defer cancel()
-		_ = s.PersistSession(pctx, sess)
+	if sess.touch(now, s.touchRefreshInterval()) {
+		s.MarkDirty()
+		s.mu.RLock()
+		hasRemote := s.remote != nil
+		s.mu.RUnlock()
+		if !hasRemote {
+			return
+		}
+		select {
+		case s.touchSem <- struct{}{}:
+			go func() {
+				defer func() { <-s.touchSem }()
+				pctx, cancel := context.WithTimeout(context.Background(), 4*time.Second)
+				defer cancel()
+				_ = s.persistSessionRemote(pctx, sess)
+			}()
+		default:
+		}
 	}
 }
 
@@ -414,7 +460,7 @@ func (s *Store) DeleteSession(id string) {
 	delete(s.sessions, id)
 	remote := s.remote
 	s.mu.Unlock()
-	s.MarkDirty()
+	s.MarkDirtyImmediate()
 	if remote != nil {
 		dctx, cancel := context.WithTimeout(context.Background(), 4*time.Second)
 		defer cancel()

@@ -4,7 +4,9 @@
 package web
 
 import (
+	"compress/gzip"
 	"encoding/json"
+	"io"
 	"net/http"
 	"net/http/httptest"
 	"strings"
@@ -241,5 +243,70 @@ func TestLandingAndStaticAssets(t *testing.T) {
 				t.Errorf("%s: empty value for key %q", langPath, k)
 			}
 		}
+	}
+}
+
+func TestPrecompressedStaticAssets(t *testing.T) {
+	mux := http.NewServeMux()
+	RegisterRoutes(mux)
+
+	for _, tc := range []struct {
+		path string
+		want string
+	}{
+		{"/", "SoundCloud, without the browser."},
+		{"/assets/app.css", "@layer reset"},
+		{"/assets/app.js", "applyLang"},
+		{"/assets/i18n/de.json", "SoundCloud, ganz ohne Browser."},
+		{"/install.sh", "SHA256SUMS.txt"},
+	} {
+		req := httptest.NewRequest(http.MethodGet, tc.path, nil)
+		req.Header.Set("Accept-Encoding", "gzip, deflate")
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, req)
+
+		if rec.Code != http.StatusOK {
+			t.Fatalf("%s: status=%d, want 200", tc.path, rec.Code)
+		}
+		if got := rec.Header().Get("Content-Encoding"); got != "gzip" {
+			t.Fatalf("%s: Content-Encoding=%q, want gzip", tc.path, got)
+		}
+		etag := rec.Header().Get("ETag")
+		if etag == "" {
+			t.Fatalf("%s: expected non-empty ETag", tc.path)
+		}
+		if !strings.Contains(rec.Header().Get("Vary"), "Accept-Encoding") {
+			t.Fatalf("%s: expected Vary: Accept-Encoding", tc.path)
+		}
+
+		gr, err := gzip.NewReader(rec.Body)
+		if err != nil {
+			t.Fatalf("%s: gzip.NewReader: %v", tc.path, err)
+		}
+		body, err := io.ReadAll(gr)
+		_ = gr.Close()
+		if err != nil || !strings.Contains(string(body), tc.want) {
+			t.Fatalf("%s: decompressed body missing %q (err=%v)", tc.path, tc.want, err)
+		}
+
+		// Conditional GET with matching ETag returns 304 Not Modified.
+		req304 := httptest.NewRequest(http.MethodGet, tc.path, nil)
+		req304.Header.Set("Accept-Encoding", "gzip")
+		req304.Header.Set("If-None-Match", etag)
+		rec304 := httptest.NewRecorder()
+		mux.ServeHTTP(rec304, req304)
+		if rec304.Code != http.StatusNotModified {
+			t.Fatalf("%s: If-None-Match status=%d, want 304", tc.path, rec304.Code)
+		}
+	}
+
+	// Range requests bypass precompressed gzip and fall back to uncompressed ServeFileFS.
+	reqRange := httptest.NewRequest(http.MethodGet, "/assets/app.js", nil)
+	reqRange.Header.Set("Accept-Encoding", "gzip")
+	reqRange.Header.Set("Range", "bytes=0-15")
+	recRange := httptest.NewRecorder()
+	mux.ServeHTTP(recRange, reqRange)
+	if recRange.Code != http.StatusPartialContent || recRange.Header().Get("Content-Encoding") != "" {
+		t.Fatalf("range request should bypass precompressed gzip: code=%d enc=%q", recRange.Code, recRange.Header().Get("Content-Encoding"))
 	}
 }

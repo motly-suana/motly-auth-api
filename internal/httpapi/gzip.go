@@ -10,6 +10,8 @@ import (
 	"strconv"
 	"strings"
 	"sync"
+
+	"github.com/motly-suana/motly-auth-api/internal/web"
 )
 
 const minGzipContentLength = 256
@@ -44,25 +46,7 @@ func gzipMiddleware(next http.Handler) http.Handler {
 }
 
 func acceptsGzip(header string) bool {
-	for _, part := range strings.Split(header, ",") {
-		enc := strings.TrimSpace(part)
-		name, params, hasParams := strings.Cut(enc, ";")
-		if !strings.EqualFold(strings.TrimSpace(name), "gzip") {
-			continue
-		}
-		if hasParams {
-			for _, p := range strings.Split(params, ";") {
-				k, v, ok := strings.Cut(strings.TrimSpace(p), "=")
-				if ok && strings.EqualFold(strings.TrimSpace(k), "q") {
-					if q, err := strconv.ParseFloat(strings.TrimSpace(v), 64); err == nil && q <= 0 {
-						return false
-					}
-				}
-			}
-		}
-		return true
-	}
-	return false
+	return web.AcceptsGzip(header)
 }
 
 func isCompressibleContentType(ct string) bool {
