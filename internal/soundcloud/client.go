@@ -31,12 +31,14 @@ var ErrSessionRevoked = errors.New("soundcloud session revoked")
 
 // Config is the subset of server configuration this package needs.
 type Config struct {
-	ClientID     string
-	ClientSecret string
-	RedirectURI  string
-	AuthBase     string
-	APIBase      string
-	APIV2Base    string // optional override for tests; defaults to https://api-v2.soundcloud.com
+	ClientID      string
+	ClientSecret  string
+	WebClientID   string // optional SC_WEB_CLIENT_ID override for api-v2 Discover calls
+	RedirectURI   string
+	AuthBase      string
+	APIBase       string
+	APIV2Base     string // optional override for tests; defaults to https://api-v2.soundcloud.com
+	WebScrapeBase string // optional override for tests; defaults to https://soundcloud.com
 }
 
 // TokenError is a non-200 response from the OAuth token endpoint.
@@ -62,6 +64,7 @@ type Client struct {
 	noFollow *http.Client
 	apiURL   *url.URL
 	apiV2URL *url.URL
+	webCID   *webClientIDCache
 }
 
 const defaultAPIV2Base = "https://api-v2.soundcloud.com"
@@ -93,17 +96,19 @@ func New(cfg Config, st *store.Store) (*Client, error) {
 		ExpectContinueTimeout: 1 * time.Second,
 		ForceAttemptHTTP2:     true,
 	}
+	noFollow := &http.Client{
+		Transport:     tr,
+		Timeout:       15 * time.Second,
+		CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse },
+	}
 	return &Client{
 		cfg:      cfg,
 		store:    st,
 		apiURL:   api,
 		apiV2URL: apiV2,
 		http:     &http.Client{Transport: tr, Timeout: 20 * time.Second},
-		noFollow: &http.Client{
-			Transport:     tr,
-			Timeout:       15 * time.Second,
-			CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse },
-		},
+		noFollow: noFollow,
+		webCID:   newWebClientIDCache(cfg.WebClientID, cfg.WebScrapeBase, noFollow),
 	}, nil
 }
 
@@ -318,13 +323,7 @@ func (c *Client) Do(ctx context.Context, s *store.Session, r Request) (*http.Res
 	return c.send(ctx, token, r)
 }
 
-// DoV2 performs a best-effort authorised GET against api-v2.soundcloud.com (e.g. mixed-selections
-// and system-playlists) using the session's current OAuth token and server-side client_id.
-// Unlike Do(), a 401/403 from api-v2 NEVER calls forceRefresh or revokes the user's OAuth session.
-func (c *Client) DoV2(ctx context.Context, s *store.Session, path string, q url.Values) (*http.Response, error) {
-	if !strings.HasPrefix(path, "/") || strings.Contains(path, "..") {
-		return nil, errors.New("invalid api-v2 path")
-	}
+func (c *Client) sendV2(ctx context.Context, token, webCID, path string, q url.Values) (*http.Response, error) {
 	params := url.Values{}
 	for k, vals := range q {
 		if strings.EqualFold(k, "client_id") {
@@ -334,8 +333,8 @@ func (c *Client) DoV2(ctx context.Context, s *store.Session, path string, q url.
 			params.Add(k, v)
 		}
 	}
-	if c.cfg.ClientID != "" {
-		params.Set("client_id", c.cfg.ClientID)
+	if webCID != "" {
+		params.Set("client_id", webCID)
 	}
 	target := strings.TrimRight(c.apiV2URL.String(), "/") + path
 	if len(params) > 0 {
@@ -346,10 +345,6 @@ func (c *Client) DoV2(ctx context.Context, s *store.Session, path string, q url.
 		return nil, errors.New("refusing to send credentials to a non-SoundCloud v2 host")
 	}
 
-	token, err := c.freshToken(ctx, s)
-	if err != nil {
-		return nil, err
-	}
 	req, err := http.NewRequestWithContext(ctx, http.MethodGet, target, nil)
 	if err != nil {
 		return nil, err
@@ -358,7 +353,38 @@ func (c *Client) DoV2(ctx context.Context, s *store.Session, path string, q url.
 	req.Header.Set("Accept", "application/json, text/javascript, */*; q=0.01")
 	req.Header.Set("Origin", "https://soundcloud.com")
 	req.Header.Set("Referer", "https://soundcloud.com/")
+	req.Header.Set("User-Agent", webScrapeUA)
 	return c.http.Do(req)
+}
+
+// DoV2 performs a best-effort authorised GET against api-v2.soundcloud.com (e.g. mixed-selections,
+// system-playlists, play-history) using the session's current OAuth token and SoundCloud's
+// public Web client_id (cached & refreshed once on 401). Unlike Do(), a 401/403 from api-v2
+// NEVER calls forceRefresh or revokes the user's OAuth session.
+func (c *Client) DoV2(ctx context.Context, s *store.Session, path string, q url.Values) (*http.Response, error) {
+	if !strings.HasPrefix(path, "/") || strings.Contains(path, "..") {
+		return nil, errors.New("invalid api-v2 path")
+	}
+	token, err := c.freshToken(ctx, s)
+	if err != nil {
+		return nil, err
+	}
+	webCID, err := c.webCID.Get(ctx, false)
+	if err != nil {
+		return nil, err
+	}
+	resp, err := c.sendV2(ctx, token, webCID, path, q)
+	if err != nil || resp.StatusCode != http.StatusUnauthorized {
+		return resp, err
+	}
+	// Retry once ONLY if scraping a fresh web client_id yields a different ID; reuse the same token.
+	freshCID, cidErr := c.webCID.Get(ctx, true)
+	if cidErr != nil || freshCID == "" || freshCID == webCID {
+		return resp, nil
+	}
+	_, _ = io.Copy(io.Discard, io.LimitReader(resp.Body, 4<<10))
+	resp.Body.Close()
+	return c.sendV2(ctx, token, freshCID, path, q)
 }
 
 // ReadBody reads at most maxResponseBody bytes of an upstream response.

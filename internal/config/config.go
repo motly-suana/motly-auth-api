@@ -53,6 +53,7 @@ type Config struct {
 	PublicBaseURL      string
 	ClientID           string
 	ClientSecret       string
+	WebClientID        string // optional SC_WEB_CLIENT_ID override for api-v2 Discover calls
 	SessionSecret      string // empty when omitted (store will use DATA_DIR/.master.key or derived key)
 	SessionKey         [32]byte
 	DataDir            string
@@ -101,6 +102,7 @@ func Load(getenv func(string) string) (*Config, error) {
 		Addr:               ":" + get("PORT", DefaultPort),
 		ClientID:           get("SC_CLIENT_ID", ""),
 		ClientSecret:       get("SC_CLIENT_SECRET", ""),
+		WebClientID:        get("SC_WEB_CLIENT_ID", ""),
 		SessionSecret:      get("SESSION_SECRET", ""),
 		DataDir:            get("DATA_DIR", ""),
 		UpstashURL:         strings.TrimRight(get("UPSTASH_REDIS_REST_URL", ""), "/"),

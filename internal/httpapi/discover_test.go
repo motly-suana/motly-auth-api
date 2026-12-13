@@ -28,7 +28,11 @@ func TestDiscoverV2ProxyValidatesInputAndPreservesSessionOnV2AuthReject(t *testi
 		w.Header().Set("Content-Type", "application/json")
 		w.WriteHeader(v2Status)
 		if v2Status == http.StatusOK {
-			_, _ = w.Write([]byte(`{"collection":[{"title":"More of what you like"}]}`))
+			if r.URL.Path == "/me/play-history/tracks" {
+				_, _ = w.Write([]byte(`{"collection":[{"track":{"id":101,"title":"Recent Track"}}],"next_href":"https://api-v2.soundcloud.com/secret-cursor"}`))
+			} else {
+				_, _ = w.Write([]byte(`{"collection":[{"title":"More of what you like"}]}`))
+			}
 		} else {
 			_, _ = w.Write([]byte(`{"error":"unauthorized"}`))
 		}
@@ -37,8 +41,9 @@ func TestDiscoverV2ProxyValidatesInputAndPreservesSessionOnV2AuthReject(t *testi
 
 	st := store.New(10*time.Minute, 24*time.Hour)
 	sc, err := soundcloud.New(soundcloud.Config{
-		ClientID:     "server-cid-123",
+		ClientID:     "server-app-cid-123",
 		ClientSecret: "secret",
+		WebClientID:  "ServerWebClientID1234567890AB",
 		RedirectURI:  "https://example.test/auth/callback",
 		AuthBase:     v2.URL,
 		APIBase:      v2.URL,
@@ -66,8 +71,8 @@ func TestDiscoverV2ProxyValidatesInputAndPreservesSessionOnV2AuthReject(t *testi
 	if gotPath != "/mixed-selections" || gotAuth != "OAuth acc-tok" {
 		t.Fatalf("unexpected upstream call: path=%q auth=%q", gotPath, gotAuth)
 	}
-	if !strings.Contains(gotQuery, "client_id=server-cid-123") || strings.Contains(gotQuery, "evil") {
-		t.Fatalf("expected server-side client_id only, got query=%q", gotQuery)
+	if !strings.Contains(gotQuery, "client_id=ServerWebClientID1234567890AB") || strings.Contains(gotQuery, "evil") || strings.Contains(gotQuery, "server-app-cid") {
+		t.Fatalf("expected server-side Web client_id only, got query=%q", gotQuery)
 	}
 	if !strings.Contains(gotQuery, "limit=16") || !strings.Contains(gotQuery, "app_locale=vi") {
 		t.Fatalf("expected clamped limit=16 & app_locale=vi, got query=%q", gotQuery)
@@ -110,5 +115,27 @@ func TestDiscoverV2ProxyValidatesInputAndPreservesSessionOnV2AuthReject(t *testi
 	}
 	if _, ok := st.GetSession(sess.ID); !ok {
 		t.Fatal("api-v2 401 must NEVER revoke or delete the user's OAuth session")
+	}
+
+	// 5. /discover/play-history strips next_href, clamps limit, and turns 403 into empty collection.
+	v2Status = http.StatusOK
+	req = httptest.NewRequest(http.MethodGet, "/discover/play-history?limit=999", nil)
+	req.Header.Set("x-session-id", sess.ID)
+	rec = httptest.NewRecorder()
+	handler.ServeHTTP(rec, req)
+	if rec.Code != http.StatusOK || !strings.Contains(rec.Body.String(), "Recent Track") || strings.Contains(rec.Body.String(), "next_href") {
+		t.Fatalf("unexpected play-history response: code=%d body=%s", rec.Code, rec.Body.String())
+	}
+	if !strings.Contains(gotQuery, "limit=50") {
+		t.Fatalf("expected limit clamped to 50, got query=%q", gotQuery)
+	}
+
+	v2Status = http.StatusForbidden
+	req = httptest.NewRequest(http.MethodGet, "/discover/play-history", nil)
+	req.Header.Set("x-session-id", sess.ID)
+	rec = httptest.NewRecorder()
+	handler.ServeHTTP(rec, req)
+	if rec.Code != http.StatusOK || strings.TrimSpace(rec.Body.String()) != `{"collection":[]}` {
+		t.Fatalf("expected empty collection on 403, got code=%d body=%s", rec.Code, rec.Body.String())
 	}
 }
