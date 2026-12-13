@@ -73,6 +73,7 @@ func main() {
 	sc, err := soundcloud.New(soundcloud.Config{
 		ClientID:     cfg.ClientID,
 		ClientSecret: cfg.ClientSecret,
+		WebClientID:  cfg.WebClientID,
 		RedirectURI:  cfg.RedirectURI(),
 		AuthBase:     cfg.AuthBaseURL,
 		APIBase:      cfg.APIBaseURL,

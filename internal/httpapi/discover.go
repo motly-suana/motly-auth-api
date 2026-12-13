@@ -4,6 +4,7 @@
 package httpapi
 
 import (
+	"encoding/json"
 	"net/http"
 	"net/url"
 	"regexp"
@@ -62,4 +63,47 @@ func (a *App) discoverSystemPlaylist(w http.ResponseWriter, r *http.Request, s *
 		return
 	}
 	a.proxyV2JSON(w, r, s, "/system-playlists/"+url.PathEscape(urn), nil)
+}
+
+// discoverPlayHistory fetches recent listening history from api-v2/me/play-history/tracks
+// (capped at 50 entries, stripping next_href). Best-effort: upstream 403/404 returns an
+// empty collection without revoking the user's OAuth session.
+func (a *App) discoverPlayHistory(w http.ResponseWriter, r *http.Request, s *store.Session) {
+	limit := clampInt(r.URL.Query().Get("limit"), 50, 1, 50)
+	resp, err := a.SC.DoV2(r.Context(), s, "/me/play-history/tracks", url.Values{
+		"limit":               {strconv.Itoa(limit)},
+		"linked_partitioning": {"1"},
+	})
+	if err != nil {
+		a.fail(w, err)
+		return
+	}
+	defer resp.Body.Close()
+	body, err := soundcloud.ReadBody(resp)
+	if err != nil {
+		a.fail(w, err)
+		return
+	}
+	if resp.StatusCode == http.StatusForbidden || resp.StatusCode == http.StatusNotFound {
+		writeJSON(w, http.StatusOK, map[string]any{"collection": []json.RawMessage{}})
+		return
+	}
+	if resp.StatusCode < 200 || resp.StatusCode > 299 {
+		a.fail(w, &upstreamError{Status: resp.StatusCode, RetryAfter: resp.Header.Get("Retry-After")})
+		return
+	}
+	var obj struct {
+		Collection []json.RawMessage `json:"collection"`
+	}
+	if err := json.Unmarshal(body, &obj); err != nil {
+		writeJSON(w, http.StatusOK, map[string]any{"collection": []json.RawMessage{}})
+		return
+	}
+	if obj.Collection == nil {
+		obj.Collection = []json.RawMessage{}
+	}
+	if len(obj.Collection) > limit {
+		obj.Collection = obj.Collection[:limit]
+	}
+	writeJSON(w, http.StatusOK, map[string]any{"collection": obj.Collection})
 }
