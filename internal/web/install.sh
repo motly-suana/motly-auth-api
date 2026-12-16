@@ -9,8 +9,8 @@ REPO_BASE="https://github.com/motly-suana/MotlySCL"
 TAG="${1:-${MOTLY_VERSION:-}}"
 
 if [ -n "$TAG" ]; then
-  if ! printf '%s\n' "$TAG" | grep -Eq '^v[0-9]+\.[0-9]+\.[0-9]+$'; then
-    echo "ERROR: Invalid version tag '$TAG' (expected vX.Y.Z)." >&2
+  if ! printf '%s\n' "$TAG" | grep -Eq '^v[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$'; then
+    echo "ERROR: Invalid version tag '$TAG' (expected vX.Y.Z or vX.Y.Z-rc.N)." >&2
     exit 2
   fi
   DOWNLOAD_BASE="$REPO_BASE/releases/download/$TAG"

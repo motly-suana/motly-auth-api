@@ -17,8 +17,8 @@ if (-not [Environment]::Is64BitOperatingSystem) {
 
 $RepoBase = 'https://github.com/motly-suana/MotlySCL'
 if ($Tag) {
-  if ($Tag -notmatch '^v\d+\.\d+\.\d+$') {
-    throw "Invalid version tag '$Tag' (expected vX.Y.Z)."
+  if ($Tag -notmatch '^v\d+\.\d+\.\d+(-[0-9A-Za-z.-]+)?$') {
+    throw "Invalid version tag '$Tag' (expected vX.Y.Z or vX.Y.Z-rc.N)."
   }
   $DownloadBase = "$RepoBase/releases/download/$Tag"
 } else {
