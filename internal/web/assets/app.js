@@ -66,10 +66,10 @@
       stats_heading: "Key measurements",
       stat_tray: "Playing (Minimized to Tray) \u00b7 0% CPU",
       stat_play: "Playing (Window Open) \u00b7 under 50 MB",
-      stat_exe: "Windows .exe (Installer 5.50 MiB \u00b7 .deb 5.09 MiB \u00b7 AppImage 9.07 MiB \u00b7 macOS .dmg 12.12 MiB)",
+      stat_exe: "Windows .exe (Installer 5.64 MiB \u00b7 .deb 5.09 MiB \u00b7 AppImage 9.07 MiB \u00b7 macOS .dmg 12.12 MiB)",
       stat_audio: "AAC 256k \u00b7 Opus \u00b7 HLS Audio",
       stats_note:
-        "RAM & CPU measured via Windows 11 Task Manager (Memory column / Private Working Set, v1.8.2 captures: 3.9 MB Playing Minimized to Tray, 34.9 MB Playing Window Open, 0% CPU); v1.9.0-rc.2 builds ship Windows per-user Inno Setup installer (5.50 MiB) & portable MSVC .exe (11.86 MiB), Linux x86_64 AppImage (9.07 MiB) + native .deb (5.09 MiB) & .rpm (5.17 MiB, GLIBC 2.31+), and macOS 11+ Universal .dmg / .zip (12.12 MiB / 11.26 MiB) with multi-shelf Discover, List/Grid/Wave layouts, Dual-Auth Web Boost, Infinite Scroll Likes, Windows Taskbar media buttons, 17 performance toggles, and published SHA256SUMS.txt.",
+        "RAM & CPU measured via Windows 11 Task Manager (Memory column / Private Working Set, v1.8.2 captures: 3.9 MB Playing Minimized to Tray, 34.9 MB Playing Window Open, 0% CPU); v1.9.0-rc.2 builds ship Windows per-user Inno Setup installer (5.64 MiB) & portable MSVC .exe (11.86 MiB), Linux x86_64 AppImage (9.07 MiB) + native .deb (5.09 MiB) & .rpm (5.17 MiB, GLIBC 2.31+), and macOS 11+ Universal .dmg / .zip (12.12 MiB / 11.26 MiB) with multi-shelf Discover, List/Grid/Wave layouts, Dual-Auth Web Boost, Infinite Scroll Likes, Windows Taskbar media buttons, 17 performance toggles, and published SHA256SUMS.txt.",
       bench_eyebrow: "Benchmarks",
       bench_title: "Measured memory, not browser bloat.",
       bench_lede:
@@ -88,7 +88,7 @@
       web_play: "286 MB (SoundCloud web tab)",
       elec_play: "246+ MB (WebView2 only, excl. host app)",
       row_dl: "Download Size",
-      val_dl: "5.50 MiB (Installer) \u00b7 11.86 MiB (.exe) \u00b7 5.09 MiB (.deb) \u00b7 5.17 MiB (.rpm) \u00b7 9.07 MiB (AppImage) \u00b7 12.12 MiB (.dmg)",
+      val_dl: "5.64 MiB (Installer) \u00b7 11.86 MiB (.exe) \u00b7 5.09 MiB (.deb) \u00b7 5.17 MiB (.rpm) \u00b7 9.07 MiB (AppImage) \u00b7 12.12 MiB (.dmg)",
       web_dl: "Browser installation required",
       elec_dl: "~43 MB portable \u00b7 ~220 MB installer",
       row_disk: "Installed Disk Footprint",
@@ -294,10 +294,10 @@
       stats_heading: "Th\u00f4ng s\u1ed1 \u0111o \u0111\u1ea1c th\u1ef1c t\u1ebf",
       stat_tray: "\u0110ang ph\u00e1t nh\u1ea1c (Thu g\u1ecdn xu\u1ed1ng Tray) \u00b7 0% CPU",
       stat_play: "\u0110ang ph\u00e1t nh\u1ea1c (M\u1edf c\u1eeda s\u1ed5) \u00b7 d\u01b0\u1edbi 50 MB",
-      stat_exe: ".exe Windows (Setup 5.50 MiB \u00b7 .deb 5.09 MiB \u00b7 AppImage 9.07 MiB \u00b7 macOS .dmg 12.12 MiB)",
+      stat_exe: ".exe Windows (Setup 5.64 MiB \u00b7 .deb 5.09 MiB \u00b7 AppImage 9.07 MiB \u00b7 macOS .dmg 12.12 MiB)",
       stat_audio: "AAC 256k \u00b7 Opus \u00b7 HLS Audio",
       stats_note:
-        "RAM & CPU \u0111o b\u1eb1ng Windows 11 Task Manager (c\u1ed9t Memory / Private Working Set, b\u1ea3n v1.8.2: 3.9 MB \u0110ang ph\u00e1t nh\u1ea1c Thu g\u1ecdn xu\u1ed1ng Tray, 34.9 MB \u0110ang ph\u00e1t nh\u1ea1c M\u1edf c\u1eeda s\u1ed5, 0% CPU); b\u1ea3n v1.9.0-rc.2 k\u00e8m b\u1ed9 c\u00e0i Windows kh\u00f4ng c\u1ea7n UAC (5.50 MiB) & portable MSVC .exe (11.86 MiB), Linux x86_64 AppImage (9.07 MiB) + g\u00f3i .deb (5.09 MiB) & .rpm (5.17 MiB, GLIBC 2.31+) v\u00e0 macOS 11+ Universal .dmg / .zip (12.12 MiB / 11.26 MiB), Kh\u00e1m ph\u00e1 \u0111a k\u1ec7, List/Grid/Wave, Dual-Auth Web Boost, Infinite Scroll \u0110\u00e3 th\u00edch, n\u00fat media Taskbar Windows, 17 c\u00f4ng t\u1eafc hi\u1ec7u n\u0103ng v\u00e0 SHA256SUMS.txt.",
+        "RAM & CPU \u0111o b\u1eb1ng Windows 11 Task Manager (c\u1ed9t Memory / Private Working Set, b\u1ea3n v1.8.2: 3.9 MB \u0110ang ph\u00e1t nh\u1ea1c Thu g\u1ecdn xu\u1ed1ng Tray, 34.9 MB \u0110ang ph\u00e1t nh\u1ea1c M\u1edf c\u1eeda s\u1ed5, 0% CPU); b\u1ea3n v1.9.0-rc.2 k\u00e8m b\u1ed9 c\u00e0i Windows kh\u00f4ng c\u1ea7n UAC (5.64 MiB) & portable MSVC .exe (11.86 MiB), Linux x86_64 AppImage (9.07 MiB) + g\u00f3i .deb (5.09 MiB) & .rpm (5.17 MiB, GLIBC 2.31+) v\u00e0 macOS 11+ Universal .dmg / .zip (12.12 MiB / 11.26 MiB), Kh\u00e1m ph\u00e1 \u0111a k\u1ec7, List/Grid/Wave, Dual-Auth Web Boost, Infinite Scroll \u0110\u00e3 th\u00edch, n\u00fat media Taskbar Windows, 17 c\u00f4ng t\u1eafc hi\u1ec7u n\u0103ng v\u00e0 SHA256SUMS.txt.",
       bench_eyebrow: "\u0110o \u0111\u1ea1c t\u00e0i nguy\u00ean",
       bench_title: "Ti\u1ebft ki\u1ec7m RAM th\u1ef1c s\u1ef1, n\u00f3i kh\u00f4ng v\u1edbi nh\u00e2n web.",
       bench_lede:
@@ -316,7 +316,7 @@
       web_play: "286 MB (tab web SoundCloud)",
       elec_play: "246+ MB (ri\u00eang WebView2, ch\u01b0a t\u00ednh host app)",
       row_dl: "Dung l\u01b0\u1ee3ng t\u1ea3i xu\u1ed1ng",
-      val_dl: "5.50 MiB (Setup) \u00b7 11.86 MiB (.exe) \u00b7 5.09 MiB (.deb) \u00b7 5.17 MiB (.rpm) \u00b7 9.07 MiB (AppImage) \u00b7 12.12 MiB (.dmg)",
+      val_dl: "5.64 MiB (Setup) \u00b7 11.86 MiB (.exe) \u00b7 5.09 MiB (.deb) \u00b7 5.17 MiB (.rpm) \u00b7 9.07 MiB (AppImage) \u00b7 12.12 MiB (.dmg)",
       web_dl: "C\u1ea7n c\u00e0i tr\u00ecnh duy\u1ec7t",
       elec_dl: "~43 MB portable \u00b7 ~220 MB b\u1ed9 c\u00e0i",
       row_disk: "Dung l\u01b0\u1ee3ng tr\u00ean \u1ed5 \u0111\u0129a",
