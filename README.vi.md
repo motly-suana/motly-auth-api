@@ -8,7 +8,7 @@ Máy chủ OAuth 2.1 (PKCE) và trang web cho [MotlySCL](https://github.com/motl
 
 ## Chức năng chính
 
-- **Giữ `SC_CLIENT_SECRET` ở server:** Xử lý đăng nhập SoundCloud OAuth 2.1 + PKCE và tự động xoay vòng refresh token dùng một lần thay cho ứng dụng desktop.
+- **Giữ `SC_CLIENT_SECRET` ở server:** Xử lý đăng nhập SoundCloud OAuth 2.1 + PKCE, tự động xoay vòng refresh token dùng một lần và cung cấp proxy đọc chỉ-đọc cho thư viện, bảng tin, Discover (`selections` / `system-playlists` / `play-history`) thay cho ứng dụng desktop.
 - **Không proxy luồng âm thanh:** `GET /tracks/{urn}/stream` chọn luồng nhạc đầy đủ phù hợp theo tài khoản, chặn các clip nghe thử 30 giây và trả `302` chuyển hướng thẳng về CDN của SoundCloud.
 - **Lưu phiên mã hóa bền vững:** Mã hóa phiên bằng AES-256-GCM vào `/data/sessions.enc` (tương thích Volume trên Railway / Fly.io / Docker — tự xử lý quyền thư mục `/data` rồi hạ xuống `nonroot`), hỗ trợ thêm Upstash Redis cho host không có ổ đĩa.
 - **Không thư viện ngoài:** Chỉ dùng Go stdlib (`CGO_ENABLED=0`), nhúng sẵn trang giới thiệu (`/`), script cài đặt CLI (`/install.sh`, `/install.ps1`) và giới hạn tần suất theo IP/phiên.

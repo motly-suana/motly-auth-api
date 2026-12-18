@@ -28,6 +28,9 @@ A small Go (`net/http`, zero external dependencies) SoundCloud OAuth 2.1 (PKCE) 
 | `/me` | `GET` | `x-session-id` | Signed-in SoundCloud profile & plan |
 | `/me/likes/tracks`, `/me/likes/playlists`, `/me/playlists` | `GET` | `x-session-id` | Paginated library endpoints |
 | `/me/feed/tracks`, `/me/followings/tracks` | `GET` | `x-session-id` | Paginated following feed (uploads + reposts) |
+| `/discover/selections` | `GET` | `x-session-id` | SoundCloud Web Discover & Made For You shelves (via public Web `client_id`) |
+| `/discover/system-playlists/{urn}` | `GET` | `x-session-id` | Hydrates allowlisted Made For You system playlists |
+| `/discover/play-history` | `GET` | `x-session-id` | Authenticated recent play history for cross-device Discover sync |
 | `/likes/tracks/{urn}` | `POST` / `DELETE` | `x-session-id` | Like / unlike track |
 | `/me/followings/{urn}` | `PUT` / `DELETE` | `x-session-id` | Follow / unfollow user |
 | `/users/{me}/followings/{urn}` | `GET` | `x-session-id` | Follow state (`true` / `false`) |

@@ -142,7 +142,7 @@
         <h1 id="hero-title" class="karaoke-title" tabindex="-1" data-i18n="hero_title">SoundCloud, without the browser.</h1>
 
         <p class="hero-lead" data-i18n="hero_lead">
-          MotlySCL is a native Rust SoundCloud player for Windows, Linux, and macOS — with Wi-Fi Speakers (Google Cast &amp; DLNA), Discord Rich Presence, synced lyrics, a 10-band equalizer, Go+ HQ playback (with official 30s previews for browser-DRM tracks), 16 modular performance toggles, and a ~3.9 MB system-tray footprint at 0% CPU.
+          MotlySCL is a native Rust SoundCloud player for Windows, Linux, and macOS — featuring real OpenGL Liquid Glass &amp; Apple Music Living Light, giant word-by-word Karaoke lyrics (4 sources), Wi-Fi Speakers (Google Cast &amp; DLNA), Discord Rich Presence, a 10-band equalizer, Go+ HQ playback, 18 modular performance toggles, and a ~3.9 MB system-tray footprint at 0% CPU.
         </p>
 
         <div class="hero-actions">
@@ -191,25 +191,29 @@
         <div class="marquee-wrap glass-pill" id="marquee-wrap">
           <div class="marquee-strip" aria-label="Core audio capabilities">
             <div class="marquee-track">
+              <span>Real GLSL Liquid Glass</span><i class="diamond" aria-hidden="true"></i>
+              <span>Living Light 32&times;32</span><i class="diamond" aria-hidden="true"></i>
               <span>AutoMix BPM</span><i class="diamond" aria-hidden="true"></i>
               <span>10-Band RBJ EQ</span><i class="diamond" aria-hidden="true"></i>
               <span>256kbps AAC &amp; Opus</span><i class="diamond" aria-hidden="true"></i>
               <span>Google Cast &amp; DLNA</span><i class="diamond" aria-hidden="true"></i>
-              <span>Synced LRCLib Lyrics</span><i class="diamond" aria-hidden="true"></i>
+              <span>4-Source Karaoke Lyrics</span><i class="diamond" aria-hidden="true"></i>
               <span>Discord Rich Presence</span><i class="diamond" aria-hidden="true"></i>
               <span>2.0–8 MB Tray RAM</span><i class="diamond" aria-hidden="true"></i>
-              <span>15 Ultra-Lite Switches</span><i class="diamond" aria-hidden="true"></i>
-              <span>6 Native Themes</span><i class="diamond" aria-hidden="true"></i>
+              <span>18 Ultra-Lite Switches</span><i class="diamond" aria-hidden="true"></i>
+              <span>9 Native Themes</span><i class="diamond" aria-hidden="true"></i>
               <span>Zero Electron</span><i class="diamond" aria-hidden="true"></i>
+              <span aria-hidden="true">Real GLSL Liquid Glass</span><i class="diamond" aria-hidden="true"></i>
+              <span aria-hidden="true">Living Light 32&times;32</span><i class="diamond" aria-hidden="true"></i>
               <span aria-hidden="true">AutoMix BPM</span><i class="diamond" aria-hidden="true"></i>
               <span aria-hidden="true">10-Band RBJ EQ</span><i class="diamond" aria-hidden="true"></i>
               <span aria-hidden="true">256kbps AAC &amp; Opus</span><i class="diamond" aria-hidden="true"></i>
               <span aria-hidden="true">Google Cast &amp; DLNA</span><i class="diamond" aria-hidden="true"></i>
-              <span aria-hidden="true">Synced LRCLib Lyrics</span><i class="diamond" aria-hidden="true"></i>
+              <span aria-hidden="true">4-Source Karaoke Lyrics</span><i class="diamond" aria-hidden="true"></i>
               <span aria-hidden="true">Discord Rich Presence</span><i class="diamond" aria-hidden="true"></i>
               <span aria-hidden="true">2.0–8 MB Tray RAM</span><i class="diamond" aria-hidden="true"></i>
-              <span aria-hidden="true">15 Ultra-Lite Switches</span><i class="diamond" aria-hidden="true"></i>
-              <span aria-hidden="true">6 Native Themes</span><i class="diamond" aria-hidden="true"></i>
+              <span aria-hidden="true">18 Ultra-Lite Switches</span><i class="diamond" aria-hidden="true"></i>
+              <span aria-hidden="true">9 Native Themes</span><i class="diamond" aria-hidden="true"></i>
               <span aria-hidden="true">Zero Electron</span><i class="diamond" aria-hidden="true"></i>
             </div>
           </div>
@@ -241,7 +245,7 @@
           </article>
         </div>
         <p class="stats-note" data-i18n="stats_note">
-          RAM &amp; CPU measured via Windows 11 Task Manager (Memory column / Private Working Set, v1.8.2 captures: 3.9 MB Playing Minimized to Tray, 34.9 MB Playing Window Open, 0% CPU); v1.9.0-rc.2 builds ship Windows per-user Inno Setup installer (5.64 MiB) &amp; portable MSVC .exe (11.86 MiB), Linux x86_64 AppImage (9.07 MiB) + native .deb (5.09 MiB) &amp; .rpm (5.17 MiB, GLIBC 2.31+), and macOS 11+ Universal .dmg / .zip (12.12 MiB / 11.26 MiB) with multi-shelf Discover, List/Grid/Wave layouts, Dual-Auth Web Boost, Infinite Scroll Likes, Windows Taskbar media buttons, 17 performance toggles, and published SHA256SUMS.txt.
+          RAM &amp; CPU measured via Windows 11 Task Manager (Memory column / Private Working Set, v1.8.2 captures: 3.9 MB Playing Minimized to Tray, 34.9 MB Playing Window Open, 0% CPU); v1.9.0-rc.2 builds ship Windows per-user Inno Setup installer (5.64 MiB) &amp; portable MSVC .exe (11.86 MiB), Linux x86_64 AppImage (9.07 MiB) + native .deb (5.09 MiB) &amp; .rpm (5.17 MiB, GLIBC 2.31+), and macOS 11+ Universal .dmg / .zip (12.12 MiB / 11.26 MiB) with published SHA256SUMS.txt — while main now adds Real OpenGL Liquid Glass GLSL, 32&times;32 Living Light, 4-source Karaoke lyrics, 9 themes, in-app Changelog &amp; version comparison, and 18 performance toggles.
         </p>
       </div>
     </section>
@@ -569,7 +573,7 @@
           <p class="eyebrow" data-i18n="show_eyebrow">Interface &amp; Features</p>
           <h2 id="showcase-title" data-i18n="show_title">Liquid Glass desktop workspace.</h2>
           <p class="section-lede" data-i18n="show_lede">
-            Discover charts, multi-platform Playlist Importer, Synced LRCLib Lyrics, Quick Audio Controls, verified artist profiles, a 10-band equalizer, and 6 UI languages (EN &middot; VI &middot; DE &middot; RU &middot; ES &middot; 简体中文).
+            Real OpenGL Liquid Glass &amp; 32&times;32 Living Light, multi-shelf Discover, Playlist Importer, 4-source Giant Karaoke Lyrics, Quick Audio Controls, verified artist profiles, 10-band EQ, in-app Changelog comparison, and 6 UI languages (EN &middot; VI &middot; DE &middot; RU &middot; ES &middot; 简体中文).
           </p>
         </div>
 
@@ -659,27 +663,27 @@
             <span class="bento-icon" aria-hidden="true">
               <svg viewBox="0 0 20 20" width="18" height="18"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" d="M4 16V8M10 16V4M16 16v-6"/><circle cx="4" cy="8" r="1.8" fill="currentColor"/><circle cx="10" cy="4" r="1.8" fill="currentColor"/><circle cx="16" cy="10" r="1.8" fill="currentColor"/></svg>
             </span>
-            <h3 data-i18n="feat4_t">10-Band EQ &amp; 6 Themes (OLED Black)</h3>
-            <p data-i18n="feat4_p">Real-time 31 Hz–16 kHz 10-band equalizer with Auto-Headroom and custom saved presets, paired with Liquid Glass, OLED Pitch Black, Midnight Navy, Nord Arctic, Rosé Pine, and Flat Minimal themes.</p>
-            <div class="cell-tags"><span>31Hz–16kHz</span><span>Auto-Headroom</span><span>6 Themes</span></div>
+            <h3 data-i18n="feat4_t">10-Band EQ, Liquid Glass &amp; 9 Themes</h3>
+            <p data-i18n="feat4_p">Real-time 31 Hz–16 kHz 10-band equalizer with Auto-Headroom and custom saved presets, paired with Real OpenGL Liquid Glass GLSL, 32&times;32 Living Light in Now Playing, and 9 themes (Liquid Glass Dark, Apple Pearl Light, Apple Music Velvet, Deezer Dark, OLED Pitch Black, Midnight Navy, Nord Arctic, Rosé Pine, Flat Minimal).</p>
+            <div class="cell-tags"><span>31Hz–16kHz</span><span>Liquid Glass GLSL</span><span>9 Themes</span></div>
           </article>
 
           <article class="bento-card glass-surface glass-spotlight">
             <span class="bento-icon" aria-hidden="true">
               <svg viewBox="0 0 20 20" width="18" height="18"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" d="M4 5.5h12M4 10h9M4 14.5h6"/><circle cx="15" cy="13.5" r="2.2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
             </span>
-            <h3 data-i18n="feat5_t">Overlays, History, URLs &amp; Lyrics</h3>
-            <p data-i18n="feat5_p">Quick Audio Popover, Slide-Out Queue &amp; Recently Played Drawer (50 tracks locally), right-click Play Next / reorder, Direct SoundCloud URL paste (Ctrl+V), 72-bar waveform seekbar, Shortcuts modal (?), LRCLib lyrics &amp; Miniplayer (Ctrl+M).</p>
-            <div class="cell-tags"><kbd>Ctrl</kbd><kbd>V</kbd><kbd>Ctrl</kbd><kbd>M</kbd><span>LRCLib</span></div>
+            <h3 data-i18n="feat5_t">Karaoke Lyrics, Overlays &amp; In-App Changelog</h3>
+            <p data-i18n="feat5_p">Giant Apple Music-style synced &amp; word-by-word Karaoke lyrics (LRCLib, NetEase, Lyrist, Lyrics.ovh) with per-track offset, Quick Audio Popover, Queue Drawer, Direct SoundCloud URL paste (Ctrl+V), Track Bookmarks, Miniplayer (Ctrl+M), and a zero-RAM in-app Changelog &amp; Old-vs-New Version Comparison modal.</p>
+            <div class="cell-tags"><span>Karaoke 4-Source</span><kbd>Ctrl</kbd><kbd>M</kbd><span>Changelog Diff</span></div>
           </article>
 
           <article class="bento-card glass-surface glass-spotlight">
             <span class="bento-icon" aria-hidden="true">
               <svg viewBox="0 0 20 20" width="18" height="18"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M10 2.8v3.4M6.2 4.6a6.5 6.5 0 1 0 7.6 0"/></svg>
             </span>
-            <h3 data-i18n="feat6_t">0% CPU Tray &amp; 16 Modular Performance Toggles</h3>
-            <p data-i18n="feat6_p">Minimizing to the system tray frees GPU textures and parks the UI thread at 0% CPU (3.9 MB Private Working Set), paired with 16 independent Ultra-Lite switches (EQ, Speed/Pitch, AutoMix, Discover, Radio, Following Feed, Playback Progress Resume, Wi-Fi Cast, Discord Rich Presence, and more) plus local Motly Wrapped PNG receipt export.</p>
-            <div class="cell-tags"><span>0% CPU</span><span>16 Switches</span><span>Discord RPC</span></div>
+            <h3 data-i18n="feat6_t">0% CPU Tray &amp; 18 Modular Performance Toggles</h3>
+            <p data-i18n="feat6_p">Minimizing to the system tray releases GPU FBOs/textures/shaders and parks the UI thread at 0% CPU (3.9 MB Private Working Set), paired with 18 independent Ultra-Lite switches (Liquid Glass GLSL, Backdrop, Artwork, EQ, Speed/Pitch, AutoMix, Discover, Following Feed, Bookmarks, Playback Resume, Wi-Fi Cast, Discord RPC) plus local Motly Wrapped PNG export.</p>
+            <div class="cell-tags"><span>0% CPU</span><span>18 Switches</span><span>Discord RPC</span></div>
           </article>
         </div>
       </div>
@@ -1163,19 +1167,19 @@
           <details class="glass-surface">
             <summary data-i18n="q4_t">Why is RAM usage under 50 MB (2.0–8 MB in tray)?</summary>
             <div class="faq-body">
-              <p data-i18n="q4_b">Instead of shipping Chromium or WebView2, MotlySCL renders directly via Rust OpenGL (egui_glow), streams audio with rodio/symphonia, loads heavy CJK/Emoji fallback fonts lazily only on demand via read-only OS mmap, releases GPU textures, artwork channels, search/discover lists, and optional fonts on minimize, and skips swap buffers when occluded. Settings -&gt; Performance provides Ultra-Lite Mode plus 16 independent switches (Backdrop, Artwork mode, CJK fonts, EQ, Speed/Pitch, Crossfade/AutoMix, Normalization, Discover, Following Feed, Radio, Playback Progress, Lyrics, Miniplayer, Importer, Wi-Fi Speakers, and Discord Rich Presence) so disabled modules run zero background tasks and hold zero buffers.</p>
+              <p data-i18n="q4_b">Instead of shipping Chromium or WebView2, MotlySCL renders directly via Rust OpenGL (egui_glow), streams audio with rodio/symphonia, loads heavy CJK/Emoji fallback fonts lazily only on demand via read-only OS mmap, releases OpenGL FBOs/textures/shaders, artwork channels, search/discover lists, and idle caches on minimize or Now Playing, and skips swap buffers when occluded. Settings -&gt; Performance provides Ultra-Lite Mode plus 18 independent switches (Backdrop, Liquid Glass GLSL shader, Artwork mode, CJK fonts, EQ, Speed/Pitch, Crossfade/AutoMix, Normalization, Discover, Following Feed, Radio, Playback Progress, Bookmarks, Lyrics, Miniplayer, Importer, Wi-Fi Speakers, and Discord Rich Presence) so disabled modules run zero background tasks and hold zero buffers.</p>
             </div>
           </details>
           <details class="glass-surface">
             <summary data-i18n="q5_t">Does motlysuana.org log or read my token? What about Privacy &amp; Security?</summary>
             <div class="faq-body">
-              <p data-i18n="q5_b">No. motly-auth-api is 100% open source (AGPL-3.0): it never logs tokens or query strings, seals refresh tokens at rest with AES-256-GCM, deletes sessions server-side on POST /auth/logout, and returns HTTP 302 directly to SoundCloud CDNs. MotlySCL never scans browser cookies; optional Synced Lyrics (https://lrclib.net), Playlist Importer (SSRF-guarded hosts, 2 MiB cap), 1-shot HEAD update check, Discord Rich Presence (local IPC only, zero sockets when disabled), and LAN-only Wi-Fi Speakers (mDNS/SSDP only when opened, RFC1918 LAN speakers only, 128-bit token HTTP relay, 0 SoundCloud auth headers sent to speakers) maintain strict isolation. Local secrets use Windows DPAPI, Linux Secret Service (with ChaCha20-Poly1305 fallback), or macOS ChaCha20-Poly1305 (0600 secrets.key); CI enforces Cargo.lock (--locked), CodeQL, RustSec, Gitleaks, GitHub Build Attestations, and VirusTotal release scans.</p>
+              <p data-i18n="q5_b">No. motly-auth-api is 100% open source (AGPL-3.0): it never logs tokens or query strings, seals refresh tokens at rest with AES-256-GCM, deletes sessions server-side on POST /auth/logout, and returns HTTP 302 directly to SoundCloud CDNs. MotlySCL never scans browser cookies; optional Synced &amp; Karaoke Lyrics (https://lrclib.net, https://music.163.com, https://lyrist.vercel.app, https://api.lyrics.ovh), Playlist Importer (SSRF-guarded hosts, 2 MiB cap), 1-shot HEAD update check, Discord Rich Presence (local IPC only, zero sockets when disabled), and LAN-only Wi-Fi Speakers (mDNS/SSDP only when opened, RFC1918 LAN speakers only, 128-bit token HTTP relay, 0 SoundCloud auth headers sent to speakers) maintain strict isolation. Local secrets use Windows DPAPI, Linux Secret Service (with ChaCha20-Poly1305 fallback), or macOS ChaCha20-Poly1305 (0600 secrets.key); CI enforces Cargo.lock (--locked), CodeQL, RustSec, Gitleaks, GitHub Build Attestations, and VirusTotal release scans.</p>
             </div>
           </details>
           <details class="glass-surface">
             <summary data-i18n="q6_t">What is planned next on the Roadmap to v2.0?</summary>
             <div class="faq-body">
-              <p data-i18n="q6_b">v1.7.5–v1.8.3 delivered DPAPI/Secret Service encryption, macOS Universal .dmg/.zip (PR #5 &amp; #7), Discord Rich Presence, Motly Wrapped PNG, Following Feed, 6 UI languages + Arabic RTL (PR #10), per-user Windows Inno Setup installer, and native Linux .deb/.rpm packages. v1.9.0-rc.2 adds multi-shelf SoundCloud Web Discover &amp; Dual-Auth Web Boost, global List/Grid/Wave layouts with lazy real waveforms, Artist Reposts, local track bookmarks &amp; right-drag A–B loop, Liked Tracks Infinite Scroll &amp; Go+ auto-skip, Miniplayer smart positioning &amp; full window restore, native Windows Taskbar Thumbnail media controls, reliable System Tray restore, and zero browser cookie scanning — with Roadmap v2.0 focused on signed releases, deeper library tools, and package manager listings.</p>
+              <p data-i18n="q6_b">v1.7.5–v1.8.3 delivered DPAPI/Secret Service encryption, macOS Universal .dmg/.zip (PR #5 &amp; #7), Discord Rich Presence, Motly Wrapped PNG, Following Feed, 6 UI languages + Arabic RTL (PR #10), per-user Windows Inno Setup installer, and native Linux .deb/.rpm packages. v1.9.0-rc.2 added multi-shelf SoundCloud Web Discover &amp; Dual-Auth Web Boost, List/Grid/Wave layouts with lazy real waveforms, Artist Reposts, local track bookmarks &amp; right-drag A–B loop, Liked Tracks Infinite Scroll &amp; Go+ auto-skip, Miniplayer smart positioning &amp; full window restore, Windows Taskbar Thumbnail media controls, reliable System Tray restore, and zero browser cookie scanning. Now on main for the upcoming release: Real OpenGL Liquid Glass GLSL &amp; 32&times;32 Living Light, 4-source Giant Karaoke Lyrics, 9 themes, spring-physics shared-element cover zoom, full GPU/VRAM cache release, and a zero-RAM in-app Changelog &amp; Old-vs-New Version Comparison modal — with Roadmap v2.0 continuing toward signed releases, remappable global hotkeys, and package manager listings.</p>
             </div>
           </details>
         </div>

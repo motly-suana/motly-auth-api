@@ -18,7 +18,7 @@
       hero_chip: "MotlySCL v1.9.0-rc.2 (Windows, Linux & macOS) live",
       hero_title: "SoundCloud, without the browser.",
       hero_lead:
-        "MotlySCL is a native Rust SoundCloud player for Windows, Linux, and macOS \u2014 with Wi-Fi Speakers (Google Cast & DLNA), Discord Rich Presence, synced lyrics, a 10-band equalizer, Go+ HQ playback (with official 30s previews for browser-DRM tracks), 16 modular performance toggles, and a ~3.9 MB system-tray footprint at 0% CPU.",
+        "MotlySCL is a native Rust SoundCloud player for Windows, Linux, and macOS \u2014 featuring real OpenGL Liquid Glass & Apple Music Living Light, giant word-by-word Karaoke lyrics (4 sources), Wi-Fi Speakers (Google Cast & DLNA), Discord Rich Presence, a 10-band equalizer, Go+ HQ playback, 18 modular performance toggles, and a ~3.9 MB system-tray footprint at 0% CPU.",
       cta_download: "Download (.exe / AppImage / .dmg)",
       cta_listen: "Try Live Audio + EQ",
       cta_repo: "MotlySCL on GitHub",
@@ -69,7 +69,7 @@
       stat_exe: "Windows .exe (Installer 5.64 MiB \u00b7 .deb 5.09 MiB \u00b7 AppImage 9.07 MiB \u00b7 macOS .dmg 12.12 MiB)",
       stat_audio: "AAC 256k \u00b7 Opus \u00b7 HLS Audio",
       stats_note:
-        "RAM & CPU measured via Windows 11 Task Manager (Memory column / Private Working Set, v1.8.2 captures: 3.9 MB Playing Minimized to Tray, 34.9 MB Playing Window Open, 0% CPU); v1.9.0-rc.2 builds ship Windows per-user Inno Setup installer (5.64 MiB) & portable MSVC .exe (11.86 MiB), Linux x86_64 AppImage (9.07 MiB) + native .deb (5.09 MiB) & .rpm (5.17 MiB, GLIBC 2.31+), and macOS 11+ Universal .dmg / .zip (12.12 MiB / 11.26 MiB) with multi-shelf Discover, List/Grid/Wave layouts, Dual-Auth Web Boost, Infinite Scroll Likes, Windows Taskbar media buttons, 17 performance toggles, and published SHA256SUMS.txt.",
+        "RAM & CPU measured via Windows 11 Task Manager (Memory column / Private Working Set, v1.8.2 captures: 3.9 MB Playing Minimized to Tray, 34.9 MB Playing Window Open, 0% CPU); v1.9.0-rc.2 builds ship Windows per-user Inno Setup installer (5.64 MiB) & portable MSVC .exe (11.86 MiB), Linux x86_64 AppImage (9.07 MiB) + native .deb (5.09 MiB) & .rpm (5.17 MiB, GLIBC 2.31+), and macOS 11+ Universal .dmg / .zip (12.12 MiB / 11.26 MiB) with published SHA256SUMS.txt \u2014 while main now adds Real OpenGL Liquid Glass GLSL, 32\u00d732 Living Light, 4-source Karaoke lyrics, 9 themes, in-app Changelog & version comparison, and 18 performance toggles.",
       bench_eyebrow: "Benchmarks",
       bench_title: "Measured memory, not browser bloat.",
       bench_lede:
@@ -104,7 +104,7 @@
       show_eyebrow: "Interface & Features",
       show_title: "Liquid Glass desktop workspace.",
       show_lede:
-        "Discover charts, multi-platform Playlist Importer, Synced LRCLib Lyrics, Quick Audio Controls, verified artist profiles, a 10-band equalizer, and 6 UI languages (EN \u00b7 VI \u00b7 DE \u00b7 RU \u00b7 ES \u00b7 \u7b80\u4f53\u4e2d\u6587).",
+        "Real OpenGL Liquid Glass & 32\u00d732 Living Light, multi-shelf Discover, Playlist Importer, 4-source Giant Karaoke Lyrics, Quick Audio Controls, verified artist profiles, 10-band EQ, in-app Changelog comparison, and 6 UI languages (EN \u00b7 VI \u00b7 DE \u00b7 RU \u00b7 ES \u00b7 \u7b80\u4f53\u4e2d\u6587).",
       tab_all: "6-View Showcase",
       tab_lib: "Liked Tracks",
       tab_disc: "Discover",
@@ -122,15 +122,15 @@
       feat3_t: "Playlist Importer & Flexible Auth",
       feat3_p:
         "Import public playlists from Spotify, Apple Music, Deezer, Tidal, Amazon Music, Resso or CSV with SSRF-guarded redirects; sign in via 1-click Browser OAuth or manual oauth_token \u2014 zero browser cookie scanning.",
-      feat4_t: "10-Band EQ & 6 Themes (OLED Black)",
+      feat4_t: "10-Band EQ, Liquid Glass & 9 Themes",
       feat4_p:
-        "Real-time 31 Hz\u201316 kHz 10-band equalizer with Auto-Headroom and custom saved presets, paired with Liquid Glass, OLED Pitch Black, Midnight Navy, Nord Arctic, Ros\u00e9 Pine, and Flat Minimal themes.",
-      feat5_t: "Overlays, History, URLs & Lyrics",
+        "Real-time 31 Hz\u201316 kHz 10-band equalizer with Auto-Headroom and custom saved presets, paired with Real OpenGL Liquid Glass GLSL, 32\u00d732 Living Light in Now Playing, and 9 themes (Liquid Glass Dark, Apple Pearl Light, Apple Music Velvet, Deezer Dark, OLED Pitch Black, Midnight Navy, Nord Arctic, Ros\u00e9 Pine, Flat Minimal).",
+      feat5_t: "Karaoke Lyrics, Overlays & In-App Changelog",
       feat5_p:
-        "Quick Audio Popover, Slide-Out Queue & Recently Played Drawer (50 tracks locally), right-click Play Next / reorder, Direct SoundCloud URL paste (Ctrl+V), 72-bar waveform seekbar, Shortcuts modal (?), LRCLib lyrics & Miniplayer (Ctrl+M).",
-      feat6_t: "0% CPU Tray & 16 Modular Performance Toggles",
+        "Giant Apple Music-style synced & word-by-word Karaoke lyrics (LRCLib, NetEase, Lyrist, Lyrics.ovh) with per-track offset, Quick Audio Popover, Queue Drawer, Direct SoundCloud URL paste (Ctrl+V), Track Bookmarks, Miniplayer (Ctrl+M), and a zero-RAM in-app Changelog & Old-vs-New Version Comparison modal.",
+      feat6_t: "0% CPU Tray & 18 Modular Performance Toggles",
       feat6_p:
-        "Minimizing to the system tray frees GPU textures and parks the UI thread at 0% CPU (3.9 MB Private Working Set), paired with 16 independent Ultra-Lite switches (EQ, Speed/Pitch, AutoMix, Discover, Radio, Following Feed, Wi-Fi Cast, Discord Rich Presence, and Playback Progress Resume).",
+        "Minimizing to the system tray releases GPU FBOs/textures/shaders and parks the UI thread at 0% CPU (3.9 MB Private Working Set), paired with 18 independent Ultra-Lite switches (Liquid Glass GLSL, Backdrop, Artwork, EQ, Speed/Pitch, AutoMix, Discover, Following Feed, Bookmarks, Playback Resume, Wi-Fi Cast, Discord RPC) plus local Motly Wrapped PNG export.",
       arch_eyebrow: "Under the Hood",
       arch_title: "What is motlysuana.org?",
       arch_lede:
@@ -166,7 +166,7 @@
       privacy_h1: "Privacy Policy",
       terms_h1: "Terms of Use & Service",
       codesign_h1: "Code signing policy",
-      legal_updated: "Last Updated: December 16, 2026 \u00b7 Applies to MotlySCL & motlysuana.org (motly-auth-api)",
+      legal_updated: "Last Updated: December 18, 2026 \u00b7 Applies to MotlySCL & motlysuana.org (motly-auth-api)",
       cli_cap: "CLI Install \u00b7 SHA-256 Verified",
       cli_win_note: "Installs verified motly-scl.exe \u2192 %LOCALAPPDATA%\\Programs\\MotlySCL",
       cli_mac_note: "Installs verified Universal app \u2192 /Applications/MotlySCL.app",
@@ -215,13 +215,13 @@
         "No. You can play public SoundCloud tracks right away without signing in. Signing in syncs your library and supports non-DRM Go+ HQ streams (256kbps/160kbps AAC). However, Go+ catalog locked with Widevine/PlayReady CENC DRM requires a browser CDM, so MotlySCL plays SoundCloud's 30s official preview with a PREVIEW 30S badge.",
       q4_t: "Why is RAM usage under 50 MB (2.0\u20138 MB in tray)?",
       q4_b:
-        "Instead of shipping Chromium or WebView2, MotlySCL renders directly via Rust OpenGL (egui_glow), streams audio with rodio/symphonia, loads heavy CJK/Emoji fallback fonts lazily only on demand via read-only OS mmap, releases GPU textures, artwork channels, search/discover lists, and optional fonts on minimize, and skips swap buffers when occluded. Settings -> Performance provides Ultra-Lite Mode plus 16 independent switches (Backdrop, Artwork mode, CJK fonts, EQ, Speed/Pitch, Crossfade/AutoMix, Normalization, Discover, Following Feed, Radio, Playback Progress, Lyrics, Miniplayer, Importer, Wi-Fi Speakers, and Discord Rich Presence) so disabled modules run zero background tasks and hold zero buffers.",
+        "Instead of shipping Chromium or WebView2, MotlySCL renders directly via Rust OpenGL (egui_glow), streams audio with rodio/symphonia, loads heavy CJK/Emoji fallback fonts lazily only on demand via read-only OS mmap, releases OpenGL FBOs/textures/shaders, artwork channels, search/discover lists, and idle caches on minimize or Now Playing, and skips swap buffers when occluded. Settings -> Performance provides Ultra-Lite Mode plus 18 independent switches (Backdrop, Liquid Glass GLSL shader, Artwork mode, CJK fonts, EQ, Speed/Pitch, Crossfade/AutoMix, Normalization, Discover, Following Feed, Radio, Playback Progress, Bookmarks, Lyrics, Miniplayer, Importer, Wi-Fi Speakers, and Discord Rich Presence) so disabled modules run zero background tasks and hold zero buffers.",
       q5_t: "Does motlysuana.org log or read my token? What about Privacy & Security?",
       q5_b:
-        "No. motly-auth-api is 100% open source (AGPL-3.0): it never logs tokens or query strings, seals refresh tokens at rest with AES-256-GCM, deletes sessions server-side on POST /auth/logout, and returns HTTP 302 directly to SoundCloud CDNs. MotlySCL never scans browser cookies; optional Synced Lyrics (https://lrclib.net), Playlist Importer (SSRF-guarded hosts, 2 MiB cap), 1-shot HEAD update check, Discord Rich Presence (local IPC only, zero sockets when disabled), and LAN-only Wi-Fi Speakers (mDNS/SSDP only when opened, RFC1918 LAN speakers only, 128-bit token HTTP relay, 0 SoundCloud auth headers sent to speakers) maintain strict isolation. Local secrets use Windows DPAPI, Linux Secret Service (with ChaCha20-Poly1305 fallback), or macOS ChaCha20-Poly1305 (0600 secrets.key); CI enforces Cargo.lock (--locked), CodeQL, RustSec, Gitleaks, GitHub Build Attestations, and VirusTotal release scans.",
+        "No. motly-auth-api is 100% open source (AGPL-3.0): it never logs tokens or query strings, seals refresh tokens at rest with AES-256-GCM, deletes sessions server-side on POST /auth/logout, and returns HTTP 302 directly to SoundCloud CDNs. MotlySCL never scans browser cookies; optional Synced & Karaoke Lyrics (https://lrclib.net, https://music.163.com, https://lyrist.vercel.app, https://api.lyrics.ovh), Playlist Importer (SSRF-guarded hosts, 2 MiB cap), 1-shot HEAD update check, Discord Rich Presence (local IPC only, zero sockets when disabled), and LAN-only Wi-Fi Speakers (mDNS/SSDP only when opened, RFC1918 LAN speakers only, 128-bit token HTTP relay, 0 SoundCloud auth headers sent to speakers) maintain strict isolation. Local secrets use Windows DPAPI, Linux Secret Service (with ChaCha20-Poly1305 fallback), or macOS ChaCha20-Poly1305 (0600 secrets.key); CI enforces Cargo.lock (--locked), CodeQL, RustSec, Gitleaks, GitHub Build Attestations, and VirusTotal release scans.",
       q6_t: "What is planned next on the Roadmap to v2.0?",
       q6_b:
-        "v1.7.5\u2013v1.8.3 delivered DPAPI/Secret Service encryption, macOS Universal .dmg/.zip (PR #5 & #7), Discord Rich Presence, Motly Wrapped PNG, Following Feed, 6 UI languages + Arabic RTL (PR #10), per-user Windows Inno Setup installer, and native Linux .deb/.rpm packages. v1.9.0-rc.2 adds multi-shelf SoundCloud Web Discover & Dual-Auth Web Boost, global List/Grid/Wave layouts with lazy real waveforms, Artist Reposts, local track bookmarks & right-drag A\u2013B loop, Liked Tracks Infinite Scroll & Go+ auto-skip, Miniplayer smart positioning & full window restore, native Windows Taskbar Thumbnail media controls, reliable System Tray restore, and zero browser cookie scanning.",
+        "v1.7.5\u2013v1.8.3 delivered DPAPI/Secret Service encryption, macOS Universal .dmg/.zip (PR #5 & #7), Discord Rich Presence, Motly Wrapped PNG, Following Feed, 6 UI languages + Arabic RTL (PR #10), per-user Windows Inno Setup installer, and native Linux .deb/.rpm packages. v1.9.0-rc.2 added multi-shelf SoundCloud Web Discover & Dual-Auth Web Boost, List/Grid/Wave layouts with lazy real waveforms, Artist Reposts, local track bookmarks & right-drag A\u2013B loop, Liked Tracks Infinite Scroll & Go+ auto-skip, Miniplayer smart positioning & full window restore, Windows Taskbar Thumbnail media controls, reliable System Tray restore, and zero browser cookie scanning. Now on main for the upcoming release: Real OpenGL Liquid Glass GLSL & 32\u00d732 Living Light, 4-source Giant Karaoke Lyrics, 9 themes, spring-physics shared-element cover zoom, full GPU/VRAM cache release, and a zero-RAM in-app Changelog & Old-vs-New Version Comparison modal \u2014 with Roadmap v2.0 continuing toward signed releases, remappable global hotkeys, and package manager listings.",
       footer_tag: "Pure Rust SoundCloud client & OAuth gateway",
       footer_fine:
         "Independent open-source software by Motlysuana; not affiliated with, endorsed, or sponsored by SoundCloud Global Limited & Co. KG. \"SoundCloud\" is used strictly to describe service compatibility. Bundled Rust dependency notices & LazerProOk1/soundcloud_mod attribution are in THIRD_PARTY_NOTICES.md.",
@@ -246,7 +246,7 @@
       hero_chip: "MotlySCL v1.9.0-rc.2 (Windows, Linux & macOS) \u0111\u00e3 ph\u00e1t h\u00e0nh",
       hero_title: "SoundCloud, kh\u00f4ng c\u1ea7n tr\u00ecnh duy\u1ec7t.",
       hero_lead:
-        "MotlySCL l\u00e0 tr\u00ecnh nghe nh\u1ea1c SoundCloud vi\u1ebft b\u1eb1ng Rust cho Windows, Linux v\u00e0 macOS \u2014 h\u1ed7 tr\u1ee3 Loa Wi-Fi (Google Cast & DLNA), Discord Rich Presence, l\u1eddi b\u00e0i h\u00e1t \u0111\u1ed3ng b\u1ed9, Equalizer 10 d\u1ea3i, Go+ HQ kh\u00f4ng DRM (nghe th\u1eed 30s cho b\u00e0i kh\u00f3a DRM), 16 c\u00f4ng t\u1eafc hi\u1ec7u n\u0103ng \u0111\u1ed9c l\u1eadp v\u00e0 m\u1ee9c RAM 3.9 MB (0% CPU) khi thu xu\u1ed1ng khay.",
+        "MotlySCL l\u00e0 tr\u00ecnh nghe nh\u1ea1c SoundCloud vi\u1ebft b\u1eb1ng Rust cho Windows, Linux v\u00e0 macOS \u2014 s\u1edf h\u1eefu k\u00ednh l\u1ecfng OpenGL Liquid Glass & n\u1ec1n \u00e1nh s\u00e1ng Living Light 32\u00d732, l\u1eddi Karaoke ch\u1ea1y t\u1eebng ch\u1eef (4 ngu\u1ed3n), Loa Wi-Fi (Google Cast & DLNA), Discord Rich Presence, Equalizer 10 d\u1ea3i, Go+ HQ, 18 c\u00f4ng t\u1eafc hi\u1ec7u n\u0103ng v\u00e0 m\u1ee9c RAM ~3.9 MB (0% CPU) khi thu xu\u1ed1ng khay.",
       cta_download: "T\u1ea3i v\u1ec1 (.exe / AppImage / .dmg)",
       cta_listen: "Nghe th\u1eed nh\u1ea1c & EQ",
       cta_repo: "Source MotlySCL",
@@ -297,7 +297,7 @@
       stat_exe: ".exe Windows (Setup 5.64 MiB \u00b7 .deb 5.09 MiB \u00b7 AppImage 9.07 MiB \u00b7 macOS .dmg 12.12 MiB)",
       stat_audio: "AAC 256k \u00b7 Opus \u00b7 HLS Audio",
       stats_note:
-        "RAM & CPU \u0111o b\u1eb1ng Windows 11 Task Manager (c\u1ed9t Memory / Private Working Set, b\u1ea3n v1.8.2: 3.9 MB \u0110ang ph\u00e1t nh\u1ea1c Thu g\u1ecdn xu\u1ed1ng Tray, 34.9 MB \u0110ang ph\u00e1t nh\u1ea1c M\u1edf c\u1eeda s\u1ed5, 0% CPU); b\u1ea3n v1.9.0-rc.2 k\u00e8m b\u1ed9 c\u00e0i Windows kh\u00f4ng c\u1ea7n UAC (5.64 MiB) & portable MSVC .exe (11.86 MiB), Linux x86_64 AppImage (9.07 MiB) + g\u00f3i .deb (5.09 MiB) & .rpm (5.17 MiB, GLIBC 2.31+) v\u00e0 macOS 11+ Universal .dmg / .zip (12.12 MiB / 11.26 MiB), Kh\u00e1m ph\u00e1 \u0111a k\u1ec7, List/Grid/Wave, Dual-Auth Web Boost, Infinite Scroll \u0110\u00e3 th\u00edch, n\u00fat media Taskbar Windows, 17 c\u00f4ng t\u1eafc hi\u1ec7u n\u0103ng v\u00e0 SHA256SUMS.txt.",
+        "RAM & CPU \u0111o b\u1eb1ng Windows 11 Task Manager (c\u1ed9t Memory / Private Working Set, b\u1ea3n v1.8.2: 3.9 MB \u0110ang ph\u00e1t nh\u1ea1c Thu g\u1ecdn xu\u1ed1ng Tray, 34.9 MB \u0110ang ph\u00e1t nh\u1ea1c M\u1edf c\u1eeda s\u1ed5, 0% CPU); b\u1ea3n v1.9.0-rc.2 k\u00e8m b\u1ed9 c\u00e0i Windows kh\u00f4ng c\u1ea7n UAC (5.64 MiB) & portable MSVC .exe (11.86 MiB), Linux x86_64 AppImage (9.07 MiB) + g\u00f3i .deb (5.09 MiB) & .rpm (5.17 MiB, GLIBC 2.31+) v\u00e0 macOS 11+ Universal .dmg / .zip (12.12 MiB / 11.26 MiB) c\u00f9ng SHA256SUMS.txt \u2014 nh\u00e1nh main hi\u1ec7n \u0111\u00e3 b\u1ed5 sung K\u00ednh l\u1ecfng OpenGL GLSL, Living Light 32\u00d732, Karaoke 4 ngu\u1ed3n, 9 theme, Changelog & so s\u00e1nh phi\u00ean b\u1ea3n trong app v\u00e0 18 c\u00f4ng t\u1eafc hi\u1ec7u n\u0103ng.",
       bench_eyebrow: "\u0110o \u0111\u1ea1c t\u00e0i nguy\u00ean",
       bench_title: "Ti\u1ebft ki\u1ec7m RAM th\u1ef1c s\u1ef1, n\u00f3i kh\u00f4ng v\u1edbi nh\u00e2n web.",
       bench_lede:
@@ -332,7 +332,7 @@
       show_eyebrow: "Giao di\u1ec7n & T\u00ednh n\u0103ng",
       show_title: "Kh\u00f4ng gian Liquid Glass m\u01b0\u1ee3t m\u00e0.",
       show_lede:
-        "Trang Kh\u00e1m ph\u00e1, Nh\u1eadp Playlist \u0111a n\u1ec1n t\u1ea3ng, L\u1eddi b\u00e0i h\u00e1t \u0111\u1ed3ng b\u1ed9 LRCLib, B\u1ea3ng \u00c2m thanh nhanh, H\u1ed3 s\u01a1 Ngh\u1ec7 s\u0129 x\u00e1c minh, Equalizer 10 d\u1ea3i v\u00e0 6 ng\u00f4n ng\u1eef (EN \u00b7 VI \u00b7 DE \u00b7 RU \u00b7 ES \u00b7 \u7b80\u4f53\u4e2d\u6587).",
+        "K\u00ednh l\u1ecfng OpenGL GLSL & Living Light 32\u00d732, Kh\u00e1m ph\u00e1 \u0111a k\u1ec7, Nh\u1eadp Playlist, L\u1eddi Karaoke 4 ngu\u1ed3n, B\u1ea3ng \u00c2m thanh nhanh, H\u1ed3 s\u01a1 Ngh\u1ec7 s\u0129, Equalizer 10 d\u1ea3i, Changelog so s\u00e1nh b\u1ea3n c\u0169/m\u1edbi v\u00e0 6 ng\u00f4n ng\u1eef (EN \u00b7 VI \u00b7 DE \u00b7 RU \u00b7 ES \u00b7 \u7b80\u4f53\u4e2d\u6587).",
       tab_all: "T\u1ed5ng h\u1ee3p 6 g\u00f3c",
       tab_lib: "Th\u01b0 vi\u1ec7n & Likes",
       tab_disc: "Kh\u00e1m ph\u00e1",
@@ -350,15 +350,15 @@
       feat3_t: "Nh\u1eadp Playlist & \u0110a \u0111\u0103ng nh\u1eadp",
       feat3_p:
         "Nh\u1eadp playlist c\u00f4ng khai t\u1eeb Spotify, Apple Music, Deezer, Tidal, Amazon Music, Resso ho\u1eb7c CSV c\u00f3 ch\u1eb7n redirect SSRF; \u0111\u0103ng nh\u1eadp OAuth 1-click ho\u1eb7c oauth_token th\u1ee7 c\u00f4ng \u2014 tuy\u1ec7t \u0111\u1ed1i kh\u00f4ng qu\u00e9t cookie tr\u00ecnh duy\u1ec7t.",
-      feat4_t: "Equalizer 10 d\u1ea3i & 6 Theme (OLED \u0110en)",
+      feat4_t: "Equalizer 10 d\u1ea3i, Liquid Glass & 9 Theme",
       feat4_p:
-        "Equalizer 10 d\u1ea3i 31 Hz\u201316 kHz c\u00f3 Auto-Headroom ch\u1ed1ng r\u00e8 v\u00e0 preset t\u1ef1 l\u01b0u, c\u00f9ng 6 b\u1ed9 giao di\u1ec7n g\u1ed3m Liquid Glass, OLED Pitch Black, Midnight Navy, Nord Arctic, Ros\u00e9 Pine v\u00e0 Flat Minimal.",
-      feat5_t: "Popover N\u1ed5i, L\u1ecbch s\u1eed, Link th\u1eb3ng & Lyrics",
+        "Equalizer 10 d\u1ea3i 31 Hz\u201316 kHz c\u00f3 Auto-Headroom v\u00e0 preset t\u1ef1 l\u01b0u, k\u1ebft h\u1ee3p K\u00ednh l\u1ecfng OpenGL GLSL, n\u1ec1n \u00e1nh s\u00e1ng Living Light 32\u00d732 trong Now Playing v\u00e0 9 theme (K\u00ednh l\u1ecfng T\u1ed1i, Apple Pearl S\u00e1ng, Apple Music Nhung t\u1ed1i, Deezer Dark, OLED \u0110en s\u00e2u, Midnight Navy, Nord Arctic, Ros\u00e9 Pine, Ph\u1eb3ng t\u1ed1i gi\u1ea3n).",
+      feat5_t: "Karaoke 4 ngu\u1ed3n, Popover & Changelog trong app",
       feat5_p:
-        "B\u1ea3ng \u00c2m thanh nhanh, Ng\u0103n k\u00e9o H\u00e0ng \u0111\u1ee3i & 50 b\u00e0i g\u1ea7n \u0111\u00e2y, chu\u1ed9t ph\u1ea3i Ph\u00e1t ti\u1ebfp theo / \u0111\u1ea9y h\u00e0ng \u0111\u1ee3i, d\u00e1n link SoundCloud (Ctrl+V), thanh s\u00f3ng \u00e2m 72 c\u1ed9t, b\u1ea3ng Ph\u00edm t\u1eaft (?), Lyric LRCLib & Miniplayer (Ctrl+M).",
-      feat6_t: "Khay 0% CPU & 16 C\u00f4ng t\u1eafc Hi\u1ec7u n\u0103ng \u0110\u1ed9c l\u1eadp",
+        "L\u1eddi b\u00e0i h\u00e1t ph\u00f3ng l\u1edbn & Karaoke ch\u1ea1y t\u1eebng ch\u1eef (LRCLib, NetEase, Lyrist, Lyrics.ovh) c\u00f3 ch\u1ec9nh l\u1ec7ch gi\u00e2y theo b\u00e0i, B\u1ea3ng \u00c2m thanh nhanh, Ng\u0103n H\u00e0ng \u0111\u1ee3i, d\u00e1n link SoundCloud (Ctrl+V), \u0110\u00e1nh d\u1ea5u m\u1ed1c nh\u1ea1c, Miniplayer (Ctrl+M) v\u00e0 h\u1ed9p tho\u1ea1i Changelog & So s\u00e1nh b\u1ea3n c\u0169/m\u1edbi 0 KB RAM.",
+      feat6_t: "Khay 0% CPU & 18 C\u00f4ng t\u1eafc Hi\u1ec7u n\u0103ng \u0110\u1ed9c l\u1eadp",
       feat6_p:
-        "Thu xu\u1ed1ng khay h\u1ec7 th\u1ed1ng s\u1ebd x\u1ea3 texture GPU v\u00e0 \u0111\u01b0a giao di\u1ec7n v\u1ec1 0% CPU (3.9 MB Private Working Set), k\u00e8m 16 c\u00f4ng t\u1eafc Si\u00eau nh\u1eb9 b\u1eadt/t\u1eaft \u0111\u1ed9c l\u1eadp (EQ, T\u1ed1c \u0111\u1ed9/Cao \u0111\u1ed9, AutoMix, Kh\u00e1m ph\u00e1, Radio, B\u1ea3ng tin \u0110ang theo d\u00f5i, Loa Wi-Fi, Discord Rich Presence, Nh\u1edb m\u1ed1c nghe ti\u1ebfp).",
+        "Thu xu\u1ed1ng khay h\u1ec7 th\u1ed1ng s\u1ebd x\u1ea3 s\u1ea1ch FBO/texture/shader GPU v\u00e0 \u0111\u01b0a giao di\u1ec7n v\u1ec1 0% CPU (3.9 MB Private Working Set), k\u00e8m 18 c\u00f4ng t\u1eafc Si\u00eau nh\u1eb9 b\u1eadt/t\u1eaft \u0111\u1ed9c l\u1eadp (Shader Liquid Glass, N\u1ec1n \u0111\u1ed9ng, \u1ea2nh b\u00eca, EQ, Speed/Pitch, AutoMix, Kh\u00e1m ph\u00e1, \u0110ang theo d\u00f5i, M\u1ed1c nh\u1ea1c, Nh\u1edb gi\u00e2y nghe, Loa Wi-Fi, Discord RPC) v\u00e0 xu\u1ea5t th\u1ebb Motly Wrapped PNG.",
       arch_eyebrow: "C\u01a1 ch\u1ebf ho\u1ea1t \u0111\u1ed9ng",
       arch_title: "motlysuana.org l\u00e0 trang g\u00ec?",
       arch_lede:
@@ -394,7 +394,7 @@
       privacy_h1: "Ch\u00ednh s\u00e1ch Quy\u1ec1n ri\u00eang t\u01b0",
       terms_h1: "\u0110i\u1ec1u kho\u1ea3n S\u1eed d\u1ee5ng & D\u1ecbch v\u1ee5",
       codesign_h1: "Code signing policy",
-      legal_updated: "C\u1eadp nh\u1eadt: 16/12/2026 \u00b7 \u00c1p d\u1ee5ng cho MotlySCL & motlysuana.org (motly-auth-api)",
+      legal_updated: "C\u1eadp nh\u1eadt: 18/12/2026 \u00b7 \u00c1p d\u1ee5ng cho MotlySCL & motlysuana.org (motly-auth-api)",
       cli_cap: "C\u00e0i qua CLI \u00b7 T\u1ef1 ki\u1ec3m tra SHA-256",
       cli_win_note: "C\u00e0i motly-scl.exe \u0111\u00e3 x\u00e1c minh \u2192 %LOCALAPPDATA%\\Programs\\MotlySCL",
       cli_mac_note: "C\u00e0i \u1ee9ng d\u1ee5ng Universal \u2192 /Applications/MotlySCL.app",
@@ -443,13 +443,13 @@
         "\u0110\u01b0\u1ee3c. B\u1ea1n t\u00ecm v\u00e0 nghe nh\u1ea1c c\u00f4ng khai tho\u1ea3i m\u00e1i kh\u00f4ng c\u1ea7n \u0111\u0103ng nh\u1eadp. Khi \u0111\u0103ng nh\u1eadp, app h\u1ed7 tr\u1ee3 \u0111\u1ed3ng b\u1ed9 th\u01b0 vi\u1ec7n v\u00e0 ph\u00e1t Go+ HQ (256kbps/160kbps) cho b\u00e0i kh\u00f4ng kh\u00f3a DRM; b\u00e0i kh\u00f3a Widevine/PlayReady CENC s\u1ebd ph\u00e1t th\u1eed 30s k\u00e8m nh\u00e3n PREVIEW 30S v\u00ec app thu\u1ea7n Rust kh\u00f4ng nh\u00fang CDM tr\u00ecnh duy\u1ec7t.",
       q4_t: "V\u00ec sao RAM khi m\u1edf c\u1eeda s\u1ed5 ch\u1ec9 d\u01b0\u1edbi 50 MB (2.0\u20138 MB \u1ea9n tray)?",
       q4_b:
-        "Thay v\u00ec nh\u00fang nguy\u00ean tr\u00ecnh duy\u1ec7t Chromium hay WebView2, app v\u1ebd tr\u1ef1c ti\u1ebfp qua Rust OpenGL (egui_glow), ph\u00e1t nh\u1ea1c b\u1eb1ng rodio/symphonia, n\u1ea1p font CJK/Emoji theo nhu c\u1ea7u qua OS mmap ch\u1ec9 \u0111\u1ecdc, x\u1ea3 h\u1ebft texture GPU, channel \u1ea3nh b\u00eca, cache t\u00ecm ki\u1ebfm/Kh\u00e1m ph\u00e1 khi \u1ea9n khay v\u00e0 b\u1ecf v\u1ebd GPU khi b\u1ecb che khu\u1ea5t. Tab C\u00e0i \u0111\u1eb7t -> Hi\u1ec7u n\u0103ng cho ph\u00e9p b\u1eadt Ch\u1ebf \u0111\u1ed9 Si\u00eau nh\u1eb9 1-click ho\u1eb7c t\u1eaft ri\u00eang t\u1eebng m\u1ee5c trong 16 c\u00f4ng t\u1eafc (g\u1ed3m c\u1ea3 Loa Wi-Fi, B\u1ea3ng tin \u0110ang theo d\u00f5i, Nh\u1edb m\u1ed1c nghe ti\u1ebfp v\u00e0 Discord Rich Presence) \u2014 t\u1eaft l\u00e0 d\u1eebng h\u1eb3n v\u00e0 x\u1ea3 RAM ngay l\u1eadp t\u1ee9c.",
+        "Thay v\u00ec nh\u00fang nguy\u00ean tr\u00ecnh duy\u1ec7t Chromium hay WebView2, app v\u1ebd tr\u1ef1c ti\u1ebfp qua Rust OpenGL (egui_glow), ph\u00e1t nh\u1ea1c b\u1eb1ng rodio/symphonia, n\u1ea1p font CJK/Emoji theo nhu c\u1ea7u qua OS mmap ch\u1ec9 \u0111\u1ecdc, x\u1ea3 s\u1ea1ch FBO/texture/shader OpenGL, channel \u1ea3nh b\u00eca v\u00e0 cache nh\u00e0n r\u1ed7i khi \u1ea9n khay ho\u1eb7c v\u00e0o Now Playing, v\u00e0 b\u1ecf v\u1ebd GPU khi b\u1ecb che khu\u1ea5t. Tab C\u00e0i \u0111\u1eb7t -> Hi\u1ec7u n\u0103ng c\u00f3 Ch\u1ebf \u0111\u1ed9 Si\u00eau nh\u1eb9 1-click c\u00f9ng 18 c\u00f4ng t\u1eafc \u0111\u1ed9c l\u1eadp (g\u1ed3m c\u1ea3 Shader K\u00ednh l\u1ecfng GLSL, Loa Wi-Fi, \u0110ang theo d\u00f5i, M\u1ed1c nh\u1ea1c, Nh\u1edb gi\u00e2y nghe v\u00e0 Discord Rich Presence) \u2014 t\u1eaft l\u00e0 d\u1eebng h\u1eb3n v\u00e0 x\u1ea3 RAM ngay l\u1eadp t\u1ee9c.",
       q5_t: "motlysuana.org c\u00f3 ghi log hay \u0111\u1ecdc tr\u1ed9m token kh\u00f4ng?",
       q5_b:
-        "Kh\u00f4ng. motly-auth-api m\u1edf ngu\u1ed3n 100% (AGPL-3.0): kh\u00f4ng ghi log token hay query string, m\u00e3 h\u00f3a token b\u1eb1ng AES-256-GCM, x\u00f3a phi\u00ean ngay qua POST /auth/logout v\u00e0 tr\u1ea3 302 th\u1eb3ng CDN SoundCloud. MotlySCL kh\u00f4ng bao gi\u1edd qu\u00e9t cookie tr\u00ecnh duy\u1ec7t; L\u1eddi b\u00e0i h\u00e1t (https://lrclib.net), link /resolve & Nh\u1eadp Playlist (allowlist HTTPS, t\u1ed1i \u0111a 2 MiB), check c\u1eadp nh\u1eadt 1 l\u1ea7n (HEAD 0-byte), Discord Rich Presence (ch\u1ec9 m\u1edf IPC c\u1ee5c b\u1ed9, 0 socket khi r\u1ea3nh ho\u1eb7c t\u1eaft) v\u00e0 Loa Wi-Fi (ch\u1ec9 qu\u00e9t mDNS/SSDP trong LAN khi m\u1edf, IP RFC1918, HTTP relay g\u1eafn token 128-bit, 0 g\u1eedi token SoundCloud ra loa) \u0111\u1ec1u t\u00e1ch bi\u1ec7t ch\u1eb7t ch\u1ebd. Token m\u00e1y c\u00e1 nh\u00e2n d\u00f9ng Windows DPAPI, Linux Secret Service (c\u00f3 d\u1ef1 ph\u00f2ng ChaCha20-Poly1305) ho\u1eb7c macOS ChaCha20-Poly1305 (secrets.key 0600); CI kh\u00f3a Cargo.lock (--locked) v\u00e0 qu\u00e9t t\u1ef1 \u0111\u1ed9ng b\u1eb1ng CodeQL, RustSec, Gitleaks, GitHub Build Attestations v\u00e0 VirusTotal.",
+        "Kh\u00f4ng. motly-auth-api m\u1edf ngu\u1ed3n 100% (AGPL-3.0): kh\u00f4ng ghi log token hay query string, m\u00e3 h\u00f3a token b\u1eb1ng AES-256-GCM, x\u00f3a phi\u00ean ngay qua POST /auth/logout v\u00e0 tr\u1ea3 302 th\u1eb3ng CDN SoundCloud. MotlySCL kh\u00f4ng bao gi\u1edd qu\u00e9t cookie tr\u00ecnh duy\u1ec7t; L\u1eddi b\u00e0i h\u00e1t & Karaoke (https://lrclib.net, https://music.163.com, https://lyrist.vercel.app, https://api.lyrics.ovh), link /resolve & Nh\u1eadp Playlist (allowlist HTTPS, t\u1ed1i \u0111a 2 MiB), check c\u1eadp nh\u1eadt 1 l\u1ea7n (HEAD 0-byte), Discord Rich Presence (ch\u1ec9 m\u1edf IPC c\u1ee5c b\u1ed9, 0 socket khi r\u1ea3nh ho\u1eb7c t\u1eaft) v\u00e0 Loa Wi-Fi (ch\u1ec9 qu\u00e9t mDNS/SSDP trong LAN khi m\u1edf, IP RFC1918, HTTP relay g\u1eafn token 128-bit, 0 g\u1eedi token SoundCloud ra loa) \u0111\u1ec1u t\u00e1ch bi\u1ec7t ch\u1eb7t ch\u1ebd. Token m\u00e1y c\u00e1 nh\u00e2n d\u00f9ng Windows DPAPI, Linux Secret Service (c\u00f3 d\u1ef1 ph\u00f2ng ChaCha20-Poly1305) ho\u1eb7c macOS ChaCha20-Poly1305 (secrets.key 0600); CI kh\u00f3a Cargo.lock (--locked) v\u00e0 qu\u00e9t t\u1ef1 \u0111\u1ed9ng b\u1eb1ng CodeQL, RustSec, Gitleaks, GitHub Build Attestations v\u00e0 VirusTotal.",
       q6_t: "L\u1ed9 tr\u00ecnh ph\u00e1t tri\u1ec3n t\u1edbi v2.0 c\u00f3 g\u00ec?",
       q6_b:
-        "v1.7.5\u2013v1.8.3 \u0111\u00e3 mang t\u1edbi m\u00e3 h\u00f3a DPAPI/Secret Service, macOS Universal .dmg/.zip (PR #5 & #7), Discord Rich Presence, th\u1ebb PNG Motly Wrapped, B\u1ea3ng tin \u0110ang theo d\u00f5i, 6 ng\u00f4n ng\u1eef + RTL (PR #10), b\u1ed9 c\u00e0i Windows Inno Setup v\u00e0 g\u00f3i Linux .deb/.rpm g\u1ed1c. B\u1ea3n v1.9.0-rc.2 b\u1ed5 sung Kh\u00e1m ph\u00e1 \u0111a k\u1ec7 chu\u1ea9n Web & Dual-Auth Web Boost, 3 ch\u1ebf \u0111\u1ed9 List/Grid/Wave k\u00e8m s\u00f3ng nh\u1ea1c th\u1eadt t\u1ea3i l\u01b0\u1eddi, tab Reposts, \u0111\u00e1nh d\u1ea5u m\u1ed1c & k\u00e9o chu\u1ed9t ph\u1ea3i l\u1eb7p A\u2013B, cu\u1ed9n v\u00f4 h\u1ea1n \u0110\u00e3 th\u00edch & t\u1ef1 b\u1ecf qua b\u00e0i Go+, kh\u00f4i ph\u1ee5c v\u1ecb tr\u00ed Miniplayer/c\u1eeda s\u1ed5 ch\u00ednh, n\u00fat \u0111i\u1ec1u khi\u1ec3n nh\u1ea1c tr\u00ean Taskbar Thumbnail Windows, v\u00e1 b\u1eadt l\u1ea1i c\u1eeda s\u1ed5 t\u1eeb System Tray v\u00e0 kh\u00f4ng qu\u00e9t cookie tr\u00ecnh duy\u1ec7t.",
+        "v1.7.5\u2013v1.8.3 \u0111\u00e3 mang t\u1edbi m\u00e3 h\u00f3a DPAPI/Secret Service, macOS Universal .dmg/.zip (PR #5 & #7), Discord Rich Presence, th\u1ebb PNG Motly Wrapped, B\u1ea3ng tin \u0110ang theo d\u00f5i, 6 ng\u00f4n ng\u1eef + RTL (PR #10), b\u1ed9 c\u00e0i Windows Inno Setup v\u00e0 g\u00f3i Linux .deb/.rpm g\u1ed1c. B\u1ea3n v1.9.0-rc.2 b\u1ed5 sung Kh\u00e1m ph\u00e1 \u0111a k\u1ec7 chu\u1ea9n Web & Dual-Auth Web Boost, 3 ch\u1ebf \u0111\u1ed9 List/Grid/Wave k\u00e8m s\u00f3ng nh\u1ea1c th\u1eadt t\u1ea3i l\u01b0\u1eddi, tab Reposts, \u0111\u00e1nh d\u1ea5u m\u1ed1c & k\u00e9o chu\u1ed9t ph\u1ea3i l\u1eb7p A\u2013B, cu\u1ed9n v\u00f4 h\u1ea1n \u0110\u00e3 th\u00edch & t\u1ef1 b\u1ecf qua b\u00e0i Go+, kh\u00f4i ph\u1ee5c v\u1ecb tr\u00ed Miniplayer/c\u1eeda s\u1ed5 ch\u00ednh, n\u00fat \u0111i\u1ec1u khi\u1ec3n nh\u1ea1c tr\u00ean Taskbar Thumbnail Windows, v\u00e1 b\u1eadt l\u1ea1i c\u1eeda s\u1ed5 t\u1eeb System Tray v\u00e0 kh\u00f4ng qu\u00e9t cookie tr\u00ecnh duy\u1ec7t. Hi\u1ec7n tr\u00ean main cho b\u1ea3n ph\u00e1t h\u00e0nh s\u1eafp t\u1edbi: K\u00ednh l\u1ecfng OpenGL GLSL & Living Light 32\u00d732, Karaoke 4 ngu\u1ed3n, 9 theme, thu ph\u00f3ng \u1ea3nh b\u00eca l\u00f2 xo kh\u1edbp thanh nh\u1ea1c, x\u1ea3 s\u1ea1ch GPU/VRAM/cache v\u00e0 h\u1ed9p tho\u1ea1i Changelog & So s\u00e1nh phi\u00ean b\u1ea3n 0 KB RAM.",
       footer_tag: "Tr\u00ecnh nghe nh\u1ea1c SoundCloud thu\u1ea7n Rust & C\u1ed5ng OAuth",
       footer_fine:
         "Ph\u1ea7n m\u1ec1m m\u00e3 ngu\u1ed3n m\u1edf \u0111\u1ed9c l\u1eadp b\u1edfi Motlysuana; kh\u00f4ng li\u00ean k\u1ebft, kh\u00f4ng \u0111\u01b0\u1ee3c t\u00e0i tr\u1ee3 hay ch\u1ee9ng th\u1ef1c b\u1edfi SoundCloud Global Limited & Co. KG. T\u00ean \"SoundCloud\" ch\u1ec9 d\u00f9ng \u0111\u1ec3 ch\u1ec9 \u0111\u1ecbnh kh\u1ea3 n\u0103ng t\u01b0\u01a1ng th\u00edch d\u1ecbch v\u1ee5. Th\u00f4ng b\u00e1o b\u1ea3n quy\u1ec1n c\u00e1c crate Rust & LazerProOk1/soundcloud_mod \u0111\u01b0\u1ee3c l\u01b0u t\u1ea1i THIRD_PARTY_NOTICES.md.",
