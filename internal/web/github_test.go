@@ -46,7 +46,7 @@ func TestGitHubFeedRefreshAndFallback(t *testing.T) {
 	if err := json.Unmarshal(rec.Body.Bytes(), &got); err != nil {
 		t.Fatalf("unmarshal stats: %v", err)
 	}
-	if got.Stars != 142 || got.Forks != 27 || got.Release != "v1.9.0-rc.2" {
+	if got.Stars != 142 || got.Forks != 27 || got.Release != "v1.9.0-rc.3" {
 		t.Fatalf("unexpected stats: %+v", got)
 	}
 
