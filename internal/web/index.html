@@ -142,7 +142,7 @@
         <h1 id="hero-title" class="karaoke-title" tabindex="-1" data-i18n="hero_title">SoundCloud, without the browser.</h1>
 
         <p class="hero-lead" data-i18n="hero_lead">
-          MotlySCL is a native Rust SoundCloud player for Windows, Linux, and macOS — featuring real OpenGL Liquid Glass &amp; Apple Music Living Light, giant word-by-word Karaoke lyrics (4 sources), Wi-Fi Speakers (Google Cast &amp; DLNA), Discord Rich Presence, a 10-band equalizer, Go+ HQ playback, 18 modular performance toggles, and a ~3.9 MB system-tray footprint at 0% CPU.
+          MotlySCL is a native Rust SoundCloud player for Windows, Linux, and macOS — featuring real OpenGL Liquid Glass &amp; Apple Music Living Light, Smart Karaoke Lyrics (LRCLIB v2, NetEase &amp; opt-in LyricsPlus), Wi-Fi Speakers (Google Cast &amp; DLNA), Discord Rich Presence, a 10-band equalizer, Go+ HQ playback, 18 modular performance toggles, and a ~3.9 MB system-tray footprint at 0% CPU.
         </p>
 
         <div class="hero-actions">
@@ -197,7 +197,7 @@
               <span>10-Band RBJ EQ</span><i class="diamond" aria-hidden="true"></i>
               <span>256kbps AAC &amp; Opus</span><i class="diamond" aria-hidden="true"></i>
               <span>Google Cast &amp; DLNA</span><i class="diamond" aria-hidden="true"></i>
-              <span>4-Source Karaoke Lyrics</span><i class="diamond" aria-hidden="true"></i>
+              <span>Smart Karaoke Lyrics (LRCLIB v2)</span><i class="diamond" aria-hidden="true"></i>
               <span>Discord Rich Presence</span><i class="diamond" aria-hidden="true"></i>
               <span>2.0–8 MB Tray RAM</span><i class="diamond" aria-hidden="true"></i>
               <span>18 Ultra-Lite Switches</span><i class="diamond" aria-hidden="true"></i>
@@ -209,7 +209,7 @@
               <span aria-hidden="true">10-Band RBJ EQ</span><i class="diamond" aria-hidden="true"></i>
               <span aria-hidden="true">256kbps AAC &amp; Opus</span><i class="diamond" aria-hidden="true"></i>
               <span aria-hidden="true">Google Cast &amp; DLNA</span><i class="diamond" aria-hidden="true"></i>
-              <span aria-hidden="true">4-Source Karaoke Lyrics</span><i class="diamond" aria-hidden="true"></i>
+              <span aria-hidden="true">Smart Karaoke Lyrics (LRCLIB v2)</span><i class="diamond" aria-hidden="true"></i>
               <span aria-hidden="true">Discord Rich Presence</span><i class="diamond" aria-hidden="true"></i>
               <span aria-hidden="true">2.0–8 MB Tray RAM</span><i class="diamond" aria-hidden="true"></i>
               <span aria-hidden="true">18 Ultra-Lite Switches</span><i class="diamond" aria-hidden="true"></i>
@@ -573,7 +573,7 @@
           <p class="eyebrow" data-i18n="show_eyebrow">Interface &amp; Features</p>
           <h2 id="showcase-title" data-i18n="show_title">Liquid Glass desktop workspace.</h2>
           <p class="section-lede" data-i18n="show_lede">
-            Real OpenGL Liquid Glass &amp; 32&times;32 Living Light, multi-shelf Discover, Playlist Importer, 4-source Giant Karaoke Lyrics, Quick Audio Controls, verified artist profiles, 10-band EQ, in-app Changelog comparison, and 6 UI languages (EN &middot; VI &middot; DE &middot; RU &middot; ES &middot; 简体中文).
+            Real OpenGL Liquid Glass &amp; 32&times;32 Living Light, multi-shelf Discover, Playlist Importer, Smart Karaoke Lyrics (LRCLIB v2, NetEase &amp; opt-in LyricsPlus), Quick Audio Controls, verified artist profiles, 10-band EQ, in-app Changelog comparison, and 6 UI languages (EN &middot; VI &middot; DE &middot; RU &middot; ES &middot; 简体中文).
           </p>
         </div>
 
@@ -672,9 +672,9 @@
             <span class="bento-icon" aria-hidden="true">
               <svg viewBox="0 0 20 20" width="18" height="18"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" d="M4 5.5h12M4 10h9M4 14.5h6"/><circle cx="15" cy="13.5" r="2.2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
             </span>
-            <h3 data-i18n="feat5_t">Karaoke Lyrics, Overlays &amp; In-App Changelog</h3>
-            <p data-i18n="feat5_p">Giant Apple Music-style synced &amp; word-by-word Karaoke lyrics (LRCLib, NetEase, Lyrist, Lyrics.ovh) with per-track offset, Quick Audio Popover, Queue Drawer, Direct SoundCloud URL paste (Ctrl+V), Track Bookmarks, Miniplayer (Ctrl+M), and a zero-RAM in-app Changelog &amp; Old-vs-New Version Comparison modal.</p>
-            <div class="cell-tags"><span>Karaoke 4-Source</span><kbd>Ctrl</kbd><kbd>M</kbd><span>Changelog Diff</span></div>
+            <h3 data-i18n="feat5_t">Smart Karaoke Lyrics, Overlays &amp; In-App Changelog</h3>
+            <p data-i18n="feat5_p">Giant Apple Music-style word &amp; syllable Karaoke lyrics (LRCLIB v2 lyricsfile, NetEase YRC/LRC, Lyrist, Lyrics.ovh + optional opt-in LyricsPlus KPOE with backing vocals &amp; duets), per-track offset, 0 B idle RAM disk cache (lyrics_cache/), Quick Audio Popover, Queue Drawer, Direct SoundCloud URL paste (Ctrl+V), Track Bookmarks, Miniplayer (Ctrl+M), and a zero-RAM in-app Changelog &amp; Old-vs-New Version Comparison modal.</p>
+            <div class="cell-tags"><span>LRCLIB v2</span><span>Opt-in LyricsPlus</span><kbd>Ctrl</kbd><kbd>M</kbd><span>Changelog Diff</span></div>
           </article>
 
           <article class="bento-card glass-surface glass-spotlight">
@@ -1173,13 +1173,13 @@
           <details class="glass-surface">
             <summary data-i18n="q5_t">Does motlysuana.org log or read my token? What about Privacy &amp; Security?</summary>
             <div class="faq-body">
-              <p data-i18n="q5_b">No. motly-auth-api is 100% open source (AGPL-3.0): it never logs tokens or query strings, seals refresh tokens at rest with AES-256-GCM, deletes sessions server-side on POST /auth/logout, and returns HTTP 302 directly to SoundCloud CDNs. MotlySCL never scans browser cookies; optional Synced &amp; Karaoke Lyrics (https://lrclib.net, https://music.163.com, https://lyrist.vercel.app, https://api.lyrics.ovh), Playlist Importer (SSRF-guarded hosts, 2 MiB cap), 1-shot HEAD update check, Discord Rich Presence (local IPC only, zero sockets when disabled), and LAN-only Wi-Fi Speakers (mDNS/SSDP only when opened, RFC1918 LAN speakers only, 128-bit token HTTP relay, 0 SoundCloud auth headers sent to speakers) maintain strict isolation. Local secrets use Windows DPAPI, Linux Secret Service (with ChaCha20-Poly1305 fallback), or macOS ChaCha20-Poly1305 (0600 secrets.key); CI enforces Cargo.lock (--locked), CodeQL, RustSec, Gitleaks, GitHub Build Attestations, and VirusTotal release scans.</p>
+              <p data-i18n="q5_b">No. motly-auth-api is 100% open source (AGPL-3.0): it never logs tokens or query strings, seals refresh tokens at rest with AES-256-GCM, deletes sessions server-side on POST /auth/logout, and returns HTTP 302 directly to SoundCloud CDNs. MotlySCL never scans browser cookies; optional Synced &amp; Karaoke Lyrics (built-in: https://lrclib.net v2, https://music.163.com, https://lyrist.vercel.app, https://api.lyrics.ovh; optional opt-in OFF by default: LyricsPlus KPOE https://lyricsplus.binimum.org or custom public https:// mirror with SSRF/no-redirect/4s/512 KiB guards and 0600 lyrics_cache/ wiped on Factory Reset), Playlist Importer (SSRF-guarded hosts, 2 MiB cap), 1-shot HEAD update check, Discord Rich Presence (local IPC only, zero sockets when disabled), and LAN-only Wi-Fi Speakers (mDNS/SSDP only when opened, RFC1918 LAN speakers only, 128-bit token HTTP relay, 0 SoundCloud auth headers sent to speakers) maintain strict isolation. Local secrets use Windows DPAPI, Linux Secret Service (with ChaCha20-Poly1305 fallback), or macOS ChaCha20-Poly1305 (0600 secrets.key); CI enforces Cargo.lock (--locked), CodeQL, RustSec, Gitleaks, GitHub Build Attestations, and VirusTotal release scans.</p>
             </div>
           </details>
           <details class="glass-surface">
             <summary data-i18n="q6_t">What is planned next on the Roadmap to v2.0?</summary>
             <div class="faq-body">
-              <p data-i18n="q6_b">v1.7.5–v1.8.3 delivered DPAPI/Secret Service encryption, macOS Universal .dmg/.zip (PR #5 &amp; #7), Discord Rich Presence, Motly Wrapped PNG, Following Feed, 6 UI languages + Arabic RTL (PR #10), per-user Windows Inno Setup installer, and native Linux .deb/.rpm packages. v1.9.0-rc.2 added multi-shelf SoundCloud Web Discover &amp; Dual-Auth Web Boost, List/Grid/Wave layouts with lazy real waveforms, Artist Reposts, local track bookmarks &amp; right-drag A–B loop, Liked Tracks Infinite Scroll &amp; Go+ auto-skip, Miniplayer smart positioning &amp; full window restore, Windows Taskbar Thumbnail media controls, and reliable System Tray restore. v1.9.0-rc.3 now ships Real OpenGL Liquid Glass GLSL &amp; 32&times;32 Living Light, 4-source Giant Karaoke Lyrics (12s bounded timeout &amp; instant cancellation), 9 themes, spring-physics shared-element cover zoom, lower Tray/Minimized background playback RAM (#48), safer OpenGL context restore guards, and a zero-RAM in-app Changelog &amp; Old-vs-New Version Comparison modal — with Roadmap v2.0 continuing toward signed releases, remappable global hotkeys, and package manager listings.</p>
+              <p data-i18n="q6_b">v1.7.5–v1.8.3 delivered DPAPI/Secret Service encryption, macOS Universal .dmg/.zip (PR #5 &amp; #7), Discord Rich Presence, Motly Wrapped PNG, Following Feed, 6 UI languages + Arabic RTL (PR #10), per-user Windows Inno Setup installer, and native Linux .deb/.rpm packages. v1.9.0-rc.2 added multi-shelf SoundCloud Web Discover &amp; Dual-Auth Web Boost, List/Grid/Wave layouts with lazy real waveforms, Artist Reposts, local track bookmarks &amp; right-drag A–B loop, Liked Tracks Infinite Scroll &amp; Go+ auto-skip, Miniplayer smart positioning &amp; full window restore, Windows Taskbar Thumbnail media controls, and reliable System Tray restore. v1.9.0-rc.3 shipped Real OpenGL Liquid Glass GLSL &amp; 32&times;32 Living Light, 9 themes, spring-physics cover zoom, lower Tray/Minimized background playback RAM (#48), safer OpenGL restore guards, and in-app Changelog comparison — while main toward v1.9.0 adds a Polyphase Sinc Audio Resampler (#58), Unified Setup/Portable storage &amp; 1-click Factory Reset (#60), and the Smart Modular Lyrics Engine (#62: LRCLIB v2 lyricsfile, NetEase YRC/LRC, opt-in LyricsPlus KPOE duets/backing vocals &amp; 0 B idle RAM disk cache), with Roadmap v2.0 continuing toward signed releases, remappable global hotkeys, and package manager listings.</p>
             </div>
           </details>
         </div>
