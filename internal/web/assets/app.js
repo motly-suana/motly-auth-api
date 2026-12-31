@@ -113,9 +113,9 @@
       tab_lyr: "Synced Lyrics",
       tab_prof: "Artist Profiles",
       tab_eq: "10-Band EQ",
-      feat1_t: "Discover Charts, Radio & Go+ Audio",
+      feat1_t: "Discover, Offline Local Music & Go+ Audio",
       feat1_p:
-        "Browse Trending and Top 50 charts across 11 genres, start Related Tracks Radio, and play MP3, Opus, HLS, and non-DRM Go+ HQ (256kbps AAC). Browser-DRM tracks play SoundCloud's official 30s preview with a PREVIEW 30S badge.",
+        "Browse Trending and Top 50 charts across 11 genres, start Related Tracks Radio, and play SoundCloud MP3, Opus, HLS, and non-DRM Go+ HQ (256kbps AAC) alongside your 100% offline Local Music Library (MP3, FLAC, M4A, Opus, WAV) with drag-and-drop, native folder picker, embedded covers, and offline .lrc lyrics.",
       feat2_t: "AutoMix Beat-Sync, Loudness & Wi-Fi Speakers",
       feat2_p:
         "Equal-power Crossfade & AutoMix BPM matching, -14 dBFS Normalization, A\u2013B Loop, Sleep Timer, WSOLA Speed (0.50x\u20132.00x), live Opus Pitch Shift, plus Google Cast & DLNA Wi-Fi Speakers (0 heap RAM & 0 background sockets when idle, suspending local audio sink while casting).",
@@ -166,7 +166,7 @@
       privacy_h1: "Privacy Policy",
       terms_h1: "Terms of Use & Service",
       codesign_h1: "Code signing policy",
-      legal_updated: "Last Updated: December 29, 2026 \u00b7 Applies to MotlySCL & motlysuana.org (motly-auth-api)",
+      legal_updated: "Last Updated: December 31, 2026 \u00b7 Applies to MotlySCL & motlysuana.org (motly-auth-api)",
       cli_cap: "CLI Install \u00b7 SHA-256 Verified",
       cli_win_note: "Installs verified motly-scl.exe \u2192 %LOCALAPPDATA%\\Programs\\MotlySCL",
       cli_mac_note: "Installs verified Universal app \u2192 /Applications/MotlySCL.app",
@@ -341,9 +341,9 @@
       tab_lyr: "L\u1eddi b\u00e0i h\u00e1t",
       tab_prof: "H\u1ed3 s\u01a1 Ngh\u1ec7 s\u0129",
       tab_eq: "Equalizer 10 d\u1ea3i",
-      feat1_t: "Kh\u00e1m ph\u00e1, Radio & \u00c2m thanh Go+",
+      feat1_t: "Kh\u00e1m ph\u00e1, Nh\u1ea1c c\u1ee5c b\u1ed9 & \u00c2m thanh Go+",
       feat1_p:
-        "Xem b\u1ea3ng x\u1ebfp h\u1ea1ng Th\u1ecbnh h\u00e0nh / Top 50 theo 11 th\u1ec3 lo\u1ea1i, b\u1eadt Radio b\u00e0i t\u01b0\u01a1ng t\u1ef1 v\u00e0 nghe MP3, Opus, HLS c\u00f9ng Go+ HQ 256kbps AAC kh\u00f4ng DRM (b\u00e0i kh\u00f3a DRM tr\u00ecnh duy\u1ec7t ph\u00e1t b\u1ea3n th\u1eed 30s k\u00e8m nh\u00e3n PREVIEW 30S).",
+        "Xem b\u1ea3ng x\u1ebfp h\u1ea1ng Th\u1ecbnh h\u00e0nh / Top 50 theo 11 th\u1ec3 lo\u1ea1i, b\u1eadt Radio b\u00e0i t\u01b0\u01a1ng t\u1ef1 v\u00e0 nghe SoundCloud MP3, Opus, HLS, Go+ HQ 256kbps AAC c\u00f9ng Th\u01b0 vi\u1ec7n Nh\u1ea1c c\u1ee5c b\u1ed9 100% ngo\u1ea1i tuy\u1ebfn (MP3, FLAC, M4A, Opus, WAV) h\u1ed7 tr\u1ee3 k\u00e9o-th\u1ea3, ch\u1ecdn th\u01b0 m\u1ee5c g\u1ed1c, \u1ea3nh b\u00eca nh\u00fang v\u00e0 l\u1eddi .lrc ngo\u1ea1i tuy\u1ebfn.",
       feat2_t: "AutoMix C\u0103n nh\u1ecbp, C\u00e2n b\u1eb1ng & Loa Wi-Fi",
       feat2_p:
         "Chuy\u1ec3n b\u00e0i Crossfade & AutoMix BPM, C\u00e2n b\u1eb1ng \u00e2m l\u01b0\u1ee3ng -14 dBFS, l\u1eb7p A\u2013B, Sleep Timer, T\u1ed1c \u0111\u1ed9 WSOLA & Cao \u0111\u1ed9 Opus, c\u00f9ng k\u1ebft n\u1ed1i Loa Wi-Fi Google Cast & DLNA (0 RAM/socket khi r\u1ea3nh, t\u1ea1m ngh\u1ec9 sink tr\u00ean m\u00e1y khi cast).",
@@ -394,7 +394,7 @@
       privacy_h1: "Ch\u00ednh s\u00e1ch Quy\u1ec1n ri\u00eang t\u01b0",
       terms_h1: "\u0110i\u1ec1u kho\u1ea3n S\u1eed d\u1ee5ng & D\u1ecbch v\u1ee5",
       codesign_h1: "Code signing policy",
-      legal_updated: "C\u1eadp nh\u1eadt: 22/12/2026 \u00b7 \u00c1p d\u1ee5ng cho MotlySCL & motlysuana.org (motly-auth-api)",
+      legal_updated: "C\u1eadp nh\u1eadt: 31/12/2026 \u00b7 \u00c1p d\u1ee5ng cho MotlySCL & motlysuana.org (motly-auth-api)",
       cli_cap: "C\u00e0i qua CLI \u00b7 T\u1ef1 ki\u1ec3m tra SHA-256",
       cli_win_note: "C\u00e0i motly-scl.exe \u0111\u00e3 x\u00e1c minh \u2192 %LOCALAPPDATA%\\Programs\\MotlySCL",
       cli_mac_note: "C\u00e0i \u1ee9ng d\u1ee5ng Universal \u2192 /Applications/MotlySCL.app",
